@@ -132,6 +132,26 @@ body{{display:flex;flex-direction:column}}
 """
 
 
+# Public-site edits to the two research decks: drop interview-prep framing and the question slides.
+DROP_SLIDES = {"nava-financial-state": {"questions"}, "nava-technology-spend": {"questions"}}
+SOFTEN = [
+    ("Interview prep · public sources · December 2026", "Independent research · public sources · December 2026"),
+    ("Interview prep · FinOps Manager · December 2026", "Independent research · FinOps · December 2026"),
+    ("Prepared for a conversation with Nava’s CFO. ", "Independent analysis from public sources. "),
+    ("Why it matters to the CFO", "Why it matters for finance"),
+    ("monthly cost review with the CFO", "monthly cost review with Finance leadership"),
+]
+
+
+def soften(slug: str, slides: str) -> str:
+    drop = DROP_SLIDES.get(slug, set())
+    slides = re.sub(r'<section id="([^"]*)".*?</section>\s*',
+                    lambda m: "" if m.group(1) in drop else m.group(0), slides, flags=re.S)
+    for a, b in SOFTEN:
+        slides = slides.replace(a, b)
+    return slides
+
+
 def strip_notes(html: str) -> str:
     return re.sub(r"<aside\b.*?</aside>", "", html, flags=re.S)
 
@@ -157,7 +177,7 @@ def deck_from_single(src: Path, slug: str, root: str = "../../"):
 
 
 def write_deck(slug, title, css, fonts, slides, root):
-    slides = rewrite_links(slides, root)
+    slides = rewrite_links(soften(slug, slides), root)
     out = SITE / "decks" / slug / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(VIEWER.format(title=title, fonts=fonts, css=css, slides=slides, bar_css=BAR_CSS,
