@@ -3,7 +3,7 @@
 Everything here is synthetic spend data built around real public contract data. Run all commands from this `pipeline/` folder with Python 3.10+.
 
 ```
-pip install pandas openpyxl          # only extra packages needed
+pip install pandas numpy openpyxl    # only extra packages needed (tour/gen.py also needs kokoro-onnx)
 ```
 
 ## 1. Spend data: generate, normalize, report (about 15 seconds)
