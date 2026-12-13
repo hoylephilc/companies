@@ -55,18 +55,18 @@ page = f'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
-body{{margin:0;background:#F6F7F9;color:#0F1115;font:400 17px/1.6 Manrope,system-ui,Arial,sans-serif}}
+body{{margin:0;background:#fff;color:#0F1115;font:400 17px/1.6 Manrope,system-ui,Arial,sans-serif}}
 .wrap{{max-width:960px;margin:0 auto;padding:0 24px}}
-header{{background:#fff;color:#0F1115;padding:72px 0 56px;border-bottom:1px solid #E7E8EC}}
+header{{background:#0F1115;color:#fff;padding:72px 0 56px}}
 h1,h2{{font-family:Manrope,Arial,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0}}
 h1{{font-size:clamp(32px,5vw,48px)}}
-header p{{color:#5D6472;max-width:720px;margin:16px 0 0;font-size:18px}}
+header p{{color:#C3C8D2;max-width:720px;margin:16px 0 0;font-size:18px}}
 .cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:40px 0}}
 a.card{{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #E7E8EC;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.05);padding:24px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}}
-a.card:hover{{border-color:#5B2A86;transform:translateY(-2px)}}
-.kind{{font-size:13px;font-weight:700;color:#0E7C66}}
+a.card:hover{{border-color:#1F4FD1;transform:translateY(-2px)}}
+.kind{{font-size:13px;font-weight:700;color:#1F4FD1}}
 .card h2{{font-size:24px}} .card p{{margin:0;color:#4A5568;font-size:15.5px}}
-.go{{margin-top:auto;align-self:flex-start;background:#5B2A86;color:#fff;border-radius:999px;padding:6px 16px;font-weight:700;font-size:14px}}
+.go{{margin-top:auto;align-self:flex-start;background:#0F1115;color:#fff;border-radius:999px;padding:6px 16px;font-weight:700;font-size:14px}}
 .empty{{color:#4A5568;margin:40px 0}}
 footer{{border-top:1px solid #E7E8EC;padding:24px 0 48px;color:#4A5568;font-size:14px}}
 </style></head><body>

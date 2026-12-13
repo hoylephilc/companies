@@ -18,11 +18,11 @@ a{color:light-dark(#5B2A86,#C9A6EE)}
 button:hover{border-color:#5B2A86}
 select:focus-visible,button:focus-visible{outline:2px solid #5B2A86;outline-offset:2px}
 
-/* Site bar on every page */
-.pf-bar{background:#fff !important;color:#5D6472 !important;border-bottom:1px solid #E7E8EC;font-family:'Manrope',system-ui,Arial,sans-serif !important}
-.pf-bar a{color:#5B2A86 !important}
-.pf-bar .pf-tag{background:#E3F4EF !important;color:#0E7C66 !important;border-radius:999px !important}
-.pf-bar .pf-tag{background:#5B2A86 !important;color:#fff !important}
+/* Site bar on every page: the disclaimer, kept prominent */
+.pf-bar{background:#5B2A86 !important;color:#fff !important;font:600 14px/1.45 'Manrope',system-ui,Arial,sans-serif !important;padding:10px 18px !important}
+.pf-bar a{color:#fff !important;font-weight:800 !important}
+.pf-bar .pf-tag{background:#fff !important;color:#5B2A86 !important;border-radius:999px !important;font-size:12.5px !important}
+.pf-bar .pf-note{opacity:1 !important}
 
 /* Slide decks */
 #deck section{font-family:'Manrope',system-ui,Arial,sans-serif !important}
