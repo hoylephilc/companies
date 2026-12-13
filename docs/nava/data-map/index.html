@@ -444,7 +444,7 @@ function select(id, scroll) {
    <div class="facts">${Object.entries(n.f).map(([k, v]) => `<div class="fact"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`).join('')}</div>
    ${[n.smp, n.smp2].filter(Boolean).map(k => `<div class="samp"><div class="cap">${chip('syn')}<span>Sample rows from <code>${esc(S[k].path)}</code></span></div>${table(S[k])}</div>`).join('')}
    <div class="files">${n.files.map(f => `<code>finops/${esc(f)}</code>`).join('')}</div>`;
-  try { history.replaceState(null, '', '#map'); localStorage.setItem('pm-node', id); } catch (e) {}
+  try { localStorage.setItem('pm-node', id); } catch (e) {}
   if (scroll && window.innerWidth < 1100) drill.scrollIntoView({block: 'start'});
 }
 svg.addEventListener('click', e => { const g = e.target.closest('.node'); if (g) select(g.dataset.id, true); });
