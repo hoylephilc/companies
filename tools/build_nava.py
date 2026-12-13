@@ -25,6 +25,7 @@ ARTIFACT_MAP = {
     "https://claude.ai/artifact/QGvCbCz6V2UNs5MVgdFFrM": "governance/",
     "https://claude.ai/artifact/3f9a7cPaxcpKLj5VJAXjbQ": "decks/nava-financial-state/",
     "https://claude.ai/artifact/Hx6ho9sxSjrM58nGsnt1XH": "decks/nava-technology-spend/",
+    "https://claude.ai/artifact/Q96HV1eNhHMUzJJmRuyXM5": "data-map/",
 }
 
 THEME_FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">'
@@ -220,9 +221,24 @@ def patch_dashboard():
     out.write_text(html, encoding="utf-8")
 
 
+def data_map():
+    """The data-flow map page carries its own disclaimer bar; add a back link to it instead of a second bar."""
+    src = SRC / "pipeline_map/data_pipeline_map.html"
+    if not src.exists():
+        return
+    html = strip_claude_meta(rewrite_links(src.read_text(encoding="utf-8"), "../"))
+    html = html.replace("<b>Interview prep, not Nava's actual systems.</b>", "<b>Independent example, not Nava's actual systems.</b>")
+    html = html.replace('<div class="bar"><div class="wrap">',
+                        '<div class="bar"><div class="wrap"><a href="../" style="color:inherit;font-weight:800;text-decoration:none;margin-right:12px">&larr; Nava portfolio</a>', 1)
+    out = SITE / "data-map" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+
+
 def main():
     page(SRC / "dashboard/finops_dashboard.html", "dashboard", 1)
     patch_dashboard()
+    data_map()
     page(SRC / "forecasting/finops_forecast_page.html", "forecast", 1)
     page(SRC / "governance/page/governance.html", "governance", 1)
     deck_from_slides(SRC / "decks/monthly_spend_review/project", "monthly-spend-review")

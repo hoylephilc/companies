@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinOps data environment map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --p:light-dark(#5B2A86,#C9A6EE);--pd:light-dark(#3A1654,#1d0f2a);--ps:light-dark(#F3EEF8,#2a1a3a);--pl:light-dark(#E2D5EE,#4a3360);
+ --g:light-dark(#0E7C66,#4FD1A9);--gs:light-dark(#E3F4EF,#123a31);--gi:light-dark(#0B5E4E,#9FE8D2);
+ --ink:light-dark(#0F1115,#ECEDF1);--mute:light-dark(#5D6472,#A3A9B6);--line:light-dark(#E7E8EC,#2E3340);
+ --bg:light-dark(#F6F7F9,#111318);--card:light-dark(#fff,#181B22);--a:light-dark(#9A5B00,#F2B866);--as:light-dark(#FFF4E0,#3a2a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.9em}html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+a{color:var(--p)}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:800}
+p{margin:.5em 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.bar{background:#5B2A86;color:#fff;font:600 14px/1.45 Manrope,system-ui,sans-serif;padding:10px 0}
+.bar b{font-weight:800}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:34px 0 30px}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800;line-height:1.05;max-width:900px}
+.lede{color:var(--mute);font-size:18px;max-width:780px;margin-top:14px}
+.keys{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700;white-space:nowrap}
+.chip.real{background:var(--gs);color:var(--gi)}
+.chip.syn{background:#5B2A86;color:#fff}
+.chip.asm{background:var(--as);color:var(--a);border:1.5px dashed var(--a)}
+.keys .exp{color:var(--mute);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:26px}
+.stat{background:var(--bg);border-radius:16px;padding:14px 16px}
+.stat .v{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.stat .l{color:var(--mute);font-size:14px}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:4px;white-space:nowrap;padding:8px 20px;max-width:1240px;margin:0 auto}
+nav a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px;color:var(--ink)}
+nav a:hover,nav a:focus-visible{background:var(--ps);color:var(--p)}
+@media(max-width:900px){nav.scroll{position:static}}
+section{padding:46px 0 10px}
+.intro{color:var(--mute);max-width:780px;font-size:16.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+/* flow */
+.flowwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:18px}
+.flowbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px}
+.flowbox .scroll{padding-bottom:6px}
+#flow{display:block;width:100%;min-width:1100px;height:auto;color:var(--ink)}
+#flow .node{cursor:pointer}
+#flow .node rect.b{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+#flow .node.src rect.b{fill:var(--gs);stroke:transparent}
+#flow .node.land rect.b{fill:var(--card);stroke:var(--g)}
+#flow .node.file rect.b{fill:var(--ps);stroke:transparent}
+#flow .node.code rect.b{fill:#5B2A86;stroke:transparent}
+#flow .node.code text{fill:#fff}
+#flow .node.out rect.b{fill:var(--pd);stroke:transparent}
+#flow .node.out text{fill:#fff}
+#flow .node.asm rect.b{stroke:var(--a);stroke-dasharray:5 4;stroke-width:2}
+#flow .node:hover rect.b,#flow .node:focus-visible rect.b{stroke:var(--p);stroke-width:2.5}
+#flow .node.sel rect.b{stroke:#F2B866;stroke-width:3.5}
+#flow .node:focus{outline:none}
+#flow text{font:700 12.5px Manrope,system-ui,sans-serif;fill:currentColor}
+#flow text.s{font-weight:500;font-size:11px;opacity:.8}
+#flow .e{fill:none;stroke:var(--mute);stroke-width:1.3;opacity:.45}
+#flow .e.on{stroke:var(--p);stroke-width:2.6;opacity:1}
+#flow .el{font-size:11px;font-weight:700;fill:var(--p);opacity:0;pointer-events:none}
+#flow .el.on{opacity:1}
+#flow .elbg{fill:var(--card);opacity:0}
+#flow .elbg.on{opacity:.92}
+#flow.dim .node:not(.hl){opacity:.38}
+#flow .colh{font-size:12px;font-weight:800;fill:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;padding:4px 10px 0;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.hint{font-size:14px;color:var(--mute);padding:6px 10px 0}
+/* drill */
+#drill{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;scroll-margin-top:70px}
+#drill h3{font-size:26px}
+#drill .sub{color:var(--mute);margin-top:4px}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:16px}
+.panel{border-radius:14px;padding:16px 18px}
+.panel.real{background:var(--gs)}
+.panel.syn{background:var(--ps)}
+.panel h4{margin:0 0 6px;font-size:15px;font-weight:800;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.panel ul{margin:6px 0 0;padding-left:18px}.panel li{margin:4px 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.fact{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fact .k{font-size:12.5px;font-weight:800;color:var(--mute)}
+.fact .v{font-size:14.5px;margin-top:2px}
+.samp{margin-top:18px}
+.samp .cap{font-size:13.5px;color:var(--mute);margin-bottom:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--mute);font-weight:800;white-space:nowrap}
+table.data td{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis}
+table.data td:hover{white-space:normal;overflow-wrap:anywhere}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 8px;margin-top:16px}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.files code{background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:8px}
+/* steps */
+.steps{display:grid;gap:12px;margin-top:18px}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.step .n{width:44px;height:44px;border-radius:50%;background:#5B2A86;color:#fff;display:grid;place-items:center;font-weight:800}
+.step h3{font-size:17px}
+.step .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rule{display:flex;align-items:center;gap:0;margin-top:12px;flex-wrap:wrap}
+.rule span{background:var(--ps);color:var(--p);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;margin:3px 0}
+.rule b{color:var(--mute);padding:0 6px}
+.bars{margin-top:10px;display:grid;gap:5px}
+.br{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:13.5px}
+.br .t{background:var(--bg);border-radius:6px;height:16px;overflow:hidden}
+.br .t{display:block}.br .f{display:block;height:100%;background:var(--g);border-radius:6px}
+.br .f.p{background:#5B2A86}.br .f.u{background:#C2410C}
+.br .num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+/* trace */
+.trace{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin-top:18px}
+.tc{flex:0 0 min(330px,85%);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.tc .k{font-size:12.5px;font-weight:800;color:var(--g)}
+.tc .amt{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.tc .kv{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:var(--bg);border-radius:10px;padding:8px 10px;line-height:1.5;overflow-wrap:anywhere}
+.tc .kv b{color:var(--p)}
+.tnav{display:flex;gap:8px;margin-top:6px}
+button{font:700 14px Manrope,system-ui,sans-serif;border-radius:999px;border:1.5px solid var(--pl);background:var(--card);color:var(--p);padding:10px 18px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--p)}
+button:focus-visible,a:focus-visible{outline:2px solid #5B2A86;outline-offset:2px}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:18px}
+.cal .dh{font-size:12.5px;font-weight:800;color:var(--mute);padding:0 4px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:104px;display:flex;flex-direction:column;gap:5px}
+.day.key{border-color:#5B2A86;border-width:2px}
+.day .d{font-size:13px;font-weight:800;display:flex;justify-content:space-between;gap:4px}
+.day .d small{color:var(--g);font-weight:800}
+.day.off{background:transparent;border-style:dashed}
+.ev{font-size:12px;line-height:1.3;border-radius:8px;padding:5px 7px;background:var(--ps);color:var(--ink);cursor:pointer;border:0;text-align:left;font-weight:600;min-height:0}
+.ev.fin{background:var(--gs)}
+.ev.rev{background:#5B2A86;color:#fff}
+.ev:hover{outline:2px solid var(--p)}
+@media(max-width:760px){.cal{grid-template-columns:minmax(0,1fr)}.cal .dh{display:none}.day{min-height:0}.day.off.blank{display:none}}
+#evd{margin-top:14px}
+.raci td,.raci th{text-align:center}
+.raci td:first-child,.raci th:first-child{text-align:left}
+.rc{display:inline-block;min-width:34px;border-radius:8px;padding:3px 6px;font-weight:800;font-size:12.5px}
+.rc.A{background:#5B2A86;color:#fff}.rc.R{background:var(--gs);color:var(--gi)}.rc.AR{background:var(--pd);color:#fff}.rc.C{background:var(--ps);color:var(--p)}.rc.I{color:var(--mute)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:18px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.q h3{font-size:16.5px}
+.q p{color:var(--mute);font-size:14.5px}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:800;color:var(--mute)}.stack td:empty{display:none}.raci.stack td{text-align:start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="bar"><div class="wrap"><a href="../" style="color:inherit;font-weight:800;text-decoration:none;margin-right:12px">&larr; Nava portfolio</a><b>Independent example, not Nava's actual systems.</b> Program names and award ids are public. Every dollar, file, account, person and timing here is synthetic, and anything marked "assumed" is a guess to confirm on day one.</div></div>
+<header><div class="wrap">
+ <h1>How the money data reaches the FinOps desk, and what happens to it next</h1>
+ <p class="lede">Ten source systems, six landing points, one normalization pipeline and six outputs. Click any box in the map to see the real system, our synthetic stand-in, sample columns, who owns it and how you would get access.</p>
+ <div class="keys">
+  <span class="chip real">Real practice</span><span class="exp">how the vendor or the industry actually does it</span>
+  <span class="chip syn">Synthetic</span><span class="exp">our stand-in file or number</span>
+  <span class="chip asm">Assumed</span><span class="exp">a guess about Nava to confirm</span>
+ </div>
+ <div class="stats" id="stats"></div>
+</div></header>
+<nav class="scroll" aria-label="Sections"><div class="in">
+ <a href="#map">Flow map</a><a href="#sources">Sources</a><a href="#ingestion">Ingestion</a><a href="#transform">Transformation</a><a href="#outputs">Outputs</a><a href="#trace">Trace one dollar</a><a href="#calendar">Month-end calendar</a><a href="#raci">Who does what</a><a href="#day1">Day-1 questions</a>
+</div></nav>
+
+<main class="wrap">
+<section id="map">
+ <h2>The whole pipeline on one screen</h2>
+ <p class="intro">Data moves left to right. Green boxes are the vendor systems that produce the numbers, outlined boxes are where the files land, lilac boxes are files on disk, purple boxes are the scripts that transform them, and dark boxes are what people read. A dashed amber outline means the box is an assumption about Nava.</p>
+ <div class="flowwrap">
+  <div class="flowbox">
+   <div class="scroll"><svg id="flow" role="img" aria-label="Data flow from ten billing and finance source systems, through landing storage, into the raw folder, through the normalize and allocate scripts, into curated FOCUS tables and out to the dashboard, workbooks, decks, forecast, governance page and accounting."></svg></div>
+   <div class="legend"><span><i style="background:var(--gs)"></i>Source system</span><span><i style="border:2px solid var(--g)"></i>Landing point</span><span><i style="background:var(--ps)"></i>Files</span><span><i style="background:#5B2A86"></i>Script</span><span><i style="background:var(--pd)"></i>Output people read</span><span><i style="border:2px dashed var(--a)"></i>Assumed</span></div>
+   <div class="hint">Click or tab to a box. Its inputs and outputs light up and the details open below. On a phone, scroll the map sideways.</div>
+  </div>
+  <div id="drill" aria-live="polite"></div>
+ </div>
+</section>
+
+<section id="sources">
+ <h2>Where each number is born</h2>
+ <p class="intro">The FinOps manager does not own most of these systems. You get read access to them, or someone sends you an extract. The table says exactly which product produces the data, what you would actually receive, and what stands in for it in this portfolio.</p>
+ <div class="tbl scroll"><table class="stack" id="srcTable"><thead><tr><th>Spend or data</th><th>Exact system that produces it</th><th>What you receive</th><th>Our synthetic stand-in</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="ingestion">
+ <h2>How the files arrive: format, cadence, access, owner</h2>
+ <p class="intro">Ingestion is mostly plumbing that someone else set up. Your job on day one is to find out which of these feeds exist, who holds the keys, and whether the cloud bills are Nava's to see at all.</p>
+ <div class="tbl scroll"><table class="stack" id="ingTable"><thead><tr><th>Feed</th><th>Lands in</th><th>Format</th><th>Cadence</th><th>Access you need</th><th>Owner</th></tr></thead><tbody></tbody></table></div>
+ <h3 style="margin-top:28px">When November's files landed (synthetic)</h3>
+ <p class="intro">The month is not "closed" for FinOps until the last feed arrives. The AWS invoice and final CUR arrive on the second business day, which is why the first-day accrual is an estimate.</p>
+ <div class="tbl scroll"><table class="stack data" id="landTable"></table></div>
+</section>
+
+<section id="transform">
+ <h2>What is done to the data, step by step</h2>
+ <p class="intro">Six native billing formats become one table in the FOCUS standard, every row gets a project, shared costs get spread, and each project is tied to a contract and a billing treatment. These are the actual scripts in the portfolio, in the order they run.</p>
+ <div class="steps" id="steps"></div>
+</section>
+
+<section id="outputs">
+ <h2>What feeds what</h2>
+ <p class="intro">Every output reads the curated tables, never the raw exports, so a number on the dashboard, in the workbook and in the deck always agrees. The governance step is the one that also reads the ledger and sends corrections back to Accounting.</p>
+ <div class="tbl scroll"><table class="stack" id="outTable"><thead><tr><th>Output</th><th>Built by</th><th>Reads</th><th>Who reads it</th><th>When</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="trace">
+ <h2>Follow one $99.09 charge from AWS to the CMS invoice</h2>
+ <p class="intro">One day of Fargate vCPU hours for the CMS AB2D API, on November 12. Here is the same charge at every stop. Scroll sideways or use the buttons.</p>
+ <div class="trace" id="traceRow" tabindex="0" aria-label="Trace of one charge"></div>
+ <div class="tnav"><button id="tPrev" type="button">Previous</button><button id="tNext" type="button">Next</button></div>
+</section>
+
+<section id="calendar">
+ <h2>A month in the job: closing November in December</h2>
+ <p class="intro">Business day 1 is the first working day after month end. Click any item for what happens, which files it touches and who is involved. The cadence follows the portfolio's governance process; the dates are a proposal, since Nava's actual close calendar is not public.</p>
+ <div class="keys" style="margin-top:6px"><span class="chip" style="background:var(--ps);color:var(--p)">FinOps work</span><span class="chip real">With Accounting</span><span class="chip syn">Review meeting</span><span class="chip asm">Proposed timing</span></div>
+ <div class="cal" id="cal"></div>
+ <div id="evd" class="card" aria-live="polite"><p class="intro" style="margin:0">Pick an item in the calendar.</p></div>
+ <h3 style="margin-top:28px">The rhythm outside month end</h3>
+ <div class="tbl scroll"><table class="stack" id="cadTable"><thead><tr><th>Cadence</th><th>What you do</th><th>Main inputs</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="raci">
+ <h2>Who does what</h2>
+ <p class="intro">R does the work, A signs off, C is consulted, I is kept informed. This is the operating model proposed in the governance section of the portfolio, not Nava's org chart. <span class="chip asm">Assumed roles</span></p>
+ <div class="tbl scroll"><table class="raci stack" id="raciTable"></table></div>
+</section>
+
+<section id="day1">
+ <h2>What to find out in the first two weeks</h2>
+ <p class="intro">Each of these decides how much of the map above actually exists at Nava. They also make good questions for the CFO.</p>
+ <div class="qs" id="qs"></div>
+</section>
+</main>
+<footer><div class="wrap">Built from the synthetic FinOps portfolio. Source files: <code>finops/raw/</code>, <code>finops/source_systems/</code>, <code>finops/reference/</code>, <code>finops/curated/</code>, scripts 01 to 06, <code>forecasting/</code>, <code>governance/</code>. Vendor facts checked December 2026 against AWS, Microsoft, Google, Anthropic and OpenAI documentation; check again before relying on them.</div></footer>
+
+<script>
+{
+const S = {"aws": {"path": "raw/aws_cur2/cur2_2026-11.csv", "cols": ["bill_payer_account_id", "line_item_usage_account_name", "line_item_line_item_type", "line_item_usage_start_date", "line_item_product_code", "line_item_usage_type", "line_item_usage_amount", "line_item_unblended_cost", "savings_plan_savings_plan_effective_cost", "resource_tags"], "rows": [["111122223333", "cms-ab2d-prod", "Usage", "2026-11-12T00:00:00Z", "AmazonECS", "UGW1-Fargate-vCPU-Hours:perCPU", "2003.8105", "99.0884", "", "{\"user_project\": \"cms-ab2d\", \"user_env\": \"prod\", \"user_team\": \"cms-delivery\"}"], ["111122223333", "cms-bfd-prod", "SavingsPlanCoveredUsage", "2026-11-01T00:00:00Z", "AmazonEC2", "UGW1-BoxUsage:m6i.4xlarge", "24.0", "23.232", "16.872", "{\"user_project\": \"cms-bfd\", \"user_env\": \"prod\", \"user_team\": \"cms-delivery\"}"], ["111122223333", "va-claims-ai-prod", "Usage", "2026-11-01T00:00:00Z", "AmazonBedrock", "UGW1-claude-haiku-4-5-input-tokens", "7353.5126", "7.3535", "", "{}"], ["111122223333", "va-claims-ai-prod", "Credit", "2026-11-01T00:00:00Z", "AmazonBedrock", "UGW1-Credit", "1.0", "-1217.88", "", "{}"]]}, "ce": {"path": "source_systems/aws/cost_explorer_get_cost_and_usage_2026-11.json", "cols": ["TimePeriod.Start", "UnblendedCost.Amount", "Estimated"], "rows": [["2026-11-28", "1676.05", "true"], ["2026-11-29", "1669.29", "true"], ["2026-11-30", "0.00", "true"]]}, "azure": {"path": "raw/azure_cost_export/actual_2026-11.csv", "cols": ["SubscriptionName", "ResourceGroup", "Date", "MeterCategory", "MeterName", "Quantity", "EffectivePrice", "CostInBillingCurrency", "ChargeType", "PricingModel", "Tags"], "rows": [["IL-UI-Prod", "rg-il-ui-aks-nodes", "11/01/2026", "Virtual Machines", "D8s v5", "24.0", "0.4608", "11.0592", "Usage", "On Demand", "\"project\": \"il-ui-portal\",\"environment\": \"prod\",\"team\": \"states-delivery\",\"cost-center\": \"IL-IDES-2026\""], ["IL-UI-Prod", "rg-il-ui-data", "11/01/2026", "SQL Database", "vCore", "384.0", "0.3034", "116.5056", "Usage", "On Demand", "\"project\": \"il-ui-portal\",\"environment\": \"prod\",\"team\": \"states-delivery\",\"cost-center\": \"IL-IDES-2026\""], ["IL-UI-Prod", "rg-il-ui-ai", "11/01/2026", "Foundry Models", "gpt-4o-0806-Inp-glbl Tokens", "1142.6249", "0.0025", "2.8566", "Usage", "On Demand", "\"project\": \"il-ui-portal\",\"environment\": \"prod\",\"team\": \"states-delivery\",\"cost-center\": \"IL-IDES-2026\""], ["MA-PFML-Prod", "", "08/01/2026", "SQL Database", "vCore - 1 Year", "1.0", "14400.0", "14400.0", "Purchase", "Reservation", ""]]}, "gcp": {"path": "raw/gcp_billing_export/gcp_billing_2026-11.csv", "cols": ["project.id", "service.description", "sku.description", "usage_start_time", "usage.amount", "usage.unit", "cost", "credits", "labels", "invoice.month"], "rows": [["nava-labs-genai", "Vertex AI", "Gemini 2.5 Pro Input Text Tokens", "2026-11-01 00:00:00 UTC", "7.2142", "1M tokens", "9.0178", "[]", "[{\"key\": \"team\", \"value\": \"nava-labs\"}, {\"key\": \"env\", \"value\": \"dev\"}, {\"key\": \"project\", \"value\": \"nava-labs\"}]", "202611"], ["nava-labs-sandbox", "Compute Engine", "N2 Instance Core running in Virginia", "2026-11-01 00:00:00 UTC", "384.0", "hour", "12.1386", "[{\"name\": \"Sustained Usage Discount\", \"amount\": -2.427725, \"full_name\": \"Sustained Usage Discount\", \"id\": \"sud\", \"type\": \"SUSTAINED_USAGE_DISCOUNT\"}]", "[{\"key\": \"team\", \"value\": \"nava-labs\"}, {\"key\": \"env\", \"value\": \"dev\"}]", "202611"]]}, "saas": {"path": "raw/saas_invoices/github_invoices.csv", "cols": ["vendor", "invoice_id", "billing_period_start", "sku", "description", "quantity", "unit_price", "amount"], "rows": [["GitHub", "GH-2026-11-88123", "2026-11-01", "GHEC", "GitHub Enterprise Cloud - user/month", "451.0", "21.0", "9471.0"], ["GitHub", "GH-2026-11-88123", "2026-11-01", "COPILOT-BIZ", "GitHub Copilot Business - user/month", "369.0", "19.0", "7011.0"], ["GitHub", "GH-2026-11-88123", "2026-11-01", "ACTIONS-LINUX", "Actions minutes (Linux) beyond included", "61000.0", "0.008", "488.0"], ["Atlassian", "AT-2026-11-5521", "2026-11-01", "JIRA-PREM", "Jira Premium - user/month", "706.0", "13.53", "9552.18"], ["Datadog", "DD-2026-11-4410", "2026-11-01", "INFRA-PRO", "Infrastructure Pro - host/month (annual)", "117.0", "15.0", "1755.0"], ["Datadog", "DD-2026-11-4410", "2026-11-01", "APM", "APM - host/month (annual)", "58.0", "31.0", "1798.0"]]}, "ddattr": {"path": "raw/saas_invoices/datadog_usage_attribution.csv", "cols": ["month", "tag_key", "tag_value", "infra_hosts", "apm_hosts", "logs_ingested_gb"], "rows": [["2026-11", "project", "va-claims-ai", "8", "4", "800.0"], ["2026-11", "project", "cms-bfd", "32", "20", "4160.0"], ["2026-11", "project", "cms-ab2d", "20", "10", "2100.0"], ["2026-11", "project", "cms-dmod", "16", "8", "1500.0"]]}, "anthropic": {"path": "raw/ai_usage/anthropic_usage_cost.csv", "cols": ["date", "workspace_name", "api_key_name", "model", "uncached_input_tokens", "cache_read_input_tokens", "output_tokens", "cost_usd"], "rows": [["2026-11-03", "eng-productivity", "claude-code-team", "claude-sonnet-5-5", "54432591", "371956039", "1587576", "229.9773"], ["2026-11-03", "eng-productivity", "claude-code-team", "claude-opus-5-5", "12977389", "74156513", "478546", "104.1205"], ["2026-11-03", "nava-labs-rnd", "labs-agents", "claude-opus-5-5", "4310903", "6079479", "638778", "34.5512"]]}, "openai": {"path": "raw/ai_usage/openai_costs.csv", "cols": ["start_time", "project_name", "model", "input_tokens", "output_tokens", "num_model_requests", "amount_value"], "rows": [["2026-11-03T00:00:00Z", "labs-model-eval", "gpt-4.1", "7274372", "361587", "2424", "17.4414"], ["2026-11-03T00:00:00Z", "ma-pfml-policy-search-poc", "text-embedding-3-large", "1253839", "0", "417", "0.163"]]}, "chargecodes": {"path": "source_systems/erp_costpoint/project_charge_code_master.csv", "cols": ["project_id", "charge_code", "org_id", "award_id", "pricing_type", "default_gl_account", "billable"], "rows": [["2037.CMS-AB2D.LAB", "CMS-AB2D.LAB", "1.01.FED", "75FCMC23F0009", "T&M", "5000", "Y"], ["2037.CMS-AB2D.ODC", "CMS-AB2D.ODC", "1.01.FED", "75FCMC23F0009", "T&M", "5200", "Y"], ["2033.CMS-DMOD.LAB", "CMS-DMOD.LAB", "1.01.FED", "75FCMC23F0001", "FFP", "5000", "N"], ["2033.CMS-DMOD.ODC", "CMS-DMOD.ODC", "1.01.FED", "75FCMC23F0001", "FFP", "5200", "N"], ["9100.SHARED-PLATFORM.IND", "SHARED-PLATFORM.IND", "1.09.CORP", "", "Indirect", "6300", "N"], ["9400.NAVA-LABS.IND", "NAVA-LABS.IND", "1.09.CORP", "", "Indirect", "7400", "N"]]}, "labor": {"path": "source_systems/erp_costpoint/labor_hours_by_charge_code_2026-11.csv", "cols": ["period", "team", "charge_code", "labor_category", "employees", "hours"], "rows": [["2026-11", "cms-delivery", "CMS-BFD.LAB", "Software Engineer III", "48", "6238.9"], ["2026-11", "cms-delivery", "CMS-BFD.LAB", "Software Engineer II", "29", "3743.3"], ["2026-11", "cms-delivery", "CMS-BFD.LAB", "Product Manager", "19", "2495.6"], ["2026-11", "cms-delivery", "CMS-BFD.LAB", "Designer II", "10", "1247.8"], ["2026-11", "cms-delivery", "CMS-AB2D.LAB", "Software Engineer III", "41", "5347.6"]]}, "ap": {"path": "source_systems/erp_costpoint/ap_voucher_register_2026-11.csv", "cols": ["voucher_id", "vendor", "invoice_id", "invoice_date", "po_number", "amount_usd", "coding_status", "status"], "rows": [["V26-01100", "AWS", "GOV2026110417", "2026-12-02", "PO-26-0112", "61101.45", "Coded by FinOps distribution file", "Approved for payment"], ["V26-01104", "GitHub", "GH-2026-11-88123", "2026-12-01", "PO-26-0079", "16970.0", "Coded by AP default account", "Approved for payment"], ["V26-01107", "OpenAI", "OAI-2611-0042", "2026-12-01", "", "417.35", "Coded by AP default account", "Accrued - invoice pending"], ["V26-01109", "GitHub", "GH-2026-11-88123", "2026-12-01", "PO-26-0079", "16970.0", "Coded by AP default account", "Duplicate - void before pay run (break R3)"]]}, "gl": {"path": "governance/reconciliation/general_ledger_2026-11.csv", "cols": ["journal_id", "posting_date", "vendor", "account", "account_name", "charge_code", "amount_usd", "source"], "rows": [["ACC-1130-AWS", "2026-11-30", "AWS", "1950", "Suspense - unallocated technology spend", "SUSP", "1072.87", "Month-end accrual (Cost Explorer estimate)"], ["ACC-1130-AWS", "2026-11-30", "AWS", "5200", "Direct ODC - cloud hosting", "CMS-AB2D.ODC", "11844.43", "Month-end accrual (Cost Explorer estimate)"], ["AP-ANT-INV-2611-0187", "2026-12-03", "Anthropic", "6320", "Overhead - AI developer tools", "SHARED-PLATFORM.IND", "9144.66", "AP invoice + FinOps distribution file"], ["AP-GH-2026-11-88123-DUP", "2026-12-04", "GitHub", "6300", "Overhead - software & SaaS tools", "SHARED-PLATFORM.IND", "16970.0", "AP invoice (vendor portal upload)"], ["AP-GCP-3301-2611", "2026-12-03", "Google Cloud", "7400", "IR&D - cloud & AI", "NAVA-LABS.IND", "782.55", "AP invoice + FinOps distribution file"]]}, "clin": {"path": "source_systems/contracts/clin_structure.csv", "cols": ["award_id", "project", "vehicle", "clin", "clin_type", "odc_ceiling_usd", "billing"], "rows": [["75FCMC23F0009", "cms-ab2d", "GSA MAS 47QTCA18D008M", "1.0", "Labor (T&M)", "", "Monthly invoice, hours x GSA MAS rates"], ["75FCMC23F0009", "cms-ab2d", "GSA MAS 47QTCA18D008M", "2.0", "ODC - cloud hosting, AI services, tools (cost reimbursable, no fee)", "176000.0", "Monthly invoice at actual cost with backup"], ["75FCMC23F0001", "cms-dmod", "CMS MPSM BPA 75FCMC19A0010", "1.0", "Labor (FFP)", "", "Fixed price by milestone / monthly"], ["75FCMC23F0001", "cms-dmod", "CMS MPSM BPA 75FCMC19A0010", "", "ODC inside fixed price (absorbed)", "", "Not separately billed"]]}, "idp": {"path": "source_systems/identity/idp_app_seat_report_2026-11.csv", "cols": ["app", "assigned", "active_30d", "deprovision_pending", "as_of"], "rows": [["Atlassian Cloud", "706", "688", "18", "2026-11-30"], ["GitHub Enterprise", "459", "441", "0", "2026-11-30"], ["GitHub Copilot", "376", "342", "0", "2026-11-30"], ["PagerDuty", "97", "97", "0", "2026-11-30"], ["Datadog", "214", "168", "0", "2026-11-30"]]}, "procure": {"path": "source_systems/procurement/saas_contract_register.csv", "cols": ["vendor", "product", "term_start", "term_end", "seats_committed", "billing", "renewal_notice_days"], "rows": [["GitHub", "Enterprise Cloud + Copilot Business", "2026-04-01", "2027-03-31", "459.0", "Monthly in arrears", "60.0"], ["Atlassian", "Jira + Confluence Premium", "2026-02-01", "2027-01-31", "700.0", "Monthly, true-up quarterly", "30.0"], ["Datadog", "Infra Pro, APM, Logs", "2026-01-01", "2026-12-31", "", "Annual commit, monthly draw-down + overage", "90.0"], ["PagerDuty", "Business", "2026-06-01", "2027-05-31", "97.0", "Monthly", "30.0"]]}, "acct": {"path": "reference/account_map.csv", "cols": ["provider", "account_id", "account_name", "default_project", "default_env", "default_team"], "rows": [["AWS", "210000000002", "cms-bfd-prod", "cms-bfd", "prod", "cms-delivery"], ["AWS", "210000000003", "nonprod-shared", "", "", ""], ["AWS", "210000000004", "shared-services", "shared-platform", "shared", "platform-eng"], ["Azure", "6f1c2a10-0000-4000-8000-00000000a002", "IL-UI-NonProd", "il-ui-portal", "dev", "states-delivery"], ["Anthropic", "wrkspc_engprod", "eng-productivity", "", "shared", ""]]}, "tagnorm": {"path": "reference/tag_normalization.csv", "cols": ["dimension", "raw_value", "canonical_value"], "rows": [["project", "cms_bfd", "cms-bfd"], ["project", "CMS-BFD", "cms-bfd"], ["project", "MA PFML", "ma-pfml"], ["env", "Staging", "staging"], ["env", "stage", "staging"]]}, "teams": {"path": "reference/teams.csv", "cols": ["team", "headcount", "engineering_seats", "oncall_users", "project_split"], "rows": [["ai-platform", "45", "36", "10", "{\"va-claims-ai\": 1.0}"], ["cms-delivery", "300", "210", "40", "{\"cms-bfd\": 0.35, \"cms-ab2d\": 0.3, \"cms-dmod\": 0.35}"], ["civic-grants", "55", "40", "8", "{\"hhs-grants\": 1.0}"], ["states-delivery", "170", "120", "25", "{\"il-ui-portal\": 0.55, \"ma-pfml\": 0.45}"]]}, "projects": {"path": "reference/projects.csv", "cols": ["project_key", "contract_vehicle", "award_id", "pricing_type", "billability"], "rows": [["cms-bfd", "GSA MAS 47QTCA18D008M", "75FCMC24F0041", "T&M", "Billable ODC (T&M)"], ["cms-ab2d", "GSA MAS 47QTCA18D008M", "75FCMC23F0009", "T&M", "Billable ODC (T&M)"], ["cms-dmod", "CMS MPSM BPA 75FCMC19A0010", "75FCMC23F0001", "FFP", "Absorbed in fixed price (FFP)"], ["hhs-grants", "HHS SWIFT BPA 75P00124A00012", "75P00124F37001", "FFP", "Absorbed in fixed price (FFP)"], ["va-claims-ai", "VA SPRUCE IDIQ via Aquia Nava II JV", "36C10B25N00020002 / 0003", "Not public", "Billable status to confirm"], ["il-ui-portal", "State contract (IDES)", "not public", "Not public", "Billable status to confirm"]]}, "focus": {"path": "curated/focus_unified_allocated.csv", "cols": ["ChargePeriodStart", "ProviderName", "SubAccountName", "ServiceName", "ChargeCategory", "ListCost", "BilledCost", "EffectiveCost", "x_SpendDomain", "x_Project", "x_Environment", "x_AllocationMethod", "x_CostType", "x_Billability"], "rows": [["2026-11-12", "AWS", "cms-ab2d-prod", "Amazon ECS (Fargate)", "Usage", "99.0884", "99.0884", "99.0884", "Cloud", "cms-ab2d", "prod", "Tag", "Direct", "Billable ODC (T&M)"], ["2026-11-06", "AWS", "nonprod-shared", "Amazon EC2", "Usage", "163.44", "163.44", "163.44", "Cloud", "va-claims-ai", "dev", "Name-pattern rule", "Direct", "Billable status to confirm"], ["2026-11-01", "GitHub", "", "GitHub GHEC", "Purchase", "1299.9412", "1299.9412", "1299.9412", "Tool", "cms-ab2d", "shared", "Shared: engineering seats by team", "Shared (allocated)", "Billable ODC (T&M)"], ["2026-11-01", "GitHub", "", "GitHub COPILOT-BIZ", "Purchase", "962.2941", "962.2941", "962.2941", "Tool", "cms-ab2d", "shared", "Shared: engineering seats by team", "Shared (allocated)", "Billable ODC (T&M)"], ["2026-11-01", "AWS", "nonprod-shared", "Amazon Bedrock", "Usage", "1.335", "1.335", "1.335", "Token", "Unallocated", "unknown", "Unallocated", "Unallocated", "Unallocated"]]}, "summary": {"path": "curated/monthly_summary_by_project.csv", "cols": ["x_Project", "x_SpendDomain", "2026-09", "2026-10", "2026-11"], "rows": [["cms-ab2d", "Cloud", "13212.8", "12566.04", "12272.09"], ["cms-ab2d", "Platform", "3195.89", "3065.07", "2920.13"], ["cms-ab2d", "Token", "801.2", "932.73", "1036.18"], ["cms-ab2d", "Tool", "5059.87", "4984.24", "4997.01"], ["cms-bfd", "Cloud", "11895.22", "14813.29", "15236.24"]]}, "anoms": {"path": "curated/anomalies.csv", "cols": ["provider", "project", "environment", "service", "start", "excess_cost", "status"], "rows": [["AWS", "va-claims-ai", "dev", "Amazon EC2", "2026-11-06", "4086.0", "Needs action"], ["Microsoft", "il-ui-portal", "dev", "Log Analytics", "2026-11-18", "1458.24", "Needs action"], ["AWS", "va-claims-ai", "prod", "Amazon Bedrock", "2026-10-14", "607.97", "Needs action"]]}, "backup": {"path": "governance/billing/tm_odc_billing_backup_2026-11.csv", "cols": ["award_id", "x_Project", "SubAccountName", "ServiceName", "line_items", "effective_cost_usd"], "rows": [["75FCMC23F0009", "cms-ab2d", "cms-ab2d-prod", "Amazon CloudWatch", "30", "761.38"], ["75FCMC23F0009", "cms-ab2d", "cms-ab2d-prod", "Amazon ECS (Fargate)", "60", "3968.36"], ["75FCMC23F0009", "cms-ab2d", "cms-ab2d-prod", "Amazon RDS / Aurora", "30", "2908.8"], ["75FCMC23F0009", "cms-ab2d", "cms-ab2d-prod", "Amazon S3", "30", "3914.68"]]}, "recon": {"path": "governance/reconciliation/three_way_reconciliation_2026-11.csv", "cols": ["vendor", "usage_source", "usage_total_usd", "invoice_total_usd", "gl_before_usd", "adjustments_usd", "gl_after_usd", "breaks", "status"], "rows": [["AWS", "CUR 2.0 (Data Exports)", "61101.45", "61101.45", "58978.28", "2123.18", "61101.46", "R1", "Tied after adjustments"], ["Anthropic", "Console usage & cost export", "9144.66", "9144.66", "9144.66", "0.0", "9144.66", "R5", "Tied after adjustments"], ["Atlassian", "IdP active users (Okta)", "16922.82", "16922.82", "16922.82", "0.0", "16922.82", "R7", "Dollars tie; quantity break open"], ["Datadog", "Usage attribution", "7468.52", "7468.52", "10480.92", "-3012.4", "7468.52", "R8", "Tied after adjustments"], ["GitHub", "Seat + Actions usage report", "16970.0", "16970.0", "33940.0", "-16970.0", "16970.0", "R3", "Tied after adjustments"]]}, "runway": {"path": "forecasting/output/odc_ceiling_runway.csv", "cols": ["project", "period", "ceiling_usd", "burned_to_date_usd", "forecast_pct_of_ceiling", "month_ceiling_exceeded"], "rows": [["cms-ab2d", "Option period 3", "176000", "155878.14", "0.9563", "Not exceeded"], ["cms-ab2d", "Option period 4 (not yet exercised)", "150000", "0.0", "1.0732", "2027-12"], ["cms-bfd", "Option period 2", "150000", "47854.5", "1.0745", "2027-08"]]}, "landing": {"path": "source_systems/landing_log_2026-11.csv", "cols": ["feed", "system", "arrived", "format", "cadence"], "rows": [["AWS CUR 2.0 (final for Nov)", "AWS Data Exports -> S3 (payer / standard account linked to GovCloud)", "2026-12-02 06:15", "CSV.gz, ~2.5K rows/day aggregated here", "Daily refresh; month final after invoice"], ["AWS Cost Explorer pull", "Cost Explorer API (payer account)", "2026-12-01 08:00", "JSON", "On demand (accrual)"], ["Azure Gov actual-cost export", "Cost Management export -> storage account (usgovcloudapi.net)", "2026-12-02 03:12", "CSV.gz", "Daily month-to-date"], ["GCP billing export", "Cloud Billing -> BigQuery", "2026-12-02 06:00", "BigQuery table -> CSV extract", "Several times a day"], ["Anthropic cost report", "Admin API /v1/organizations/cost_report", "2026-12-01 07:00", "JSON -> CSV", "Daily pull"], ["OpenAI costs", "Admin API /v1/organization/costs", "2026-12-01 07:00", "JSON -> CSV", "Daily pull"], ["GitHub, Atlassian, Datadog, PagerDuty invoices", "Vendor portals / AP inbox -> AP voucher", "2026-12-01 to 12-03", "PDF + CSV line items", "Monthly"], ["Datadog usage attribution", "Datadog Usage Attribution API / UI", "2026-12-02", "CSV", "Monthly"], ["Timesheets (Nov)", "Timekeeping (Costpoint T&E assumed)", "2026-12-01 12:00", "CSV extract", "Semi-monthly, final at close"], ["GL period extract", "ERP general ledger (Costpoint assumed)", "2026-12-04", "CSV extract", "At close"]]}, "counts": {"aws": 14924, "azure": 5553, "gcp": 1098, "saas": 60, "anthropic": 915, "openai": 549, "focus": 47102, "direct": 23383}};
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chip = t => ({real:'<span class="chip real">Real practice</span>', syn:'<span class="chip syn">Synthetic</span>', asm:'<span class="chip asm">Assumed</span>'}[t]);
+const fmt = n => Number(n).toLocaleString('en-US');
+const table = (smp, cls='data') => smp ? `<div class="scroll"><table class="${cls}"><thead><tr>${smp.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${smp.rows.map(r=>`<tr>${r.map(v=>`<td title="${esc(v)}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+
+document.getElementById('stats').innerHTML = [
+ [fmt(S.counts.aws + S.counts.azure + S.counts.gcp + S.counts.saas + S.counts.anthropic + S.counts.openai), 'raw billing rows, Jun to Nov 2026'],
+ [fmt(S.counts.direct), 'rows after FOCUS normalization'],
+ [fmt(S.counts.focus), 'rows after shared costs are split'],
+ ['$138.3K', 'November spend, all sources'],
+ ['BD 5', 'spend review goes to Finance leadership']
+].map(([v,l])=>`<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+
+/* ---------------------------------------------------------------- nodes */
+const N = [
+ // col 0 sources
+ {id:'aws',c:0,t:'AWS Data Exports',s:'CUR 2.0, payer account',k:'src',smp:'aws',
+  real:['AWS bills arrive as the <b>Cost and Usage Report 2.0</b>, created in <b>Billing and Cost Management, Data Exports</b> in the <b>management (payer) account</b> of AWS Organizations. It writes CSV.gz or Parquet files to an S3 bucket you own.','One row per resource, per usage type, per hour or day. Savings Plan rows come in three kinds (covered usage, negation, recurring fee), and credits and fees are separate lines.','AWS refreshes the export at least daily and keeps restating the month until the invoice is final, usually by the 2nd or 3rd of the next month.','<b>GovCloud wrinkle:</b> GovCloud accounts are billed through a linked standard (commercial) account, so the export and Cost Explorer live there. AWS\'s ready-made FOCUS 1.2 export does not cover GovCloud, so you normalize CUR 2.0 yourself.'],
+  syn:['<code>raw/aws_cur2/cur2_2026-06.csv</code> to <code>2026-11</code>, using CUR 2.0 column names, GovCloud usage types (UGW1-), 7 member accounts under a mock payer 111122223333.','Includes Savings Plan rows, a Business Support fee, a Bedrock promotional credit and untagged Bedrock calls, as you would see on day one.','The delivery manifest is mocked in <code>source_systems/aws/cur2_export_manifest_2026-11.json</code>.'],
+  f:{System:'AWS Billing and Cost Management, Data Exports',Format:'CSV.gz or Parquet in S3, plus a manifest',Cadence:'At least daily, final after invoice',Access:'Read-only IAM role on the export bucket in the payer account',Owner:'Cloud platform or IT owns the payer account; FinOps owns the export definition'},
+  files:['raw/aws_cur2/','source_systems/aws/cur2_export_manifest_2026-11.json'],tags:['real','syn']},
+ {id:'ce',c:0,t:'AWS Cost Explorer',s:'API and console',k:'src',smp:'ce',
+  real:['Cost Explorer is the quick-look tool and API on the same payer account. It aggregates the bill by service, account, tag or cost category, and offers forecasts, anomaly detection and budgets.','It lags about 24 hours and is rounded and estimated until the invoice closes. The API charges about a cent per request.','FinOps uses it for daily checks and the day-1 accrual estimate, never as the record of cost.'],
+  syn:['A synthetic <code>GetCostAndUsage</code> response pulled on Dec 1 at 8 AM, in <code>source_systems/aws/cost_explorer_get_cost_and_usage_2026-11.json</code>.','November 30 is still empty in it, so its total is $58,978.28 against a final invoice of $61,101.45. That gap is break R1 in the reconciliation.'],
+  f:{System:'AWS Cost Explorer (ce:GetCostAndUsage)',Format:'JSON API or console CSV',Cadence:'On demand; about 24 h lag',Access:'ce:Get* permissions in the payer account',Owner:'FinOps'},
+  files:['source_systems/aws/cost_explorer_get_cost_and_usage_2026-11.json'],tags:['real','syn']},
+ {id:'azure',c:0,t:'Azure Cost Management',s:'Azure Government EA',k:'src',smp:'azure',
+  real:['Azure costs come from <b>Cost Management exports</b> set at the billing account (EA enrollment or MCA billing profile) scope. Each run writes partitioned CSV.gz or Parquet files and a manifest to a <b>storage account blob container</b>.','Choose actual cost (invoice view) or amortized cost (reservations spread). Commercial Azure also offers a FOCUS export; check whether Azure Government does.','Azure Government is a separate cloud with its own portal and endpoints (<code>*.usgovcloudapi.net</code>), so exports and storage live there.'],
+  syn:['<code>raw/azure_cost_export/actual_2026-06.csv</code> to <code>2026-11</code>, all 57 EA columns, Azure Government regions, four subscriptions for the Illinois and Massachusetts programs.','Includes a SQL reservation purchase, an SLA refund, Azure OpenAI (Foundry Models) token meters and the brace-less tag strings Azure really emits.','Export run manifest mocked in <code>source_systems/azure/cost_export_manifest_2026-11.json</code>.'],
+  f:{System:'Azure Cost Management + Billing, Exports',Format:'CSV.gz or Parquet in Blob storage, plus manifest.json',Cadence:'Daily month-to-date, or monthly',Access:'Cost Management Reader (or EA reader) on the billing scope; Storage Blob Data Reader on the container',Owner:'Cloud platform; EA administrator'},
+  files:['raw/azure_cost_export/','source_systems/azure/cost_export_manifest_2026-11.json'],tags:['real','syn','asm']},
+ {id:'gcp',c:0,t:'GCP Cloud Billing',s:'export to BigQuery',k:'src',smp:'gcp',
+  real:['Google Cloud does not send files. You turn on <b>Cloud Billing export to BigQuery</b> (standard usage cost, detailed resource-level, and pricing), and Google writes rows into a dataset continuously through the day.','Credits such as sustained-use and promotional discounts sit in a nested <code>credits</code> array, and labels are key and value arrays, so you flatten them with SQL.','The export only holds data from the day it was enabled, so turning it on early matters.'],
+  syn:['<code>raw/gcp_billing_export/gcp_billing_2026-11.csv</code> and earlier months: the standard export flattened to CSV for two Nava Labs projects (Vertex AI Gemini tokens and Compute Engine).','The table name and extract query are mocked in <code>source_systems/gcp/bigquery_billing_export_table.json</code>.'],
+  f:{System:'Google Cloud Billing, BigQuery export',Format:'BigQuery table (nested), extracted by SQL',Cadence:'Several times a day; late rows into the next month',Access:'BigQuery Data Viewer and Job User on the billing dataset',Owner:'Billing account administrator'},
+  files:['raw/gcp_billing_export/','source_systems/gcp/bigquery_billing_export_table.json'],tags:['real','syn']},
+ {id:'saas',c:0,t:'SaaS vendors',s:'GitHub, Atlassian, Datadog…',k:'src',smp:'saas',
+  real:['Tools are billed per seat or per unit on a monthly or annual invoice. The invoice arrives as a PDF by email or in the vendor\'s billing portal and goes to Accounts Payable.','Line detail (SKU, quantity, unit price) is in the invoice or a CSV from the vendor\'s admin console. Usage behind it (hosts, log GB, active users) comes from the product itself, for example Datadog\'s usage attribution by tag.'],
+  syn:['<code>raw/saas_invoices/</code>: GitHub Enterprise and Copilot, Jira and Confluence, Datadog (infra, APM, logs) and PagerDuty invoice lines for June to November, plus Datadog usage attribution by project tag.','A SaaS contract register with terms, committed seats and renewal notice periods is in <code>source_systems/procurement/</code>.'],
+  f:{System:'Vendor billing portals and invoices; Datadog usage attribution',Format:'PDF invoice + CSV line items',Cadence:'Monthly, early in the following month',Access:'Billing-admin role in each vendor console, or copies from AP',Owner:'IT or tool owner; Procurement for contracts'},
+  files:['raw/saas_invoices/','source_systems/procurement/saas_contract_register.csv'],tags:['real','syn']},
+ {id:'ai',c:0,t:'AI provider APIs',s:'Anthropic, OpenAI',k:'src',smp:'anthropic',smp2:'openai',
+  real:['Direct API spend comes from each provider\'s admin reporting API. Anthropic: <code>/v1/organizations/usage_report/messages</code> for tokens and <code>/v1/organizations/cost_report</code> for daily USD by workspace, with an Admin API key. OpenAI: <code>/v1/organization/costs</code> and the usage endpoints, with an admin key.','Both also have console pages with CSV download. The invoice is monthly in arrears, often paid by corporate card.','AI used inside the clouds (Bedrock, Azure OpenAI, Vertex AI) is <b>not</b> here; it arrives in the cloud bills.'],
+  syn:['<code>raw/ai_usage/anthropic_usage_cost.csv</code> (workspaces, API keys, models, cache read and write tokens) and <code>raw/ai_usage/openai_costs.csv</code> (projects, line items).','Example API responses in <code>source_systems/ai_apis/</code>.'],
+  f:{System:'Anthropic Admin API, OpenAI Administration API',Format:'Paginated JSON, flattened to CSV',Cadence:'Daily pull by a scheduled job',Access:'Admin API keys, held by the org owner',Owner:'AI platform lead or Nava Labs; FinOps reads'},
+  files:['raw/ai_usage/','source_systems/ai_apis/'],tags:['real','syn']},
+ {id:'idp',c:0,t:'Identity provider',s:'seats assigned vs active',k:'src asm',smp:'idp',
+  real:['Seat-based tools are checked against the single sign-on directory: who is assigned an app and who actually logged in during the last 30 days. Okta and Microsoft Entra both report this.','It is the source for licence true-ups and deprovisioning, and for the seat counts used to share tool costs.'],
+  syn:['<code>source_systems/identity/idp_app_seat_report_2026-11.csv</code>. Atlassian shows 706 seats assigned and 688 active, which is break R7 in the reconciliation.','Which directory Nava uses is not known.'],
+  f:{System:'Okta or Microsoft Entra ID (which one is assumed)',Format:'Admin report CSV or API',Cadence:'Monthly',Access:'Read-only report admin',Owner:'IT / Security'},
+  files:['source_systems/identity/'],tags:['real','syn','asm']},
+ {id:'erp',c:0,t:'ERP: GL, AP, billing',s:'Deltek Costpoint, likely',k:'src asm',smp:'chargecodes',smp2:'ap',
+  real:['Government contractors run accounting on a project-based ERP that meets DCAA expectations. <b>Deltek Costpoint</b> is the most common at Nava\'s size; Unanet is the other usual choice.','It holds the chart of accounts, the project and charge-code tree (contract, task order, CLIN), the AP subledger where vendor invoices become vouchers, the general ledger and contract billing.','FinOps gets periodic extracts or report access, and sends back a distribution file that says which charge code each cloud dollar belongs to.'],
+  syn:['A Costpoint-style project and charge-code master, an AP voucher register and the November GL in <code>source_systems/erp_costpoint/</code> and <code>governance/reconciliation/</code>.','<b>Nava\'s ERP is not confirmed.</b> The layout follows Costpoint conventions (project id like 2037.CMS-AB2D.ODC, org ids, GL accounts).'],
+  f:{System:'Deltek Costpoint (likely, not confirmed)',Format:'Report extracts (CSV/Excel); distribution file back in',Cadence:'Monthly at close; AP daily',Access:'Read-only project and GL reports, granted by the Controller',Owner:'Controller / Accounting'},
+  files:['source_systems/erp_costpoint/','governance/reconciliation/general_ledger_2026-11.csv'],tags:['real','syn','asm']},
+ {id:'time',c:0,t:'Timekeeping',s:'hours by charge code',k:'src asm',smp:'labor',
+  real:['Every employee records daily hours against charge codes; DCAA expects daily entry, supervisor approval and an audit trail of changes. Costpoint Time and Expense is common.','For FinOps, hours give headcount and seat drivers for sharing tool costs, and labor is billed on the same T&amp;M invoice as the cloud ODCs.'],
+  syn:['<code>source_systems/erp_costpoint/labor_hours_by_charge_code_2026-11.csv</code>: hours by team, charge code and labor category for November (152 working hours, about 700 people).'],
+  f:{System:'Costpoint Time and Expense (assumed)',Format:'Report extract',Cadence:'Semi-monthly, final at close',Access:'Read-only project labor report',Owner:'Accounting / HR'},
+  files:['source_systems/erp_costpoint/labor_hours_by_charge_code_2026-11.csv'],tags:['real','syn','asm']},
+ {id:'con',c:0,t:'Contracts',s:'awards, CLINs, ceilings',k:'src',smp:'clin',
+  real:['The contract file sets what you may bill: pricing type per CLIN (T&amp;M, FFP, labor hour), whether ODCs are a separate cost-reimbursable CLIN, and the ODC ceiling. It lives with the Contracts team, often in a contract management system or SharePoint.','The award ids, vehicles and obligations are public on USAspending and FPDS; the CLIN detail is not.'],
+  syn:['Award ids, vehicles and pricing types are <b>real public data</b> (USAspending). The CLIN layout and ODC ceilings in <code>source_systems/contracts/clin_structure.csv</code> and <code>forecasting/inputs/odc_ceilings.csv</code> are synthetic.'],
+  f:{System:'Contract files; USAspending / FPDS for public fields',Format:'PDF awards and mods; a contract register',Cadence:'On award or modification',Access:'Contracts team',Owner:'Contracts'},
+  files:['source_systems/contracts/clin_structure.csv','reference/projects.csv','public_data/'],tags:['real','syn']},
+ // col 1 landing
+ {id:'s3',c:1,t:'S3 export bucket',s:'payer account',k:'land',
+  real:['A bucket with a policy that lets the AWS billing service write to it. Files are partitioned by billing period, and each refresh overwrites the month.','Teams usually point Athena or a warehouse at it; a small team can just download the month.'],
+  syn:['Path mocked as <code>s3://nava-billing-exports/cur2/nava-cur2-daily/data/BILLING_PERIOD=2026-11/</code>; the files themselves sit in <code>raw/aws_cur2/</code>.'],
+  f:{Lands:'s3://…/BILLING_PERIOD=YYYY-MM/',Retention:'Set by bucket lifecycle',Access:'s3:GetObject via read-only role'},files:['raw/aws_cur2/'],tags:['real','syn']},
+ {id:'blob',c:1,t:'Storage account',s:'Azure Government',k:'land',
+  real:['A blob container in a storage account. Each export run writes to a dated folder with a run id and a manifest listing the part files.'],
+  syn:['Container URI mocked in the Azure manifest; files in <code>raw/azure_cost_export/</code>.'],
+  f:{Lands:'container/folder/YYYYMMDD-YYYYMMDD/runId/',Access:'Storage Blob Data Reader'},files:['raw/azure_cost_export/'],tags:['real','syn']},
+ {id:'bq',c:1,t:'BigQuery dataset',s:'billing_export',k:'land',
+  real:['Google writes to tables named <code>gcp_billing_export_v1_&lt;billing account&gt;</code>. You query it, filter by <code>invoice.month</code>, and save the result.'],
+  syn:['Extract query in <code>source_systems/gcp/bigquery_billing_export_table.json</code>.'],
+  f:{Lands:'BigQuery table, daily partitions',Access:'BigQuery Data Viewer + Job User'},files:['raw/gcp_billing_export/'],tags:['real','syn']},
+ {id:'api',c:1,t:'Scheduled API pulls',s:'CE, AI APIs, Datadog, IdP',k:'land',
+  real:['A small scheduled job (a Lambda, a GitHub Action or a notebook) calls each reporting API every morning, pages through results and writes CSV. Admin keys sit in a secrets manager, never in code.'],
+  syn:['The outputs of that job are the CSVs in <code>raw/ai_usage/</code> and the JSON in <code>source_systems/</code>.'],
+  f:{Lands:'raw/ai_usage/, source_systems/',Cadence:'Daily 7 AM',Access:'Admin keys in a secrets vault'},files:['raw/ai_usage/','source_systems/ai_apis/'],tags:['real','syn']},
+ {id:'ap',c:1,t:'AP inbox and portals',s:'invoices to vouchers',k:'land',smp:'ap',
+  real:['Vendor invoices land in an AP mailbox or vendor portal. AP matches them to a PO, codes them to a GL account and charge code, gets approval and pays. For cloud bills, the coding comes from the FinOps distribution file.'],
+  syn:['<code>source_systems/erp_costpoint/ap_voucher_register_2026-11.csv</code>, including a duplicate GitHub voucher (break R3).'],
+  f:{Lands:'AP subledger in the ERP',Access:'AP report access',Owner:'Accounts Payable'},files:['source_systems/erp_costpoint/ap_voucher_register_2026-11.csv','raw/saas_invoices/'],tags:['real','syn']},
+ {id:'erpx',c:1,t:'ERP report extracts',s:'GL, labor, charge codes',k:'land asm',smp:'gl',
+  real:['At close, Accounting runs standard reports: GL detail by account and project, labor hours by charge code, and the project master. FinOps gets them as Excel or CSV, or reads a reporting database.'],
+  syn:['<code>governance/reconciliation/general_ledger_2026-11.csv</code> (23 lines, includes an accrual, a duplicate and miscodings) and the files in <code>source_systems/erp_costpoint/</code>.'],
+  f:{Lands:'Shared drive or reporting DB',Cadence:'At close',Owner:'Accounting'},files:['source_systems/erp_costpoint/','governance/reconciliation/'],tags:['real','syn','asm']},
+ // col 2 files
+ {id:'raw',c:2,t:'raw/ + source_systems/',s:'native formats, untouched',k:'file',smp:'landing',
+  real:['Good practice is to keep a read-only copy of every native file exactly as received, by month, so any number can be re-derived and audited.'],
+  syn:['<code>raw/</code> holds the six billing feeds; <code>source_systems/</code> holds ERP, contract, identity and API stand-ins. <code>scripts/01_generate_mock_exports.py</code> and <code>source_systems/build_source_systems.py</code> create them. With real data you skip script 01 and drop real exports here.'],
+  f:{Rows:'about 23K raw billing rows',Script:'01_generate_mock_exports.py (synthetic only)'},files:['raw/','source_systems/'],tags:['syn']},
+ {id:'ref',c:2,t:'reference/',s:'the rules: who owns what',k:'file',smp:'acct',smp2:'tagnorm',
+  real:['The mapping tables a FinOps team maintains by hand: account to owner, tag clean-up, naming rules, team sizes, budgets, and each project\'s contract and billing treatment. They come from program managers, HR, Contracts and the cloud team.'],
+  syn:['<code>reference/account_map.csv</code>, <code>tag_normalization.csv</code>, <code>name_pattern_rules.csv</code>, <code>teams.csv</code>, <code>projects.csv</code>, <code>budgets.csv</code>, <code>business_metrics.csv</code>.'],
+  f:{Owner:'FinOps, with change approval',Inputs:'Contracts, HR headcount, program budgets'},files:['reference/'],tags:['real','syn']},
+ // col 3 code
+ {id:'norm',c:3,t:'Normalize to FOCUS',s:'02_normalize_allocate.py',k:'code',
+  real:['<b>FOCUS</b> (FinOps Open Cost and Usage Specification) is the industry standard column set. Each provider\'s columns map to it: BilledCost, EffectiveCost, ListCost, ChargeCategory, ServiceCategory, SubAccountId and so on.','Commitments are amortized: Savings Plan and reservation costs move onto the usage they cover, and credits become their own rows.'],
+  syn:['Step 1 of <code>scripts/02_normalize_allocate.py</code>. AWS Savings Plan math follows the standard CUR formula; the Azure reservation spreads over 12 months; GCP credits are unpacked from the nested array. Output columns are FOCUS 1.2 names plus x_ extensions.'],
+  f:{Input:'raw/ (6 formats)',Output:'one FOCUS table',Check:'BilledCost totals tie to each invoice'},files:['scripts/02_normalize_allocate.py'],tags:['real','syn']},
+ {id:'alloc',c:3,t:'Allocate to projects',s:'tags, rules, account defaults',k:'code',smp:'tagnorm',
+  real:['Every row needs an owner. The usual order is: the resource tag, a cleaned-up tag, a naming rule, the account\'s default owner, and otherwise "Unallocated", which someone must chase.','Tag compliance is the core FinOps health metric.'],
+  syn:['First match wins and is recorded in <code>x_AllocationMethod</code>. In November: $60.6K by tag, $6.9K by cleaned tag, $4.1K by naming rule, $3.4K by account default, $3.5K unallocated.'],
+  f:{Input:'FOCUS rows + reference/',Output:'x_Project, x_Environment, x_Team'},files:['scripts/02_normalize_allocate.py','reference/tag_normalization.csv'],tags:['real','syn']},
+ {id:'split',c:3,t:'Split shared costs',s:'and set billability',k:'code',smp:'teams',
+  real:['Shared costs (platform accounts, support plans, observability, seat-based tools) are spread with a driver that matches how they are used. Then each project is mapped to its contract to say whether its costs are billable ODCs (T&amp;M), absorbed (FFP) or indirect.'],
+  syn:['AWS shared services pro rata on AWS spend; Datadog by usage attribution; GitHub, Copilot and Claude Code by engineering seats; Jira and Confluence by headcount; PagerDuty by on-call users. The split must conserve every cent (the script asserts it). Billability comes from <code>reference/projects.csv</code>.'],
+  f:{Output:'curated/focus_unified_allocated.csv',Rule:'Only direct costs are billed on T&M; shared costs stay in overhead'},files:['scripts/02_normalize_allocate.py','reference/teams.csv','reference/projects.csv'],tags:['real','syn']},
+ {id:'s05',c:3,t:'Score and track',s:'05_optimization_…py',k:'code',
+  real:['FinOps teams track savings realized against estimates, unit costs (cost per claim, per API call) and forecast accuracy, monthly.'],
+  syn:['Builds the optimization tracker, realized savings, forecast backtest and scorecard from the FOCUS data and <code>reference/business_metrics.csv</code>.'],
+  f:{Output:'4 curated CSVs'},files:['scripts/05_optimization_scorecard.py'],tags:['real','syn']},
+ // col 4 curated
+ {id:'focus',c:4,t:'FOCUS tables',s:'direct + allocated',k:'file',smp:'focus',
+  real:['The single source of truth for analysis. Everything downstream reads this, never the raw exports.'],
+  syn:['<code>curated/focus_unified_direct.csv</code> and <code>curated/focus_unified_allocated.csv</code>. Note the GitHub rows: one invoice line becomes one row per team share.'],
+  f:{Rows:'23,383 direct, 47,102 allocated',Grain:'day x resource x charge'},files:['curated/focus_unified_direct.csv','curated/focus_unified_allocated.csv'],tags:['syn']},
+ {id:'summ',c:4,t:'Summary, anomalies',s:'monthly by project',k:'file',smp:'summary',smp2:'anoms',
+  real:['A monthly pivot by project and spend type, and a list of anomalies with a status (expected or needs action).'],
+  syn:['<code>curated/monthly_summary_by_project.csv</code> and <code>curated/anomalies.csv</code> (trailing 14-day median baseline; a Bedrock loop, an idle GPU, debug logging, and Open Enrollment marked expected).'],
+  f:{Built:'02 (anomalies) and 03 (summary)'},files:['curated/monthly_summary_by_project.csv','curated/anomalies.csv'],tags:['syn']},
+ {id:'score',c:4,t:'Scorecard and savings',s:'tracker, backtest',k:'file',
+  real:['The numbers behind "is FinOps working": savings, unit cost, tag compliance, commitment coverage, forecast error.'],
+  syn:['<code>curated/optimization_tracker.csv</code>, <code>savings_realized_monthly.csv</code>, <code>forecast_backtest.csv</code>, <code>finops_scorecard_monthly.csv</code>.'],
+  f:{Built:'05'},files:['curated/'],tags:['syn']},
+ // col 5 outputs
+ {id:'dash',c:5,t:'Spend dashboard',s:'03_build_reports.py',k:'out',
+  real:['A self-serve view by project, environment, team and contract, with budget vs actual and anomalies. In practice this is often a BI tool (Power BI, QuickSight, Looker) on top of the FOCUS table.'],
+  syn:['<code>dashboard/finops_dashboard.html</code> reads <code>dashboard_data.json</code>, which 03 builds from curated/. The same script writes <code>reports/monthly_spend_report_2026-11.md</code>.'],
+  f:{Audience:'Program leads, Finance',Refresh:'Daily (synthetic: monthly)'},files:['scripts/03_build_reports.py','dashboard/'],tags:['syn']},
+ {id:'wb',c:5,t:'Finance workbook',s:'04_export_workbook.py',k:'out',
+  real:['Finance still wants Excel: budget vs actual, pivots and the detail behind every number.'],
+  syn:['<code>reports/finops_spend_workbook.xlsx</code>: Budget vs actual, Programs and contracts, Project x month, Domain x month, Anomalies, Scorecard, Optimization tracker, Savings, Forecast accuracy, FOCUS monthly.'],
+  f:{Audience:'Finance and Accounting'},files:['scripts/04_export_workbook.py','reports/finops_spend_workbook.xlsx'],tags:['syn']},
+ {id:'deck',c:5,t:'Monthly review deck',s:'06_build_review_deck.py',k:'out',
+  real:['A short pack for Finance leadership at close + 5: total vs budget, top variances with reasons, savings, risks and asks, plus client appendices where a client sees their costs.'],
+  syn:['<code>decks/monthly_spend_review/</code>, 16 slides, published as the monthly spend review deck.'],
+  f:{Audience:'CFO, Finance leadership; CMS appendix'},files:['scripts/06_build_review_deck.py','decks/monthly_spend_review/'],tags:['syn']},
+ {id:'fc',c:5,t:'Forecast and budget',s:'build_forecast.py',k:'out',smp:'runway',
+  real:['Run rate plus roadmap drivers gives a forecast per contract, compared to budget and to the ODC ceiling, with early warnings and a savings backlog.'],
+  syn:['<code>forecasting/build_forecast.py</code> and <code>export_workbook.py</code> write <code>forecasting/output/</code>, the forecast page and <code>finops_budget_forecast_workbook.xlsx</code>.'],
+  f:{Audience:'CFO, program managers, Contracts'},files:['forecasting/'],tags:['syn']},
+ {id:'gov',c:5,t:'Governance and recon',s:'governance/scripts',k:'out',smp:'recon',
+  real:['Budgets and alerts as code, the month\'s three-way match of usage, invoice and ledger, and the allowability and billing rules.'],
+  syn:['<code>governance/scripts/05_governance_controls.py</code> reads curated/ plus the synthetic GL and invoices, and writes controls, billing backup, reconciliation, AJEs and <code>governance_workbook.xlsx</code>; 06 builds the page.'],
+  f:{Audience:'Controller, Accounting, Security'},files:['governance/'],tags:['syn']},
+ {id:'acct',c:5,t:'Accounting and billing',s:'back into the ERP',k:'out asm',smp:'backup',
+  real:['What leaves FinOps for the books: the distribution file that codes each cloud invoice to charge codes, the accrual estimate, adjusting entries for breaks, and the T&amp;M ODC billing backup that supports the client invoice.'],
+  syn:['<code>governance/billing/tm_odc_billing_backup_2026-11.csv</code>, <code>governance/reconciliation/adjusting_entries_2026-11.csv</code>. Whether Nava bills cloud as ODCs at all is assumed; see the day-1 questions.'],
+  f:{Audience:'Accounting, Billing, Contracts',When:'Close + 3 business days'},files:['governance/billing/','governance/reconciliation/'],tags:['syn','asm']},
+];
+const E = [
+ ['aws','s3','CUR 2.0 files'],['ce','api','GetCostAndUsage'],['azure','blob','export runs'],['gcp','bq','streams rows'],['ai','api','admin API'],['saas','ap','invoices'],['saas','api','usage attribution'],['idp','api','seat report'],['erp','erpx','close reports'],['erp','ap','AP subledger'],['time','erpx','hours'],['con','ref','pricing, CLINs'],
+ ['s3','raw','download'],['blob','raw','download'],['bq','raw','SQL extract'],['api','raw','daily CSV'],['ap','raw','line items'],['erpx','raw','extracts'],['erpx','ref','charge codes'],
+ ['raw','norm','6 formats'],['ref','alloc','rules'],['ref','split','drivers'],['norm','alloc','FOCUS rows'],['alloc','split','direct rows'],['split','focus','allocated rows'],['norm','summ','anomaly scan'],['focus','summ','pivot'],['focus','s05','actuals'],['s05','score','writes'],
+ ['focus','dash','reads'],['summ','dash','reads'],['score','dash','reads'],['focus','wb','reads'],['summ','wb','reads'],['score','deck','reads'],['summ','deck','reads'],['focus','fc','reads'],['summ','fc','run rate'],['score','fc','savings'],['focus','gov','reads'],['erpx','gov','GL, invoices'],['gov','acct','backup, AJEs']
+];
+const COLS = ['Source systems','Landing','Files on disk','Scripts','Curated tables','Outputs'];
+
+/* ---------------------------------------------------------------- draw flow */
+const svg = document.getElementById('flow');
+const W = 1440, NW = 186, NH = 44, GAP = 12, TOP = 34;
+const colX = i => 8 + i * ((W - 16 - NW) / 5);
+const byCol = [0,1,2,3,4,5].map(c => N.filter(n => n.c === c));
+const H = TOP + Math.max(...byCol.map(a => a.length)) * (NH + GAP) + 10;
+byCol.forEach(a => { const tot = a.length * (NH + GAP) - GAP; const y0 = TOP + ((H - TOP - 10) - tot) / 2; a.forEach((n, i) => { n.x = colX(n.c); n.y = y0 + i * (NH + GAP); }); });
+const idx = Object.fromEntries(N.map(n => [n.id, n]));
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+let h = `<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor" opacity=".55"/></marker></defs>`;
+h += COLS.map((c, i) => `<text class="colh" x="${colX(i) + NW / 2}" y="16" text-anchor="middle">${c}</text>`).join('');
+h += E.map(([a, b, l], i) => { const A = idx[a], B = idx[b]; const x1 = A.x + NW, y1 = A.y + NH / 2, x2 = B.x - 2, y2 = B.y + NH / 2; const mx = (x1 + x2) / 2;
+  return `<path class="e" data-i="${i}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" marker-end="url(#ar)"/>`; }).join('');
+h += E.map(([a, b, l], i) => { const A = idx[a], B = idx[b]; const x = (A.x + NW + B.x) / 2, y = (A.y + B.y) / 2 + NH / 2; const w = l.length * 6.4 + 10;
+  return `<rect class="elbg" data-i="${i}" x="${x - w / 2}" y="${y - 9}" width="${w}" height="16" rx="5"/><text class="el" data-i="${i}" x="${x}" y="${y + 3}" text-anchor="middle">${esc(l)}</text>`; }).join('');
+h += N.map(n => `<g class="node ${n.k}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}: ${esc(n.s)}"><rect class="b" x="${n.x}" y="${n.y}" width="${NW}" height="${NH}" rx="10"/><text x="${n.x + 12}" y="${n.y + 19}">${esc(n.t)}</text><text class="s" x="${n.x + 12}" y="${n.y + 34}">${esc(n.s)}</text></g>`).join('');
+svg.innerHTML = h;
+
+const drill = document.getElementById('drill');
+function select(id, scroll) {
+  const n = idx[id]; if (!n) return;
+  svg.classList.add('dim');
+  svg.querySelectorAll('.node').forEach(g => g.classList.toggle('sel', g.dataset.id === id));
+  const linked = new Set([id]);
+  E.forEach(([a, b], i) => { const on = a === id || b === id; if (on) { linked.add(a); linked.add(b); }
+    svg.querySelectorAll(`[data-i="${i}"]`).forEach(el => el.classList.toggle('on', on)); });
+  svg.querySelectorAll('.node').forEach(g => g.classList.toggle('hl', linked.has(g.dataset.id)));
+  const ins = E.filter(e => e[1] === id).map(e => idx[e[0]].t), outs = E.filter(e => e[0] === id).map(e => idx[e[1]].t);
+  drill.innerHTML = `<div class="keys" style="margin:0 0 8px">${n.tags.map(chip).join('')}<span class="exp">${COLS[n.c]}</span></div>
+   <h3>${esc(n.t)}</h3><div class="sub">${esc(n.s)}${ins.length ? ` · fed by ${ins.map(esc).join(', ')}` : ''}${outs.length ? ` · feeds ${outs.map(esc).join(', ')}` : ''}</div>
+   <div class="cols2"><div class="panel real"><h4>How it works in real life ${chip('real')}</h4><ul>${n.real.map(x => `<li>${x}</li>`).join('')}</ul></div>
+   <div class="panel syn"><h4>How the portfolio mimics it ${chip('syn')}</h4><ul>${n.syn.map(x => `<li>${x}</li>`).join('')}</ul></div></div>
+   <div class="facts">${Object.entries(n.f).map(([k, v]) => `<div class="fact"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`).join('')}</div>
+   ${[n.smp, n.smp2].filter(Boolean).map(k => `<div class="samp"><div class="cap">${chip('syn')}<span>Sample rows from <code>${esc(S[k].path)}</code></span></div>${table(S[k])}</div>`).join('')}
+   <div class="files">${n.files.map(f => `<code>finops/${esc(f)}</code>`).join('')}</div>`;
+  try { history.replaceState(null, '', '#map'); localStorage.setItem('pm-node', id); } catch (e) {}
+  if (scroll && window.innerWidth < 1100) drill.scrollIntoView({block: 'start'});
+}
+svg.addEventListener('click', e => { const g = e.target.closest('.node'); if (g) select(g.dataset.id, true); });
+svg.addEventListener('keydown', e => { const g = e.target.closest('.node'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(g.dataset.id, true); } });
+let start = 'aws'; try { start = localStorage.getItem('pm-node') || 'aws'; } catch (e) {}
+select(idx[start] ? start : 'aws', false);
+
+/* ---------------------------------------------------------------- sources table */
+const SRC = [
+ ['Cloud: AWS (GovCloud)', 'AWS Data Exports, CUR 2.0, created in the payer account (the standard account linked to GovCloud)', 'Daily-refreshed CSV.gz or Parquet in S3', 'raw/aws_cur2/ (CUR 2.0 columns)', ['real','syn']],
+ ['Cloud: AWS quick look', 'AWS Cost Explorer API and console', 'JSON or CSV, about 24 h lag', 'source_systems/aws/…json', ['real','syn']],
+ ['Cloud: Azure Government', 'Azure Cost Management exports at the EA billing scope', 'CSV.gz or Parquet in a storage account', 'raw/azure_cost_export/ (EA 2024-08-01 schema)', ['real','syn','asm']],
+ ['Cloud: Google Cloud', 'Cloud Billing export to BigQuery', 'Rows in a BigQuery table, queried with SQL', 'raw/gcp_billing_export/', ['real','syn']],
+ ['AI tokens: Bedrock, Azure OpenAI, Vertex', 'The cloud bills above', 'Lines in CUR, Azure export, BigQuery', 'Bedrock, Foundry Models and Vertex AI rows', ['real','syn']],
+ ['AI tokens: direct API', 'Anthropic Admin API (usage and cost report); OpenAI Administration API (costs, usage)', 'Paginated JSON, daily buckets', 'raw/ai_usage/', ['real','syn']],
+ ['Tools: GitHub, Atlassian, Datadog, PagerDuty', 'Vendor billing portals, invoices to AP; Datadog usage attribution', 'PDF invoice + CSV line items', 'raw/saas_invoices/', ['real','syn']],
+ ['Seats in use', 'Identity provider (Okta or Entra)', 'Assigned vs active report', 'source_systems/identity/', ['syn','asm']],
+ ['Ledger, AP, billing', 'ERP, likely Deltek Costpoint', 'Report extracts at close', 'source_systems/erp_costpoint/, governance/reconciliation/', ['syn','asm']],
+ ['Labor hours', 'Timekeeping, likely Costpoint Time and Expense', 'Hours by charge code', 'source_systems/erp_costpoint/labor_hours…', ['syn','asm']],
+ ['Contract terms', 'Contract files; USAspending and FPDS for public fields', 'Awards, mods, CLIN tables', 'reference/projects.csv (real ids), source_systems/contracts/ (synthetic CLINs)', ['real','syn']],
+ ['Client-owned cloud (many CMS systems)', 'The client\'s own cloud program and billing account', 'Often nothing; at best a monthly report from the client', 'Not modeled: in the portfolio, CMS environments sit in Nava\'s accounts', ['asm']],
+];
+document.querySelector('#srcTable tbody').innerHTML = SRC.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><code>${esc(r[3])}</code></td><td>${r[4].map(chip).join(' ')}</td></tr>`).join('');
+
+/* ---------------------------------------------------------------- ingestion table */
+const ING = [
+ ['AWS CUR 2.0', 'S3 bucket in the payer account', 'CSV.gz or Parquet + manifest', 'At least daily; final 2 to 3 days after month end', 'Read-only IAM role, s3:GetObject on the export prefix', 'Cloud platform / IT (payer account)'],
+ ['AWS Cost Explorer', 'API response', 'JSON', 'On demand', 'ce:GetCostAndUsage in the payer account', 'FinOps'],
+ ['Azure Government export', 'Blob container (*.usgovcloudapi.net)', 'CSV.gz or Parquet + manifest.json', 'Daily month-to-date', 'Cost Management Reader on billing scope; Storage Blob Data Reader', 'Cloud platform; EA admin'],
+ ['GCP billing export', 'BigQuery dataset', 'Nested table', 'Several times a day', 'BigQuery Data Viewer + Job User', 'Billing account admin'],
+ ['Anthropic, OpenAI', 'Scheduled job writes CSV', 'Paginated JSON', 'Daily', 'Admin API keys in a secrets vault', 'AI platform lead; FinOps reads'],
+ ['SaaS invoices', 'AP mailbox, vendor portals', 'PDF + CSV', 'Monthly', 'Billing admin in each console, or copies from AP', 'IT / tool owners; AP'],
+ ['Datadog usage attribution', 'Datadog UI or API', 'CSV', 'Monthly', 'Datadog usage read permission', 'Platform engineering'],
+ ['IdP seat report', 'Admin report', 'CSV', 'Monthly', 'Report-only admin', 'IT / Security'],
+ ['GL, AP vouchers, labor', 'ERP reports', 'Excel or CSV', 'At close (AP daily)', 'Read-only project and GL reports', 'Controller'],
+ ['Contract terms', 'Contracts system / SharePoint', 'PDF, register', 'On award or mod', 'Read access to the contract file', 'Contracts'],
+];
+document.querySelector('#ingTable tbody').innerHTML = ING.map(r => `<tr>${r.map((v, i) => `<td>${i ? esc(v) : `<b>${esc(v)}</b>`}</td>`).join('')}</tr>`).join('');
+document.getElementById('landTable').innerHTML = `<thead><tr>${S.landing.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${S.landing.rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+/* ---------------------------------------------------------------- transformation steps */
+const AL = [['Tag', 60587], ['Shared: engineering seats', 24519], ['Shared: headcount', 16923], ['Shared: Datadog usage', 7469], ['Tag (normalized)', 6921], ['Shared: pro rata AWS', 6903], ['Name-pattern rule', 4086], ['Shared: on-call users', 3977], ['Unallocated', 3524], ['Account default', 3405]];
+const amax = Math.max(...AL.map(a => a[1]));
+const STEPS = [
+ ['Land the native files', '01_generate_mock_exports.py (synthetic only), source_systems/build_source_systems.py', 'Copy each export, unchanged, into a dated folder. With real data this is a download or a sync job, and script 01 is skipped.', ['raw/', 'source_systems/']],
+ ['Map six formats to FOCUS', '02_normalize_allocate.py, step 1', 'Rename and reshape each provider\'s columns into FOCUS 1.2. Amortize the AWS Savings Plan and Azure reservation, unpack GCP credits, and tag each row Cloud, Token, Tool or Platform.', ['raw/', 'curated/focus_unified_direct.csv'], `<div class="rule"><span>line_item_unblended_cost</span><b>→</b><span>BilledCost</span><b>·</b><span>savings_plan_effective_cost</span><b>→</b><span>EffectiveCost</span><b>·</b><span>CostInBillingCurrency</span><b>→</b><span>BilledCost</span><b>·</b><span>cost + credits</span><b>→</b><span>EffectiveCost</span></div>`],
+ ['Give every row an owner', '02_normalize_allocate.py, step 3', 'First match wins: the tag, the cleaned tag (Staging, stage and stg all become staging), a naming rule (va-claims-…), the account default, otherwise Unallocated.', ['reference/tag_normalization.csv', 'reference/name_pattern_rules.csv', 'reference/account_map.csv'], `<div class="rule"><span>Tag</span><b>→</b><span>Normalized tag</span><b>→</b><span>Name rule</span><b>→</b><span>Account default</span><b>→</b><span>Unallocated</span></div>`],
+ ['Spread shared costs', '02_normalize_allocate.py, step 4', 'Each shared pool is split with its own driver and the script checks that not a cent is lost. November, by how each dollar was assigned:', ['reference/teams.csv', 'raw/saas_invoices/datadog_usage_attribution.csv', 'curated/focus_unified_allocated.csv'],
+   `<div class="bars">${AL.map(([l, v]) => `<div class="br"><span>${l}</span><span class="t"><span class="f ${l.startsWith('Shared') ? 'p' : l === 'Unallocated' ? 'u' : ''}" style="width:${v / amax * 100}%"></span></span><span class="num">$${(v / 1000).toFixed(1)}K</span></div>`).join('')}</div>`],
+ ['Tie projects to contracts and billing', '02_normalize_allocate.py, step 4; governance/scripts/05', 'Each project carries its award id and pricing type. T&M direct costs are billable ODCs, FFP costs are absorbed in the fixed price, state contracts are "to confirm", internal work is overhead or IR&D. Shared costs are never billed directly; they stay in the indirect pool.', ['reference/projects.csv', 'governance/billing/'], `<div class="rule"><span>T&amp;M → bill at EffectiveCost</span><span>FFP → hits margin</span><span>State → confirm terms</span><span>Internal → indirect pool</span></div>`],
+ ['Detect anomalies', '02_normalize_allocate.py, step 5; 03 labels them', 'Daily direct spend per project, environment and service against a trailing 14-day median. Known business events (Medicare Open Enrollment) are marked expected.', ['curated/anomalies.csv']],
+ ['Measure and forecast', '05_optimization_scorecard.py; forecasting/build_forecast.py', 'Savings realized vs estimate, unit costs, tag compliance, forecast backtest; then run rate plus roadmap drivers for the FY27 forecast and ODC ceiling runway.', ['curated/', 'forecasting/output/']],
+ ['Reconcile and post back', 'governance/scripts/05_governance_controls.py', 'Three-way match of usage (BilledCost), invoice and GL per vendor; breaks get a root cause and an adjusting entry before ODCs are invoiced.', ['governance/reconciliation/', 'governance/billing/']],
+];
+document.getElementById('steps').innerHTML = STEPS.map((s, i) => `<div class="step"><div class="n">${i + 1}</div><div><h3>${esc(s[0])}</h3><div class="sub" style="color:var(--mute);font-size:14px"><code>${esc(s[1])}</code></div><p>${esc(s[2])}</p>${s[4] || ''}<div class="files">${s[3].map(f => `<code>${esc(f)}</code>`).join('')}</div></div></div>`).join('');
+
+/* ---------------------------------------------------------------- outputs table */
+const OUT = [
+ ['Spend dashboard', 'scripts/03_build_reports.py', 'focus_unified_*, monthly summary, anomalies, scorecard, budgets', 'Program leads, Finance', 'Daily in practice; monthly here'],
+ ['Monthly spend report (markdown)', 'scripts/03_build_reports.py', 'Same as the dashboard', 'Finance', 'Close + 5'],
+ ['Finance spend workbook', 'scripts/04_export_workbook.py', 'FOCUS monthly, budgets, scorecard, tracker', 'Finance and Accounting', 'Close + 5'],
+ ['Monthly review deck', 'scripts/06_build_review_deck.py', 'Scorecard, savings, summary, anomalies', 'CFO, Finance leadership, CMS appendix', 'Close + 5'],
+ ['Forecast page and workbook', 'forecasting/build_forecast.py, export_workbook.py', 'Curated tables, roadmap drivers, FY27 budget, ODC ceilings', 'CFO, program managers, Contracts', 'Monthly, plus mid-month check'],
+ ['Governance page and workbook', 'governance/scripts/05, 06', 'Curated tables, GL, vendor invoices, budgets', 'Controller, Accounting, Security', 'Close + 3'],
+ ['Billing backup and adjusting entries', 'governance/scripts/05', 'Allocated FOCUS (direct, T&M), recon breaks', 'Accounting, Billing, Contracts', 'Close + 3, before invoicing'],
+];
+document.querySelector('#outTable tbody').innerHTML = OUT.map(r => `<tr>${r.map((v, i) => `<td>${i === 1 ? `<code>${esc(v)}</code>` : i ? esc(v) : `<b>${esc(v)}</b>`}</td>`).join('')}</tr>`).join('');
+
+/* ---------------------------------------------------------------- trace */
+const TR = [
+ ['1 · AWS writes the line', '$99.09', 'CUR 2.0 row in the payer account\'s export, Nov 12', 'line_item_usage_account_name: <b>cms-ab2d-prod</b><br>line_item_usage_type: UGW1-Fargate-vCPU-Hours<br>usage_amount: 2,003.81 vCPU-h × $0.04945<br>resource_tags: {"user_project": "<b>cms-ab2d</b>", "user_env": "prod"}', 'raw/aws_cur2/cur2_2026-11.csv', 'real'],
+ ['2 · It lands', '$99.09', 'S3, then the raw folder, unchanged', 's3://…/BILLING_PERIOD=2026-11/…csv.gz<br>arrived Dec 2, 6:15 AM (final)', 'raw/aws_cur2/', 'real'],
+ ['3 · Normalized to FOCUS', '$99.09', 'Same charge in standard columns', 'BilledCost 99.09 · EffectiveCost 99.09<br>ServiceName: Amazon ECS (Fargate)<br>ServiceCategory: Compute · x_SpendDomain: <b>Cloud</b>', 'curated/focus_unified_direct.csv', 'syn'],
+ ['4 · Owner assigned', '$99.09', 'Tag matched on the first try', 'x_Project: <b>cms-ab2d</b> · x_Environment: prod<br>x_AllocationMethod: <b>Tag</b> · x_CostType: Direct', 'curated/focus_unified_allocated.csv', 'syn'],
+ ['5 · Contract and billing', '$99.09', 'AB2D is a T&M order on GSA MAS', 'award 75FCMC23F0009 (real)<br>x_Billability: <b>Billable ODC (T&amp;M)</b><br>bill at EffectiveCost', 'reference/projects.csv', 'real'],
+ ['6 · Rolled up', '$12,272', 'AB2D direct cloud, November', 'monthly_summary_by_project: cms-ab2d · Cloud · 2026-11 = 12,272.09<br>plus $8.9K of shared platform, tool and token costs that stay in overhead', 'curated/monthly_summary_by_project.csv', 'syn'],
+ ['7 · Booked', '$11,844', 'Day-1 accrual to the ledger', 'ACC-1130-AWS · account 5200 Direct ODC<br>charge code <b>CMS-AB2D.ODC</b><br>from Cost Explorer, so Nov 30 is missing until the true-up', 'governance/reconciliation/general_ledger_2026-11.csv', 'syn'],
+ ['8 · Billed to CMS', '$3,968', 'T&M ODC billing backup line', 'cms-ab2d-prod · Amazon ECS (Fargate) prod<br>60 line items, effective $3,968.36<br>goes with the invoice for CLIN 0002', 'governance/billing/tm_odc_billing_backup_2026-11.csv', 'syn'],
+ ['9 · Watched against the ceiling', '88.6%', 'AB2D option period 3 ODC ceiling', '$155,878 burned of $176,000 · forecast 95.6% by Dec 31<br>option period 4 forecast 107%: flag to Contracts', 'forecasting/output/odc_ceiling_runway.csv', 'syn'],
+ ['10 · Seen by people', 'Dashboard + deck', 'Where the CFO sees it', 'Dashboard: CMS AB2D, Cloud, prod<br>Review deck: CMS appendix slide<br>Workbook: Programs and contracts tab', 'dashboard/, decks/, reports/', 'syn'],
+];
+const tr = document.getElementById('traceRow');
+tr.innerHTML = TR.map(t => `<div class="tc"><div class="k">${esc(t[0])}</div><div class="amt">${esc(t[1])}</div><div>${esc(t[2])}</div><div class="kv">${t[3]}</div><div class="files"><code>${esc(t[4])}</code></div><div>${chip(t[5])}</div></div>`).join('');
+const stepT = d => { const c = tr.querySelector('.tc'); tr.scrollBy({left: d * (c.offsetWidth + 14), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); };
+document.getElementById('tPrev').onclick = () => stepT(-1); document.getElementById('tNext').onclick = () => stepT(1);
+tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); stepT(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); stepT(-1); } });
+
+/* ---------------------------------------------------------------- calendar */
+const EV = {
+ d1: [['ev', 'Pull AI APIs and Cost Explorer', 'The 7 AM job pulls Anthropic and OpenAI cost reports; you pull Cost Explorer for AWS. Azure and GCP month-to-date are checked but not final.', 'FinOps (R/A)', 'source_systems/aws/, raw/ai_usage/'],
+      ['fin', 'Book the tech-spend accrual', 'Accounting needs an estimate of November cloud and AI cost before invoices arrive. You send it by charge code; Cost Explorer is a day behind, which later shows up as break R1 ($2,123).', 'FinOps (R), Accounting (A)', 'general_ledger_2026-11.csv, ACC-1130-AWS'],
+      ['ev', 'Timesheets final', 'November hours are approved; headcount and seat drivers for the shared-cost split are refreshed.', 'Accounting / HR (R)', 'labor_hours_by_charge_code_2026-11.csv']],
+ d2: [['ev', 'Final CUR, Azure, GCP land', 'AWS final CUR and invoice arrive with the Azure export and the BigQuery data. The month is now complete on the usage side.', 'FinOps (R)', 'raw/aws_cur2/, raw/azure_cost_export/, raw/gcp_billing_export/'],
+      ['ev', 'Run the pipeline', 'Scripts 02, 05, 03 and 04: normalize to FOCUS, allocate, split shared costs, detect anomalies, refresh scorecard, dashboard and workbook. Check BilledCost ties to each invoice.', 'FinOps (R/A)', 'scripts/run_all.sh'],
+      ['ev', 'Chase unallocated spend', '$3.5K had no owner in November (untagged Bedrock, orphaned volumes). Ask the engineering leads to claim it before it is billed or overheaded.', 'FinOps (R), Eng leads (R)', 'curated/focus_unified_allocated.csv']],
+ d3: [['fin', 'Three-way reconciliation', 'Usage vs invoice vs GL for nine vendors. Eight breaks in November: an accrual timing gap, a miscoded subscription, a duplicate GitHub voucher, a missed GCP credit, Anthropic in the wrong cost pool, an unrecorded OpenAI liability, an Atlassian seat true-up and conference costs on a software account.', 'FinOps (R), Accounting (A)', 'governance/reconciliation/'],
+      ['fin', 'Distribution file and ODC backup to Accounting', 'Charge-code split of each cloud invoice, and the T&M ODC billing backup by award, account and service.', 'FinOps (R), Accounting (A), Contracts (C)', 'governance/billing/tm_odc_billing_backup_2026-11.csv']],
+ d4: [['fin', 'Adjusting entries posted, suspense cleared', 'Accounting posts the AJEs; suspense account 1950 should be $0 before billing.', 'Accounting (R/A), FinOps (C)', 'adjusting_entries_2026-11.csv'],
+      ['ev', 'Variance commentary', 'Ask each program lead to explain variances over the threshold, using the anomaly list and roadmap drivers.', 'FinOps (A), PMs (R)', 'curated/anomalies.csv']],
+ d5: [['rev', 'Monthly spend review', 'Finance leadership: $138.3K, +2.0% vs budget, $9.4K savings, December outlook. CMS appendix where the client sees its costs.', 'FinOps (A/R), PMs (R), Finance (C), CFO (I)', 'decks/monthly_spend_review/'],
+      ['fin', 'T&M invoices go out', 'Billing sends client invoices with the ODC backup attached.', 'Accounting (A), FinOps (R)', 'governance/billing/']],
+ d8: [['ev', 'Forecast refresh', 'Re-run the forecast with November actuals: EAC by contract, ODC ceiling runway, early warnings, savings backlog.', 'FinOps (R), PMs (C)', 'forecasting/']],
+ d10: [['ev', 'Savings and anomaly follow-up', 'Check engineering closed the idle GPU (Sev 2) and the IL debug logging; update the optimization tracker.', 'FinOps (A), Eng leads (R)', 'curated/optimization_tracker.csv']],
+ d15: [['rev', 'Mid-month forecast check', 'Compare month-to-date to forecast; warn program leads early if a budget or ceiling will be missed.', 'FinOps (R), PMs (I)', 'forecasting/output/early_warning_flags.csv']],
+};
+const days = []; for (let d = 1; d <= 18; d++) { const dt = new Date(2026, 11, d); const wd = dt.getDay(); if (wd === 0 || wd === 6) continue; days.push(d); }
+let bd = 0;
+const cal = document.getElementById('cal');
+cal.innerHTML = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map(d => `<div class="dh">${d}</div>`).join('') + '<div class="day off blank"></div>' +
+  days.map(d => { bd++; const evs = d <= 7 ? (EV['d' + bd] || []) : (EV['d' + d] || []);
+   return `<div class="day ${evs.length ? 'key' : ''}"><div class="d"><span>Dec ${d}</span><small>BD ${bd}</small></div>${evs.map((e, i) => `<button type="button" class="ev ${e[0]}" data-k="${d <= 7 ? 'd' + bd : 'd' + d}" data-i="${i}">${esc(e[1])}</button>`).join('')}<div style="font-size:11.5px;color:var(--mute)">Daily anomaly digest${new Date(2026, 11, d).getDay() === 1 ? ' · weekly idle and untagged report' : ''}</div></div>`; }).join('');
+const evd = document.getElementById('evd');
+cal.addEventListener('click', e => { const b = e.target.closest('.ev'); if (!b) return; const x = EV[b.dataset.k][+b.dataset.i];
+  evd.innerHTML = `<div class="keys" style="margin:0 0 6px">${chip('syn')}${chip('asm')}</div><h3>${esc(x[1])}</h3><p>${esc(x[2])}</p><div class="facts"><div class="fact"><div class="k">Who</div><div class="v">${esc(x[3])}</div></div><div class="fact"><div class="k">Files</div><div class="v"><code>${esc(x[4])}</code></div></div></div>`; });
+cal.querySelector('.ev').click();
+document.querySelector('#cadTable tbody').innerHTML = [
+ ['Daily', 'Read the anomaly digest; triage Sev 1 and 2 within 24 hours', 'Cost Anomaly Detection, Azure budgets, curated/anomalies.csv'],
+ ['Weekly', 'Idle and untagged resource report to engineering leads; tag-compliance %', 'CUR, Azure export, tag policy'],
+ ['Monthly', 'Close: accrual, pipeline, reconciliation, billing backup, review deck, forecast', 'Everything on this page'],
+ ['Quarterly', 'Budget reset with program leads; Savings Plan and reservation coverage; service catalog review', 'Scorecard, commitments, catalog'],
+ ['Annually', 'Policy review and CFO sign-off; SaaS renewals planned 30 to 90 days ahead', 'Governance process, SaaS contract register'],
+].map(r => `<tr><td><b>${r[0]}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+
+/* ---------------------------------------------------------------- RACI */
+const RH = ['Activity', 'FinOps manager', 'Eng team lead', 'Program / project mgr', 'Finance & Accounting', 'Contracts', 'Security / platform', 'CFO'];
+const RR = [
+ ['Get read access to billing exports and ERP reports', 'A/R', 'I', 'I', 'C', 'I', 'R', 'I'],
+ ['Define tagging and account standards', 'A/R', 'C', 'I', 'C', 'I', 'R', 'I'],
+ ['Enforce guardrails (tag policy, SCPs, Azure Policy)', 'A', 'I', 'I', 'I', 'I', 'R', 'I'],
+ ['Maintain reference mappings (accounts, tags, projects)', 'A/R', 'C', 'C', 'C', 'C', 'C', 'I'],
+ ['Set monthly budgets per project and contract', 'R', 'C', 'A', 'C', 'C', 'I', 'I'],
+ ['Configure budgets, alerts and anomaly monitors', 'A/R', 'I', 'I', 'I', 'I', 'C', 'I'],
+ ['Triage anomaly alerts (first 24 h)', 'A', 'R', 'I', 'I', 'I', 'C', 'I'],
+ ['Resolve anomaly (stop, resize, fix code)', 'C', 'A/R', 'I', 'I', 'I', 'C', 'I'],
+ ['Month-end accrual estimate', 'R', 'I', 'I', 'A', 'I', 'I', 'I'],
+ ['Cost-allowability determination', 'C', 'I', 'I', 'A/R', 'C', 'I', 'I'],
+ ['Billing ODCs on T&M invoices', 'R', 'I', 'C', 'A', 'C', 'I', 'I'],
+ ['Invoice-usage-GL reconciliation', 'R', 'I', 'I', 'A', 'I', 'I', 'I'],
+ ['Monthly spend review with variance explanations', 'A/R', 'C', 'R', 'C', 'I', 'I', 'I'],
+ ['Approve new service over $10K a month or new contract ODC', 'R', 'C', 'C', 'C', 'C', 'C', 'A'],
+ ['Annual policy review', 'R', 'C', 'C', 'C', 'C', 'C', 'A'],
+];
+document.getElementById('raciTable').innerHTML = `<thead><tr>${RH.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${RR.map(r => `<tr><td>${esc(r[0])}</td>${r.slice(1).map(v => `<td><span class="rc ${v.replace('/', '')}">${v}</span></td>`).join('')}</tr>`).join('')}</tbody>`;
+
+/* ---------------------------------------------------------------- day-1 questions */
+const Q = [
+ ['Which cloud bills does Nava actually pay?', 'Many CMS systems likely run in CMS-owned cloud accounts where CMS pays and Nava never sees the CUR (assumed). The answer decides whether FinOps is analyzing Nava\'s money or advising on the client\'s.', 'asm'],
+ ['Who owns the AWS payer account and the Azure EA, and are exports on?', 'If CUR 2.0 and Azure exports are not already enabled, history starts the day you turn them on. Ask for a read-only role on day one.', 'real'],
+ ['Is the ERP Costpoint, and how do I get project and GL reports?', 'Likely but not confirmed. You need the charge-code tree, GL detail by project and the AP voucher register every month.', 'asm'],
+ ['How are cloud, tools and AI treated: direct ODC, overhead, G&A or IR&D?', 'This decides what can be billed, what hits margin on fixed-price work, and how the indirect rates move.', 'real'],
+ ['Do T&M orders have a separate ODC CLIN and ceiling?', 'If yes, tracking burn against the ceiling is a core monthly control and a Contracts conversation before each option year.', 'real'],
+ ['Is there a tagging policy and who enforces it?', 'Allocation quality depends on it. Ask whether SCPs, tag policies or Azure Policy are in place and who owns exceptions.', 'real'],
+ ['Who holds the AI admin keys?', 'Anthropic and OpenAI cost APIs need admin keys. Also ask whether Claude or OpenAI are used on client data, which is an approval question.', 'real'],
+ ['What is the close calendar and when is the accrual due?', 'Sets your whole month. The calendar above is a proposal built around close + 3 and close + 5.', 'asm'],
+];
+document.getElementById('qs').innerHTML = Q.map(q => `<div class="q"><h3>${esc(q[0])}</h3><p>${esc(q[1])}</p>${chip(q[2])}</div>`).join('');
+}
+</script>
+</body>
+</html>
