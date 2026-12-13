@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nava PBC: likely financial state</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<style>
+section{padding:128px;background:#F7F6F2;color:#14213D;font-family:'Inter',Arial,sans-serif;font-size:28px;line-height:1.4;display:flex;flex-direction:column}
+section.foot{padding:128px 128px 160px}
+section.dark{background:#14213D;color:#F7F6F2}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;font-weight:600;line-height:1.1}
+h1{font-size:96px}
+h2{font-size:60px;margin-bottom:48px;max-width:1500px}
+h3{font-size:28px;margin-bottom:12px}
+p{margin:0;font-size:28px}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#2A62A0;margin-bottom:20px}
+.dark .eyebrow{color:#F0A95B}
+.sub{font-size:40px;color:#BFCBDD;margin-top:32px;max-width:1400px}
+.body{color:#3F4A5E}
+.small{font-size:24px;color:#4A5568}
+.dark .small{color:#BFCBDD}
+.source{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5A6478}
+.dark .source{color:#9FB0C8}
+.cols{display:flex;gap:40px;flex:1}
+.col{flex:1;display:flex;flex-direction:column;gap:20px}
+.card{background:#FDFCF9;border:2px solid #E3E1DA;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.card p{font-size:24px;color:#3F4A5E}
+.card .big{font-family:'Space Grotesk',Arial,sans-serif;font-size:60px;font-weight:600;color:#14213D;line-height:1}
+.dark .card{background:#1E2D4F;border-color:#2E4068}
+.dark .card p{color:#D5DEEA}
+.dark .card h3{color:#F7F6F2}
+.tag{display:inline-block;font-size:24px;font-weight:600;padding:4px 14px;border-radius:8px;margin-bottom:8px;align-self:flex-start}
+.fact{background:#DCE8F5;color:#1D4C80}
+.est{background:#FBE6CF;color:#8A4A0C}
+.mean{background:#E4E1F2;color:#43307A}
+table{border-collapse:collapse;width:100%;font-size:24px}
+th{text-align:left;font-weight:600;color:#4A5568;border-bottom:2px solid #14213D;padding:10px 12px}
+td{padding:10px 12px;border-bottom:1px solid #DDDAD2;color:#14213D}
+td.num,th.num{text-align:right}
+tr.soon td{background:#FBE6CF}
+.barrow{display:flex;align-items:center;gap:20px;margin-bottom:18px}
+.barlabel{width:220px;font-size:24px;color:#3F4A5E}
+.bar{height:40px;background:#2A62A0;border-radius:4px}
+.bar.muted{background:#9DB4D0}
+.barval{font-size:24px;font-weight:600}
+.qlist{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}
+.q{border-left:6px solid #F0A95B;padding:8px 0 8px 24px}
+.q p{font-size:24px;color:#E6ECF4}
+.q h3{color:#F0A95B;font-size:24px;letter-spacing:2px;text-transform:uppercase}
+.srcs p{font-size:24px;margin-bottom:10px;color:#3F4A5E}
+.srcs a{color:#2A62A0}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.rise{animation:rise .6s ease-out both}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}
+
+</style>
+<style>
+html,body{margin:0;height:100%;background:#1b1d22}
+body{display:flex;flex-direction:column}
+#stage{flex:1;position:relative;overflow:hidden}
+#deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#deck>section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;margin:0;display:none}
+#deck>section.on{display:flex}
+#deck aside{display:none}
+.pf-ctl{display:flex;gap:10px;align-items:center;justify-content:center;padding:8px;font:500 13px Inter,system-ui,Arial,sans-serif;color:#cfd5df;background:#111317}
+.pf-ctl button,.pf-ctl a.btn{background:#2a2e36;color:#fff;border:0;border-radius:6px;padding:6px 14px;font:inherit;cursor:pointer;text-decoration:none}
+.pf-ctl button:hover,.pf-ctl a.btn:hover{background:#3a404b}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{height:auto;background:none;display:block}
+  .pf-ctl,.pf-bar{display:none}
+  #stage{overflow:visible}
+  #deck{position:static;transform:none!important;height:auto}
+  #deck>section{position:relative;display:flex!important;page-break-after:always;break-after:page}
+}
+</style>
+
+<style id="site-bar-css">
+.pf-bar{font:500 13px/1.4 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#14213D;color:#E8ECF3;
+  display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px 18px;position:relative;z-index:9999}
+.pf-bar a{color:#fff;text-decoration:none;font-weight:600}
+.pf-bar a:hover{text-decoration:underline}
+.pf-bar .pf-tag{background:#F0A95B;color:#14213D;border-radius:4px;padding:1px 8px;font-weight:700;font-size:12px;letter-spacing:.03em}
+.pf-bar .pf-note{opacity:.85}
+@media print{.pf-bar{display:none}}
+</style>
+
+</head><body>
+<div class="pf-bar"><a href="../../">&larr; FinOps portfolio</a><span class="pf-tag">SYNTHETIC SPEND DATA</span><span class="pf-note">Real public contract data (USAspending) with synthetic cloud, tool and AI spend. Independent work, not affiliated with or endorsed by Nava PBC.</span></div>
+<div id="stage"><div id="deck">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow">Interview prep · public sources · December 2026</p>
+<h1 style="max-width:1500px">Nava PBC: what the public record says about its financial position</h1>
+<p class="sub">Federal contract data, company disclosures and market news, with facts kept apart from estimates.</p>
+<div style="flex:1"></div>
+<p class="small">Prepared for a conversation with Nava’s CFO. Nava is privately held and publishes no financial statements, so every revenue or margin figure here is labelled as an estimate.</p>
+
+</section>
+
+<section id="bottomline" class="foot">
+<p class="eyebrow">The short version</p>
+<h2>A fast-growing CMS shop that now has to replace a funding peak</h2>
+<div class="cols">
+<div class="col card rise"><p class="tag fact">Fact</p><h3>What the record shows</h3>
+<p>$362.4M in federal prime obligations since FY2016; FY2025 peaked at $86.7M, FY2026 fell 68% to $28.0M.</p>
+<p>CMS awarded 73% of it, and 98% ran through one GSA schedule.</p>
+<p>Staff roughly doubled, from 351 (2024) to nearly 700 (Feb 2026).</p></div>
+<div class="col card rise d1"><p class="tag est">Estimate</p><h3>What it likely means</h3>
+<p>Revenue of about $120M to $170M a year, carried through 2026 by money obligated in FY2025.</p>
+<p>Margins under pressure from a payroll built for growth, a shift to fixed-price work and subcontractor pass-through.</p></div>
+<div class="col card rise d2"><p class="tag mean">So what</p><h3>Why it matters to the CFO</h3>
+<p>Six CMS orders worth $159M reach their current end dates by Sept 2027.</p>
+<p>Winning recompetes on fixed price, and running Beam as a product, both need tight unit-cost and cloud-cost visibility.</p></div>
+</div>
+<p class="source">Sources: USAspending API (pulled Dec 12, 2026); Nava timeline and Beam release. Estimates are the author’s, not Nava’s.</p>
+
+</section>
+
+<section id="profile" class="foot">
+<p class="eyebrow">Company at a glance</p>
+<h2>Private, services-funded and owned by its people, not investors</h2>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+<div class="card"><p class="big">2015</p><p>Founded; a Delaware public benefit corporation</p></div>
+<div class="card"><p class="big">~700</p><p>Employees by Feb 2026, about half engineers</p></div>
+<div class="card"><p class="big">$0</p><p>Venture equity found; a $2.09M PPP loan was forgiven</p></div>
+<div class="card"><p class="big">$7.1M</p><p>AI grants from Gates and Google.org, 2023 to 2025</p></div>
+<div class="card"><p class="big">23</p><p>Federal prime awards, plus VA work via a joint venture</p></div>
+<div class="card"><p class="big">10+</p><p>State programs: paid leave, unemployment, benefits</p></div>
+<div class="card"><p class="big">Beam</p><p>Payments SaaS bought Feb 2026; used in 39 states</p></div>
+<div class="card"><p class="big">0</p><p>Published financials; reports cover impact only</p></div>
+</div>
+<p class="source">Sources: Nava timeline, releases and Public Benefit Reports; SBA PPP data; Gates Foundation; CB Insights; Revelio Labs; USAspending.</p>
+
+</section>
+
+<section id="trajectory" class="foot">
+<p class="eyebrow">Federal funding trend · fact</p>
+<h2>New federal money quadrupled to a FY2025 peak, then fell 68%</h2>
+<div style="display:flex;gap:56px;align-items:flex-start">
+<svg width="1100" height="560" viewBox="0 0 1100 560" aria-label="Bar chart of Nava federal prime obligations by fiscal year: FY2019 $21.8M, FY2020 $35.0M, FY2021 $28.8M, FY2022 $29.7M, FY2023 $48.3M, FY2024 $74.1M, FY2025 $86.7M, FY2026 $28.0M, FY2027 to Dec 12 $1.9M">
+<g font-family="Inter, Arial, sans-serif" font-size="24" text-anchor="middle">
+<line x1="0" y1="500" x2="1100" y2="500" stroke="#14213D" stroke-width="2"/>
+<rect x="20" y="386" width="84" height="114" fill="#9DB4D0"/><text x="62" y="374" fill="#14213D">21.8</text><text x="62" y="536" fill="#4A5568">FY19</text>
+<rect x="140" y="317" width="84" height="183" fill="#9DB4D0"/><text x="182" y="305" fill="#14213D">35.0</text><text x="182" y="536" fill="#4A5568">FY20</text>
+<rect x="260" y="350" width="84" height="150" fill="#9DB4D0"/><text x="302" y="338" fill="#14213D">28.8</text><text x="302" y="536" fill="#4A5568">FY21</text>
+<rect x="380" y="345" width="84" height="155" fill="#9DB4D0"/><text x="422" y="333" fill="#14213D">29.7</text><text x="422" y="536" fill="#4A5568">FY22</text>
+<rect x="500" y="248" width="84" height="252" fill="#2A62A0"/><text x="542" y="236" fill="#14213D">48.3</text><text x="542" y="536" fill="#4A5568">FY23</text>
+<rect x="620" y="113" width="84" height="387" fill="#2A62A0"/><text x="662" y="101" fill="#14213D">74.1</text><text x="662" y="536" fill="#4A5568">FY24</text>
+<rect x="740" y="47" width="84" height="453" fill="#2A62A0"/><text x="782" y="35" fill="#14213D" font-weight="600">86.7</text><text x="782" y="536" fill="#4A5568">FY25</text>
+<rect x="860" y="354" width="84" height="146" fill="#D9822B"/><text x="902" y="342" fill="#14213D" font-weight="600">28.0</text><text x="902" y="536" fill="#4A5568">FY26</text>
+<rect x="980" y="490" width="84" height="10" fill="#C9C5BB"/><text x="1022" y="478" fill="#14213D">1.9</text><text x="1022" y="536" fill="#4A5568">FY27*</text>
+</g></svg>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p class="small">$ millions obligated to Nava as prime, by federal fiscal year (Oct to Sept). *FY2027 covers Oct 1 to Dec 12 only.</p>
+<div class="card" style="padding:24px"><h3>Obligations are not revenue</h3><p>Agencies often fund a year of work at once, so FY2025’s $86.7M pays for work delivered well into 2026.</p></div>
+<div class="card" style="padding:24px"><h3>Part timing, part loss</h3><p>Several CMS orders were pre-funded in FY2025. The CMS quality-reporting order ended in March 2026 after only $0.37M of $79M potential value.</p></div>
+</div></div>
+<p class="source">Source: USAspending API, recipient UEI E9T7F9N2ERR4, pulled Dec 12, 2026. Excludes the Aquia Nava II joint venture ($29.4M of VA orders).</p>
+
+</section>
+
+<section id="concentration" class="foot">
+<p class="eyebrow">Client concentration · fact</p>
+<h2>One agency, one vehicle: CMS is nearly three-quarters of federal work</h2>
+<div style="display:flex;gap:64px">
+<div style="display:flex;flex-direction:column;gap:16px;width:480px">
+<div class="card" style="padding:20px 28px;gap:6px"><p class="big">73%</p><p>awarded by CMS: $264.4M of $362.4M</p></div>
+<div class="card" style="padding:20px 28px;gap:6px"><p class="big">89.5%</p><p>funded by HHS, counting GSA-run CDC work</p></div>
+<div class="card" style="padding:20px 28px;gap:6px"><p class="big">98%</p><p>through one GSA schedule (ends Mar 2028)</p></div>
+</div>
+<div style="flex:1">
+<p class="small" style="margin-bottom:28px">Share of $362.4M prime obligations by awarding agency, FY2016 to date</p>
+<div class="barrow"><p class="barlabel">CMS</p><div class="bar" style="width:898px"></div><p class="barval">73.0%</p></div>
+<div class="barrow"><p class="barlabel">Other HHS</p><div class="bar muted" style="width:138px"></div><p class="barval">11.2%</p></div>
+<div class="barrow"><p class="barlabel">GSA (for CDC, OPM)</p><div class="bar muted" style="width:86px"></div><p class="barval">7.0%</p></div>
+<div class="barrow"><p class="barlabel">SEC</p><div class="bar muted" style="width:52px"></div><p class="barval">4.2%</p></div>
+<div class="barrow"><p class="barlabel">OPM</p><div class="bar muted" style="width:27px"></div><p class="barval">2.2%</p></div>
+<div class="barrow"><p class="barlabel">DOL</p><div class="bar muted" style="width:16px"></div><p class="barval">1.3%</p></div>
+<div class="barrow"><p class="barlabel">DOJ</p><div class="bar muted" style="width:14px"></div><p class="barval">1.1%</p></div>
+<p class="small" style="margin-top:24px">Not shown: VA work held by the Aquia Nava II joint venture ($29.4M) and state contracts, whose values are mostly not public.</p>
+</div></div>
+<p class="source">Source: USAspending API, pulled Dec 12, 2026.</p>
+
+</section>
+
+<section id="wall" class="foot">
+<p class="eyebrow">Expiring awards · fact</p>
+<h2>Six CMS orders, $159M obligated to date, hit their current end dates by Sept 2027</h2>
+<table>
+<tr><th>Program</th><th>Agency</th><th class="num">Obligated to date</th><th>Current end</th><th>Last option</th><th>Pricing</th></tr>
+<tr class="soon"><td>Medicare Modernization (DevSecOps, infrastructure)</td><td>CMS</td><td class="num">$21.2M</td><td>Dec 22, 2026</td><td>None left</td><td>Fixed price</td></tr>
+<tr class="soon"><td>AB2D, BCDA and DPC claims-data APIs</td><td>CMS</td><td class="num">$39.7M</td><td>Dec 31, 2026</td><td>Dec 2027</td><td>T&amp;M</td></tr>
+<tr><td>Simpler Grants management (SWIFT call 4)</td><td>HHS</td><td class="num">$15.1M</td><td>Mar 25, 2027</td><td>Sep 2028</td><td>Fixed price</td></tr>
+<tr class="soon"><td>CCXP 2.0 (Medicare customer experience)</td><td>CMS</td><td class="num">$29.4M</td><td>Jun 13, 2027</td><td>Sep 2027</td><td>T&amp;M</td></tr>
+<tr class="soon"><td>Data Modernization (DMOD) 2.0</td><td>CMS</td><td class="num">$33.2M</td><td>Jul 17, 2027</td><td>Jul 2028</td><td>Fixed price</td></tr>
+<tr class="soon"><td>Blue Button 2.0 and FHIR APIs</td><td>CMS</td><td class="num">$19.6M</td><td>Aug 16, 2027</td><td>Aug 2028</td><td>T&amp;M</td></tr>
+<tr class="soon"><td>Commercial agile services</td><td>CMS</td><td class="num">$16.3M</td><td>Sep 21, 2027</td><td>None left</td><td>T&amp;M</td></tr>
+<tr><td>Simpler Grants.gov platform (SWIFT call 2)</td><td>HHS</td><td class="num">$25.5M</td><td>Dec 8, 2027</td><td>Sep 2029</td><td>Fixed price</td></tr>
+<tr><td>Secure websites and web apps</td><td>SEC</td><td class="num">$12.4M</td><td>Dec 29, 2027</td><td>None left</td><td>Fixed price</td></tr>
+</table>
+<p class="source">Source: USAspending award records, pulled Dec 12, 2026. Shaded rows are the six CMS orders. “Last option” is the award’s potential end date; options are CMS’s call.</p>
+
+</section>
+
+<section id="pipeline" class="foot">
+<p class="eyebrow">Pipeline and diversification</p>
+<h2>New vehicles and state wins widen the base, but most are still unfilled</h2>
+<div class="cols">
+<div class="col card"><h3>Federal vehicles</h3>
+<p><b>NASA SEWP VI</b> GWAC, 10 years from Nov 2026; no orders yet.</p>
+<p><b>GSA Digital Services BPA</b> (Sept 2026, under EO 14240), $139.4M ceiling, OPM-funded; no orders yet.</p>
+<p><b>HHS SWIFT BPA</b> $100M ceiling to 2029; $40.6M used. <b>SEC BPA</b> $62.5M ceiling; $15.3M used.</p>
+<p><b>VA SPRUCE</b> via Aquia Nava II JV: $29.4M of a $2.44B multi-award ceiling.</p></div>
+<div class="col card"><h3>States and education</h3>
+<p><b>Paid leave:</b> Massachusetts, Maryland ($15.6M, 2024), Minnesota (launched Jan 2026).</p>
+<p><b>Unemployment:</b> Illinois IDES claimant portal (Mar 2026), New Jersey.</p>
+<p><b>New in 2026:</b> NY student aid (HESC, Mar); Education Dept. testing via Focus-Nava JV (reported Oct).</p>
+<p><b>State vehicles:</b> MA ITS81, NY OGS, PA ITQ, NASPO ValuePoint.</p></div>
+<div class="col card"><h3>Products and grants</h3>
+<p><b>Beam</b> (Feb 2026): payments SaaS for cash-assistance programs, being folded into Nava’s open-source Strata suite.</p>
+<p><b>Nava Labs</b> AI tools for caseworkers, funded by $7.1M in Gates and Google.org grants.</p>
+<p class="tag est">Estimate</p><p>State and product revenue is likely 20% to 35% of the total, the only part not tied to federal budgets.</p></div>
+</div>
+<p class="source">Sources: USAspending; Nava press (SEWP, SEC, Minnesota, Illinois, NY HESC, Beam); GovConWire; OrangeSlices (Focus-Nava, Oct 2026, not independently checked); NASPO ValuePoint listing.</p>
+
+</section>
+
+<section id="headwinds" class="foot">
+<p class="eyebrow">Market conditions, 2025 to 2026 · fact</p>
+<h2>Civilian digital services is the part of federal IT that shrank</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+<div class="card"><h3>DOGE contract reviews (from early 2025)</h3><p>IT and digital services were a leading theme of cancelled consulting work. CMS ended a $200M, nine-year provider-enrollment modernization in March 2025. GAO later found far smaller net savings than claimed.</p></div>
+<div class="card"><h3>43-day shutdown (Oct 1 to Nov 12, 2025)</h3><p>The longest on record. Non-essential modernization paused, payments slowed, and some contractor work was lost for good. A hard test for a firm with no outside equity.</p></div>
+<div class="card"><h3>Buying moves to GSA (EO 14240, Mar 2025)</h3><p>IT purchasing is being consolidated under GSA. Nava’s 2022 OPM BPA was reissued by GSA in Sept 2026 with the same $139.4M ceiling and no orders yet.</p></div>
+<div class="card"><h3>CMS money is pooling in large awards</h3><p>CMS picked HealthEdge ($1.15B) and Peraton ($826M) for ClaimsCore Medicare claims modernization in May 2026. Peer signal: Booz Allen’s civil revenue fell 23% year on year in its latest quarter.</p></div>
+</div>
+<p class="source">Sources: Fierce Healthcare; Washington Technology; Business Insider via Yahoo; The Register; Washington Examiner; Gibson Dunn and Arrow on EO 14240; ExecutiveBiz and GovConFeed on ClaimsCore; Booz Allen FY26 Q4 results; USAspending.</p>
+
+</section>
+
+<section id="revenue" class="foot">
+<p class="eyebrow">Revenue · estimate</p>
+<h2>Likely $120M to $170M a year, with 2027 the year to watch</h2>
+<div class="cols">
+<div class="col" style="flex:1.1">
+<div class="card"><p class="tag est">Estimate</p><p class="big">~$120M to $170M</p><p>About 600 to 700 staff × $180K to $240K revenue per employee, a normal range for government digital services firms.</p></div>
+<div class="card"><p class="tag fact">Cross-check</p><p>Federal prime obligations were $74.1M (FY2024) and $86.7M (FY2025). Add the VA joint venture, Nava’s subcontract roles, state programs and grants and the range holds.</p></div>
+</div>
+<div class="col">
+<table>
+<tr><th>Likely mix (estimate)</th><th class="num">Share</th></tr>
+<tr><td>Federal prime, mostly CMS and HHS</td><td class="num">55% to 65%</td></tr>
+<tr><td>State programs</td><td class="num">20% to 30%</td></tr>
+<tr><td>Subcontract and JV work (VA, CMS)</td><td class="num">5% to 15%</td></tr>
+<tr><td>Grants and Beam SaaS</td><td class="num">Under 5%</td></tr>
+</table>
+<div class="card" style="margin-top:28px"><h3>Reading the FY2026 drop</h3><p>2026 revenue was likely cushioned by work funded in FY2025. If new federal awards stay near FY2026’s pace, the gap shows up in 2027 revenue.</p></div>
+</div></div>
+<p class="source">Method: the author’s estimate from headcount (Nava, Revelio Labs) and USAspending obligations. Nava does not publish revenue. Do not quote as fact.</p>
+
+</section>
+
+<section id="margins" class="foot">
+<p class="eyebrow">Margins and cost pressure</p>
+<h2>Five forces likely squeezing margins right now</h2>
+<table>
+<tr><th style="width:420px">Pressure</th><th>What we can see</th><th style="width:200px">Basis</th></tr>
+<tr><td><b>Payroll built for growth</b></td><td>Staff about doubled from 2024 to early 2026 while new federal obligations fell 68% in FY2026. Idle (unbilled) time is the biggest cost risk in services.</td><td>Fact plus estimate</td></tr>
+<tr><td><b>Shift to fixed price</b></td><td>58% of prime obligations were time and materials, 40% fixed price. Newer awards lean fixed price, so overruns now come out of Nava’s margin.</td><td>Fact</td></tr>
+<tr><td><b>Subcontractor pass-through</b></td><td>$33.1M paid to subs under Nava’s primes (Focus, ICF, Verdance, Aquia, Peraton). Pass-through carries thin markup.</td><td>Fact</td></tr>
+<tr><td><b>Beam and Strata</b></td><td>Owning a SaaS product adds hosting, support and security costs, and open-sourcing Beam limits licence income.</td><td>Estimate</td></tr>
+<tr><td><b>Price competition</b></td><td>Recompetes under tighter budgets reward lower rates. Peers run about 10% to 11% EBITDA (Booz Allen 11.0% in FY26).</td><td>Fact for peers</td></tr>
+</table>
+<p class="source">Sources: USAspending pricing and subaward data; Nava headcount figures; Beam release; Booz Allen FY26 results. Nava’s own margins are not public.</p>
+
+</section>
+
+<section id="finops" class="dark foot">
+<p class="eyebrow">Why a FinOps hire matters now</p>
+<h2>Every dollar of cloud, tooling and AI spend now lands closer to Nava’s margin</h2>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
+<div class="card rise"><h3>Price recompetes with real unit costs</h3><p>Six CMS orders come up by Sept 2027. Fixed-price bids need cost per environment, per team and per user that hold up.</p></div>
+<div class="card rise d1"><h3>Run Beam like a product</h3><p>Nava now pays to host a SaaS used in 39 states. Cost per program and per payment decides whether it earns its keep.</p></div>
+<div class="card rise d2"><h3>Get ahead of AI spend</h3><p>Nava Labs’ AI tools and client AI pilots add token costs that grow with use and are easy to miss in invoices.</p></div>
+<div class="card rise d1"><h3>Allocate shared costs fairly</h3><p>Shared tools (GitHub, Datadog, PagerDuty) and multi-cloud accounts need tagging and showback by contract to see true contract margin.</p></div>
+<div class="card rise d2"><h3>Protect cash</h3><p>With no outside equity, forecasting spend against obligations and spotting anomalies early is a cash issue, not just a cost issue.</p></div>
+<div class="card rise d3"><h3>Fit the PBC promise</h3><p>Lower run costs for agencies are part of Nava’s public-benefit case and a selling point under OneGov-style cost scrutiny.</p></div>
+</div>
+<p class="source">See the companion <a href="../../dashboard/" style="color:#F0A95B">FinOps dashboard prototype</a> (synthetic data): cost by project, environment, team and AI tokens.</p>
+
+</section>
+
+<section id="questions" class="dark">
+<p class="eyebrow">Curious, open-ended, no presumptions</p>
+<h2>Questions for the CFO</h2>
+<div class="qlist">
+<div class="q"><h3>Outlook</h3><p>How do you see 2027 compared with 2026, given how much CMS work comes up for renewal?</p></div>
+<div class="q"><h3>Concentration</h3><p>How do you think about the balance between CMS, other federal, state and product revenue over the next few years?</p></div>
+<div class="q"><h3>Contract mix</h3><p>As more work moves to fixed price, where do you most want better cost visibility?</p></div>
+<div class="q"><h3>Beam</h3><p>What does success for Beam look like financially, and how are its hosting costs tracked today?</p></div>
+<div class="q"><h3>Cloud and AI</h3><p>Which cloud, tooling and AI costs sit with Nava, and which pass through to clients?</p></div>
+<div class="q"><h3>The role</h3><p>What prompted this FinOps role now, and what would a great first 90 days look like to you?</p></div>
+<div class="q"><h3>Reporting</h3><p>Who are the main consumers of cost reports today: delivery leads, BD for pricing, or the leadership team?</p></div>
+<div class="q"><h3>PBC lens</h3><p>How does the public-benefit mission shape decisions on margin and pricing?</p></div>
+</div>
+
+</section>
+
+<section id="sources">
+<p class="eyebrow">Sources and method</p>
+<h2>Where every number comes from</h2>
+<div class="cols srcs">
+<div class="col">
+<p><b>Federal contracts:</b> USAspending API, UEIs E9T7F9N2ERR4 (Nava) and WFCXH3WKD4K7 (Aquia Nava II), pulled Dec 12, 2026. <a href="https://www.usaspending.gov/recipient/4a5ba8be-f336-2b9d-5169-fc227f96c3de-P/all">usaspending.gov</a></p>
+<p><b>Company facts:</b> Nava timeline, news releases and Public Benefit Reports (<a href="https://www.navapbc.com/nava-timeline">navapbc.com</a>); Beam release (<a href="https://www.govconwire.com/articles/nava-beam-benefits-delivery-platform">GovConWire</a>).</p>
+<p><b>Funding:</b> SBA PPP data (pppreport.org); Gates Foundation committed grants; CB Insights.</p>
+<p><b>Headcount:</b> Nava; Revelio Labs (LinkedIn-derived).</p>
+</div>
+<div class="col">
+<p><b>Market:</b> <a href="https://www.fiercehealthcare.com/providers/cms-scraps-contracts-upgrade-online-medicare-system-hands-over-control-doge">Fierce Healthcare</a> on CMS cuts; <a href="https://www.washingtontechnology.com/topic/doge/">Washington Technology</a>; <a href="https://www.theregister.com/2025/10/01/us_government_shutdown_it_seccurity/">The Register</a> on the shutdown; <a href="https://www.gibsondunn.com/new-executive-order-consolidates-procurements-with-the-general-services-administration-gsa/">Gibson Dunn</a> on EO 14240; <a href="https://www.executivebiz.com/articles/healthedge-peraton-win-2b-cms-claimscore-awards">ExecutiveBiz</a> on ClaimsCore; Booz Allen FY26 results.</p>
+<p><b>Not checked:</b> SAM.gov (needs an API key); state contract values; Nava’s own financials (not published).</p>
+<p><b>Estimates</b> (revenue, mix, margin pressure) are the author’s and labelled on each slide.</p>
+</div></div>
+
+</section>
+
+</div></div>
+<div class="pf-ctl"><button id="prev" aria-label="Previous slide">&larr; Prev</button><span id="count"></span>
+<button id="next" aria-label="Next slide">Next &rarr;</button>
+<a class="btn" href="nava-financial-state.pdf" download>Download PDF</a></div>
+<script>
+(function(){
+  var s=[].slice.call(document.querySelectorAll('#deck>section')),i=0,deck=document.getElementById('deck'),stage=document.getElementById('stage');
+  function fit(){var k=Math.min(stage.clientWidth/1920,stage.clientHeight/1080);deck.style.transform='translate(-50%,-50%) scale('+k+')';}
+  function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach(function(e,j){e.classList.toggle('on',j===i)});
+    document.getElementById('count').textContent=(i+1)+' / '+s.length;history.replaceState(null,'','#'+(i+1));}
+  document.getElementById('prev').onclick=function(){go(i-1)};
+  document.getElementById('next').onclick=function(){go(i+1)};
+  stage.addEventListener('click',function(e){if(e.target.closest('a'))return;go(e.clientX<stage.clientWidth/3?i-1:i+1)});
+  document.addEventListener('keydown',function(e){
+    if(['ArrowRight','PageDown',' '].indexOf(e.key)>=0){e.preventDefault();go(i+1)}
+    else if(['ArrowLeft','PageUp'].indexOf(e.key)>=0){e.preventDefault();go(i-1)}
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(s.length-1);});
+  var tx=null;stage.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(d<0?i+1:i-1);tx=null});
+  window.addEventListener('resize',fit);fit();go((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body></html>

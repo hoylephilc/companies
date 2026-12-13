@@ -1,0 +1,59 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  FinOps cost anomaly detection (CloudFormation alternative to anomaly_detection.tf).
+  Deploy in the payer account that owns GovCloud billing. SYNTHETIC values.
+Parameters:
+  FinOpsEmail:
+    Type: String
+    Default: finops-alerts@example.com
+Resources:
+  AlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: finops-anomaly-alerts
+  AlertTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics: [!Ref AlertTopic]
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: costalerts.amazonaws.com }
+            Action: SNS:Publish
+            Resource: !Ref AlertTopic
+  ServiceMonitor:
+    Type: AWS::CE::AnomalyMonitor
+    Properties:
+      MonitorName: all-services
+      MonitorType: DIMENSIONAL
+      MonitorDimension: SERVICE
+  VaClaimsMonitor:
+    Type: AWS::CE::AnomalyMonitor
+    Properties:
+      MonitorName: project-va-claims-ai
+      MonitorType: CUSTOM
+      MonitorSpecification: '{"Tags":{"Key":"project","Values":["va-claims-ai"],"MatchOptions":["EQUALS"]}}'
+  ImmediateSubscription:
+    Type: AWS::CE::AnomalySubscription
+    DependsOn: AlertTopicPolicy
+    Properties:
+      SubscriptionName: finops-immediate
+      Frequency: IMMEDIATE
+      MonitorArnList: [!Ref ServiceMonitor, !Ref VaClaimsMonitor]
+      Subscribers:
+        - Type: SNS
+          Address: !Ref AlertTopic
+      ThresholdExpression: >-
+        {"And":[{"Dimensions":{"Key":"ANOMALY_TOTAL_IMPACT_ABSOLUTE","MatchOptions":["GREATER_THAN_OR_EQUAL"],"Values":["100"]}},
+                {"Dimensions":{"Key":"ANOMALY_TOTAL_IMPACT_PERCENTAGE","MatchOptions":["GREATER_THAN_OR_EQUAL"],"Values":["40"]}}]}
+  DailyDigest:
+    Type: AWS::CE::AnomalySubscription
+    Properties:
+      SubscriptionName: finops-daily-digest
+      Frequency: DAILY
+      MonitorArnList: [!Ref ServiceMonitor, !Ref VaClaimsMonitor]
+      Subscribers:
+        - Type: EMAIL
+          Address: !Ref FinOpsEmail
+      ThresholdExpression: '{"Dimensions":{"Key":"ANOMALY_TOTAL_IMPACT_ABSOLUTE","MatchOptions":["GREATER_THAN_OR_EQUAL"],"Values":["100"]}}'

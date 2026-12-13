@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinOps for government digital services: a working portfolio</title>
+<meta name="description" content="A working FinOps portfolio: multi-cloud spend dashboard, monthly spend review, FY27 forecast, cost governance and billing controls, built on real public contract data and synthetic spend.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{--ink:#14213D;--paper:#F7F6F2;--card:#FFFFFF;--line:#E1DED5;--soft:#4A5568;--blue:#1D5FA0;--amber:#F0A95B;--amber-ink:#7A4510}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:'Space Grotesk',Inter,Arial,sans-serif;line-height:1.15;margin:0}
+header.hero{background:var(--ink);color:#F7F6F2;padding:72px 0 56px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:0 0 14px}
+.hero h1{font-size:clamp(34px,5vw,56px);font-weight:700;max-width:900px}
+.hero p.lede{font-size:20px;color:#C9D3E2;max-width:780px;margin:20px 0 0}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.badge{font-size:13px;font-weight:600;border-radius:999px;padding:5px 14px}
+.badge.real{background:#DDEBF8;color:#0F3D6B}
+.badge.syn{background:var(--amber);color:#3A2205}
+.badge.ind{background:#2B3B5E;color:#E3E9F2}
+.data-note{background:#FFF6EA;border:1px solid #F1D3A8;border-left:6px solid var(--amber);border-radius:10px;padding:20px 24px;margin:-28px 0 0;position:relative}
+.data-note h2{font-size:19px;margin-bottom:8px}
+.data-note p{margin:6px 0;color:#3B3324}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:40px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.stat .v{font-family:'Space Grotesk',Arial,sans-serif;font-size:30px;font-weight:600}
+.stat .l{font-size:14px;color:var(--soft)}
+.stat .t{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;border-radius:4px;padding:1px 6px;margin-top:6px}
+.t.syn{background:#FCE6C8;color:var(--amber-ink)}.t.real{background:#DDEBF8;color:#0F3D6B}
+section.group{margin:56px 0}
+section.group>h2{font-size:28px}
+section.group>p.sub{color:var(--soft);margin:6px 0 20px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+a.card{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+a.card:hover{border-color:var(--blue);box-shadow:0 6px 20px rgba(20,33,61,.08);transform:translateY(-2px)}
+.card .kind{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--soft);font-size:15.5px}
+.card .go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--blue);font-size:15px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.dl a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;text-decoration:none;color:var(--ink);font-weight:600}
+.dl a span{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.how{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 28px}
+.how ul{margin:8px 0 0;padding-left:20px}.how li{margin:4px 0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 48px;color:var(--soft);font-size:14px}
+footer p{margin:6px 0;max-width:860px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">FinOps portfolio · December 2026</p>
+    <h1>FinOps for a government digital services firm, built end to end</h1>
+    <p class="lede">A working sample of what a FinOps Manager would deliver in the first weeks: a multi-cloud spend dashboard, a monthly review for Finance leadership, an FY27 forecast and savings backlog, and cost governance with contract billing controls. Plus two research decks on Nava PBC built only from public sources.</p>
+    <div class="badges">
+      <span class="badge real">Real: public contract data (USAspending)</span>
+      <span class="badge syn">Synthetic: all cloud, tool and AI spend</span>
+      <span class="badge ind">Independent work, not affiliated with Nava</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="data-note" role="note">
+    <h2>Read this first: what is real and what is synthetic</h2>
+    <p><b>Real, public data:</b> the programs, contract vehicles, award IDs, pricing types (fixed price vs time and materials) and federal obligations come from the USAspending.gov API and Nava's public announcements.</p>
+    <p><b>Synthetic data:</b> every dollar of cloud, SaaS tool and AI token spend, every account, budget, invoice, ledger entry and alert is made up. It is generated to look like real billing exports (AWS CUR 2.0, Azure cost exports, GCP billing export, FOCUS 1.2) for a firm of about 700 people. None of it is Nava's data.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="v">$138.3K</div><div class="l">Nov 2026 tech spend, +2.0% vs $135.6K budget</div><span class="t syn">SYNTHETIC</span></div>
+    <div class="stat"><div class="v">$9.4K / mo</div><div class="l">Savings realized, 94% of engineering estimate</div><span class="t syn">SYNTHETIC</span></div>
+    <div class="stat"><div class="v">$1.71M</div><div class="l">FY27 base forecast vs $1.63M budget; $1.60M with savings</div><span class="t syn">SYNTHETIC</span></div>
+    <div class="stat"><div class="v">$362.4M</div><div class="l">Nava federal prime obligations, FY2016 to FY2027 YTD</div><span class="t real">PUBLIC DATA</span></div>
+  </div>
+
+  <section class="group" id="visibility">
+    <h2>1 · Cost visibility and reporting</h2>
+    <p class="sub">Five billing sources normalized into one FOCUS dataset, allocated to real public programs, and reported the way Finance and delivery leads use it.</p>
+    <div class="cards">
+      <a class="card" href="dashboard/">
+        <span class="kind">Interactive dashboard</span>
+        <h3>Technology spend dashboard</h3>
+        <p>Cloud, tool, AI token and platform spend by program, contract, environment and team. Budget vs actual, T&amp;M billable vs fixed-price absorbed, anomalies, unit costs, savings tracker and scorecard.</p>
+        <span class="go">Open dashboard &rarr;</span>
+      </a>
+      <a class="card" href="decks/monthly-spend-review/">
+        <span class="kind">Slide deck · 16 slides</span>
+        <h3>Monthly spend review, November 2026</h3>
+        <p>The pack for Finance leadership: variance commentary, drivers, anomalies, AI spend, savings, scorecard, outlook and asks, with a client appendix for two CMS programs.</p>
+        <span class="go">View deck &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group" id="forecast">
+    <h2>2 · Budgeting, forecasting and optimization</h2>
+    <p class="sub">Federal FY27 frame: contract-level budget to actual, roadmap-driven forecast scenarios, T&amp;M ODC ceiling runway and a prioritized savings backlog.</p>
+    <div class="cards">
+      <a class="card" href="forecast/">
+        <span class="kind">Interactive page</span>
+        <h3>Budget, forecast and savings backlog, FY27</h3>
+        <p>Base, managed and risk scenarios, early-warning flags, a budget risk register and a ranked backlog of savings with owners and effort.</p>
+        <span class="go">Open forecast &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group" id="governance">
+    <h2>3 · Governance, controls and billing</h2>
+    <p class="sub">The controls that keep spend predictable and billable: budgets and anomaly alerts as code, approval tiers, FAR allowability and a three-way reconciliation.</p>
+    <div class="cards">
+      <a class="card" href="governance/">
+        <span class="kind">Interactive page</span>
+        <h3>Governance, controls and billing</h3>
+        <p>Terraform budgets and anomaly monitors, a worked idle-GPU incident, guardrail policies, T&amp;M ODC billing backup, and an invoice to usage to general ledger reconciliation with planted breaks.</p>
+        <span class="go">Open governance &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group" id="research">
+    <h2>4 · Research on Nava PBC, from public sources</h2>
+    <p class="sub">Context for the role, using USAspending, Nava's own publications and trade press. Nava is privately held and publishes no financial statements, so revenue and margin figures are clearly labelled as the author's estimates.</p>
+    <div class="cards">
+      <a class="card" href="decks/nava-financial-state/">
+        <span class="kind">Slide deck · 13 slides</span>
+        <h3>Nava PBC: what the public record says</h3>
+        <p>Federal funding trend, agency concentration, the 2027 recompete wall, pipeline, estimated revenue and margins, and why FinOps matters now.</p>
+        <span class="go">View deck &rarr;</span>
+      </a>
+      <a class="card" href="decks/nava-technology-spend/">
+        <span class="kind">Slide deck · 17 slides</span>
+        <h3>Nava technology spend: a FinOps view</h3>
+        <p>What a firm like Nava likely spends on cloud, tools and AI, how contract type decides who pays, and a first-90-days plan.</p>
+        <span class="go">View deck &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group" id="downloads">
+    <h2>Working files</h2>
+    <p class="sub">The analyst-facing files behind the pages. Each deck also has a PDF download in its viewer.</p>
+    <div class="dl">
+      <a href="downloads/finops_spend_workbook.xlsx">Spend workbook (.xlsx)<span>Budget vs actual, pivots, FOCUS monthly data</span></a>
+      <a href="downloads/finops_budget_forecast_workbook.xlsx">Budget and forecast workbook (.xlsx)<span>FY27 scenarios, ODC ceilings, risk register, backlog</span></a>
+      <a href="downloads/governance_workbook.xlsx">Governance workbook (.xlsx)<span>Alerts, allowability, reconciliation, billing backup</span></a>
+      <a href="https://github.com/hoylephilc/finops-portfolio/tree/main/docs/downloads/iac">Cost guardrails as code<span>Terraform and policy files for AWS, Azure and GCP</span></a>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="how">
+      <h2 style="font-size:22px">How this was built</h2>
+      <ul>
+        <li>Synthetic exports in each provider's native schema, with real-world messiness: tag drift, untaggable AI calls, commitments, credits and planted anomalies.</li>
+        <li>A Python pipeline normalizes everything to FOCUS 1.2, allocates shared costs, detects anomalies and produces the reports, workbooks and pages.</li>
+        <li>Public contract data is pulled from the USAspending API and reconciled against an earlier snapshot.</li>
+        <li>Built with Claude as an AI collaborator, with every figure traceable to a data file.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Disclaimer.</b> This is independent analysis prepared by Phil as a portfolio piece. I am not affiliated with, employed by or endorsed by Nava PBC, and nothing here uses Nava's internal data. Program names, award IDs and obligation amounts are public records from USAspending.gov. All spend, budgets, accounts, invoices and ledger figures are synthetic. Revenue and margin figures about Nava are estimates from public information, not facts reported by Nava.</p>
+    <p><a href="https://github.com/hoylephilc/finops-portfolio">Source on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

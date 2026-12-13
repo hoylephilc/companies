@@ -1,0 +1,24 @@
+{
+  "properties": {
+    "displayName": "FinOps: deny resources without Project, Env and Team tags (custom, all three at once)",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "parameters": {
+      "allowedProjects": {
+        "type": "Array",
+        "defaultValue": ["il-ui-portal", "ma-pfml", "shared-platform"]
+      }
+    },
+    "policyRule": {
+      "if": {
+        "anyOf": [
+          { "field": "tags['Project']", "exists": "false" },
+          { "field": "tags['Env']", "exists": "false" },
+          { "field": "tags['Team']", "exists": "false" },
+          { "field": "tags['Project']", "notIn": "[parameters('allowedProjects')]" }
+        ]
+      },
+      "then": { "effect": "deny" }
+    }
+  }
+}

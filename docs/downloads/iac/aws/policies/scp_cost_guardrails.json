@@ -1,0 +1,63 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyUntaggedCompute",
+      "Effect": "Deny",
+      "Action": ["ec2:RunInstances", "ec2:CreateVolume", "rds:CreateDBInstance", "eks:CreateCluster", "sagemaker:CreateTrainingJob"],
+      "Resource": ["arn:aws-us-gov:ec2:*:*:instance/*", "arn:aws-us-gov:ec2:*:*:volume/*", "arn:aws-us-gov:rds:*:*:db:*", "arn:aws-us-gov:eks:*:*:cluster/*", "arn:aws-us-gov:sagemaker:*:*:training-job/*"],
+      "Condition": { "Null": { "aws:RequestTag/project": "true" } }
+    },
+    {
+      "Sid": "DenyUntaggedComputeEnv",
+      "Effect": "Deny",
+      "Action": ["ec2:RunInstances", "rds:CreateDBInstance", "eks:CreateCluster"],
+      "Resource": ["arn:aws-us-gov:ec2:*:*:instance/*", "arn:aws-us-gov:rds:*:*:db:*", "arn:aws-us-gov:eks:*:*:cluster/*"],
+      "Condition": { "Null": { "aws:RequestTag/env": "true" } }
+    },
+    {
+      "Sid": "DenyGpuOutsideApprovedAccounts",
+      "Effect": "Deny",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws-us-gov:ec2:*:*:instance/*",
+      "Condition": {
+        "StringLike": { "ec2:InstanceType": ["p*", "g*", "trn*", "inf*"] },
+        "StringNotEquals": { "aws:PrincipalTag/gpu-approved": "true" }
+      }
+    },
+    {
+      "Sid": "DenyLargeInstancesInNonProd",
+      "Effect": "Deny",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws-us-gov:ec2:*:*:instance/*",
+      "Condition": {
+        "StringLike": { "ec2:InstanceType": ["*.12xlarge", "*.16xlarge", "*.24xlarge", "*.metal*"] },
+        "StringEquals": { "aws:RequestTag/env": ["dev", "staging"] }
+      }
+    },
+    {
+      "Sid": "DenyUnapprovedBedrockModels",
+      "Effect": "Deny",
+      "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream", "bedrock:Converse", "bedrock:ConverseStream"],
+      "NotResource": [
+        "arn:aws-us-gov:bedrock:*::foundation-model/anthropic.claude-*",
+        "arn:aws-us-gov:bedrock:*:*:inference-profile/*",
+        "arn:aws-us-gov:bedrock:*:*:application-inference-profile/*"
+      ]
+    },
+    {
+      "Sid": "DenyCommitmentPurchasesOutsideFinOps",
+      "Effect": "Deny",
+      "Action": ["savingsplans:CreateSavingsPlan", "ec2:PurchaseReservedInstancesOffering", "rds:PurchaseReservedDBInstancesOffering", "aws-marketplace:Subscribe"],
+      "Resource": "*",
+      "Condition": { "StringNotLike": { "aws:PrincipalArn": "arn:aws-us-gov:iam::*:role/finops-commitments" } }
+    },
+    {
+      "Sid": "DenyUnapprovedRegions",
+      "Effect": "Deny",
+      "NotAction": ["iam:*", "organizations:*", "sts:*", "support:*", "budgets:*", "ce:*", "cur:*"],
+      "Resource": "*",
+      "Condition": { "StringNotEquals": { "aws:RequestedRegion": ["us-gov-west-1", "us-gov-east-1"] } }
+    }
+  ]
+}
