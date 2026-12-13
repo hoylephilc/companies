@@ -1,6 +1,8 @@
 # Companies
 
-Independent research and work samples for companies I'm talking with. Each company has its own folder under `docs/`, and GitHub Pages serves `docs/` from `main`.
+Independent research and work samples for companies I'm talking with. Each company has its own folder under `docs/`.
+
+**Live site:** https://companies.hoylephilc.workers.dev (Cloudflare Workers, deployed from this repo with `npx wrangler deploy --assets=./docs --name=companies`).
 
 | Company | Folder | What's there |
 |---|---|---|
@@ -16,7 +18,7 @@ Each company has a `visibility` setting in `companies.json`:
 
 Then run `python3 tools/build_hub.py`, commit and push.
 
-Note: the repository is public, so anything committed (including git history) can be read on GitHub. Hidden means "not on the site", not "secret".
+The repository is private, so a hidden company's files stay out of public view.
 
 ## Add a company
 
