@@ -1,30 +1,29 @@
-# FinOps portfolio
+# Companies
 
-A working FinOps portfolio for a government digital services firm: a multi-cloud spend dashboard, a monthly spend review deck, an FY27 budget and forecast, cost governance and contract billing controls, and two research decks on Nava PBC built from public sources.
+Independent research and work samples for companies I'm talking with. Each company has its own folder under `docs/`, and GitHub Pages serves `docs/` from `main`.
 
-**Live site:** https://hoylephilc.github.io/finops-portfolio/
+| Company | Folder | What's there |
+|---|---|---|
+| Nava PBC | `docs/nava/` | FinOps work samples: spend dashboard, monthly spend review deck, FY27 forecast, governance and billing controls, two public-data research decks |
 
-## What is real and what is synthetic
+## Show or hide a company
 
-- **Real, public data:** program names, contract vehicles, award IDs, pricing types and federal obligations, from the USAspending.gov API and Nava's public announcements.
-- **Synthetic data:** all cloud, SaaS tool and AI token spend, accounts, budgets, invoices, ledger entries and alerts. Generated in each provider's native export format for a firm of about 700 people. None of it is Nava's data.
+Each company has a `visibility` setting in `companies.json`:
 
-Revenue and margin figures about Nava are the author's estimates from public information, not figures reported by Nava.
+- `listed`: published and shown on the home page
+- `unlisted`: published but not on the home page (anyone with the direct link can still open it)
+- `hidden`: taken off the site. Its folder moves to `hidden/`, which is not committed. Switch it back and rerun to restore it.
 
-## Layout
+Then run `python3 tools/build_hub.py`, commit and push.
 
-| Path | What it is |
-|---|---|
-| `docs/index.html` | Landing page |
-| `docs/dashboard/` | Interactive spend dashboard |
-| `docs/forecast/` | FY27 budget, forecast and savings backlog |
-| `docs/governance/` | Governance, controls and billing |
-| `docs/decks/*/` | Slide decks (arrow keys or click to advance; PDF in each folder) |
-| `docs/downloads/` | Excel workbooks and cost guardrails as code (Terraform, policies) |
-| `tools/build_site.py` | Rebuilds the site from the project's working folder |
+Note: the repository is public, so anything committed (including git history) can be read on GitHub. Hidden means "not on the site", not "secret".
 
-GitHub Pages serves the `docs/` folder from `main`.
+## Add a company
 
-## Disclaimer
+1. Put its pages in `docs/<slug>/` with an `index.html`.
+2. Add an entry to `companies.json`.
+3. Run `python3 tools/build_hub.py`.
 
-Independent analysis prepared as a portfolio piece. Not affiliated with, employed by or endorsed by Nava PBC, and no Nava internal data is used.
+## Nava: data note
+
+Program names, award IDs and federal obligations are real public data from USAspending.gov. All cloud, tool and AI spend, budgets, invoices and ledger figures are synthetic. Revenue and margin figures about Nava are estimates from public information. Not affiliated with or endorsed by Nava PBC. Rebuild with `python3 tools/build_nava.py /path/to/finops`.

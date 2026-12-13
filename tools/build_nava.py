@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the static portfolio site from the FinOps project folder.
+"""Build the Nava portfolio (docs/nava/) from the FinOps project folder.
 
-Usage: python3 tools/build_site.py /path/to/finops  [site_dir]
+Usage: python3 tools/build_nava.py /path/to/finops  [site_dir, default docs/nava]
 
 Copies the dashboard, forecasting and governance pages, turns the three
 slide decks into self-contained HTML viewers (speaker notes removed),
@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 SRC = Path(sys.argv[1] if len(sys.argv) > 1 else "/mnt/project-files/finops")
-SITE = Path(sys.argv[2] if len(sys.argv) > 2 else Path(__file__).resolve().parent.parent / "docs")
+SITE = Path(sys.argv[2] if len(sys.argv) > 2 else Path(__file__).resolve().parent.parent / "docs" / "nava")
 
 # claude.ai artifact links used inside the pages -> paths within the site (relative to site root)
 ARTIFACT_MAP = {
@@ -42,7 +42,7 @@ BAR_CSS = """
 
 def bar(root: str) -> str:
     return (
-        f'<div class="pf-bar"><a href="{root}">&larr; FinOps portfolio</a>'
+        f'<div class="pf-bar"><a href="{root}">&larr; Nava portfolio</a>'
         '<span class="pf-tag">SYNTHETIC SPEND DATA</span>'
         '<span class="pf-note">Real public contract data (USAspending) with synthetic cloud, tool and AI spend. '
         'Independent work, not affiliated with or endorsed by Nava PBC.</span></div>'

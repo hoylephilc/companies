@@ -1,0 +1,15 @@
+{
+  "owner": "Phil",
+  "title": "Company research and work samples",
+  "intro": "Independent research and working samples I prepare for companies I am talking with. Each one uses public information, and any operating data is synthetic and labelled as such.",
+  "companies": [
+    {
+      "slug": "nava",
+      "name": "Nava PBC",
+      "role": "FinOps Manager",
+      "summary": "Multi-cloud spend dashboard, monthly spend review, FY27 forecast, cost governance and billing controls, plus public-data research on Nava.",
+      "date": "December 2026",
+      "visibility": "listed"
+    }
+  ]
+}
