@@ -1,0 +1,11 @@
+dimension,raw_value,canonical_value
+project,cms_bfd,cms-bfd
+project,CMS-BFD,cms-bfd
+project,MA PFML,ma-pfml
+env,Staging,staging
+env,stage,staging
+env,stg,staging
+env,development,dev
+env,Dev,dev
+env,production,prod
+env,Prod,prod

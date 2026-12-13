@@ -1,0 +1,11 @@
+feed,system,lands_at,arrived,format,cadence,source
+AWS CUR 2.0 (final for Nov),AWS Data Exports -> S3 (payer / standard account linked to GovCloud),s3://nava-billing-exports/cur2/.../BILLING_PERIOD=2026-11/,2026-12-02 06:15,"CSV.gz, ~2.5K rows/day aggregated here",Daily refresh; month final after invoice,SYNTHETIC timing
+AWS Cost Explorer pull,Cost Explorer API (payer account),source_systems/aws/cost_explorer_get_cost_and_usage_2026-11.json,2026-12-01 08:00,JSON,On demand (accrual),SYNTHETIC timing
+Azure Gov actual-cost export,Cost Management export -> storage account (usgovcloudapi.net),cost-exports/azure-gov/nava-actualcost-daily/20261101-20261130/,2026-12-02 03:12,CSV.gz,Daily month-to-date,SYNTHETIC timing
+GCP billing export,Cloud Billing -> BigQuery,billing_export.gcp_billing_export_v1_*,2026-12-02 06:00,BigQuery table -> CSV extract,Several times a day,SYNTHETIC timing
+Anthropic cost report,Admin API /v1/organizations/cost_report,raw/ai_usage/anthropic_usage_cost.csv,2026-12-01 07:00,JSON -> CSV,Daily pull,SYNTHETIC timing
+OpenAI costs,Admin API /v1/organization/costs,raw/ai_usage/openai_costs.csv,2026-12-01 07:00,JSON -> CSV,Daily pull,SYNTHETIC timing
+"GitHub, Atlassian, Datadog, PagerDuty invoices",Vendor portals / AP inbox -> AP voucher,raw/saas_invoices/*.csv,2026-12-01 to 12-03,PDF + CSV line items,Monthly,SYNTHETIC timing
+Datadog usage attribution,Datadog Usage Attribution API / UI,raw/saas_invoices/datadog_usage_attribution.csv,2026-12-02,CSV,Monthly,SYNTHETIC timing
+Timesheets (Nov),Timekeeping (Costpoint T&E assumed),source_systems/erp_costpoint/labor_hours_by_charge_code_2026-11.csv,2026-12-01 12:00,CSV extract,"Semi-monthly, final at close",SYNTHETIC timing
+GL period extract,ERP general ledger (Costpoint assumed),governance/reconciliation/general_ledger_2026-11.csv,2026-12-04,CSV extract,At close,SYNTHETIC timing

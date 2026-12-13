@@ -1,0 +1,12 @@
+project,management_view_usd,direct_cost_usd,indirect_share_usd,reasonableness_exclusion_usd,pricing_type,billing_treatment,billable_odc_usd
+Unallocated,3629.91,0.0,3629.91,0.0,,Resolve,0.0
+cms-ab2d,21225.4,12272.09,8953.31,0.0,T&M,Billable ODC (T&M),12272.09
+cms-bfd,26715.11,15236.24,11478.87,0.0,T&M,Billable ODC (T&M),15236.24
+cms-dmod,16949.18,7891.47,9057.71,0.0,FFP,Absorbed in fixed price (FFP),0.0
+corporate,2753.1,0.0,2753.1,0.0,,Indirect,0.0
+hhs-grants,9140.99,4222.57,4918.42,0.0,FFP,Absorbed in fixed price (FFP),0.0
+il-ui-portal,20488.69,13103.88,7384.81,-1458.24,Not public,Billable status to confirm,0.0
+ma-pfml,11036.56,5484.58,5551.98,0.0,Not public,Billable status to confirm,0.0
+nava-labs,6551.32,0.0,6551.32,0.0,,Indirect,0.0
+shared-platform,2728.06,0.0,2728.06,0.0,,Indirect,0.0
+va-claims-ai,17096.16,11682.48,5413.68,-4086.0,Not public,Billable status to confirm,0.0

@@ -1,0 +1,16 @@
+opportunity_id,title,project,owner_team,lever,status,implemented_on,est_monthly_usd,service,notes,realized_last_month_usd,realized_to_date_usd,realization_rate
+OPT-01,Reduce Blue Button API log level in prod; drop debug fields,cms-bfd,cms-delivery,Usage change,Realized,2026-11-01,600.0,Amazon CloudWatch,Realized below estimate: Open Enrollment raised log volume.,629.58,629.58,1.049
+OPT-02,Rightsize AB2D Fargate tasks (4 vCPU -> 3.2 vCPU avg) after load test,cms-ab2d,cms-delivery,Rightsizing,Realized,2026-10-01,1300.0,Amazon ECS (Fargate),,1135.4,2186.05,0.873
+OPT-03,Move AB2D claims export bucket to S3 Intelligent-Tiering,cms-ab2d,cms-delivery,Storage tiering,Realized,2026-09-01,2100.0,Amazon S3,,1912.52,5593.41,0.911
+OPT-04,Schedule Illinois staging and dev AKS nodes off nights and weekends,il-ui-portal,states-delivery,Idle resources,Realized,2026-09-15,650.0,Virtual Machines,Engineering kept 12h weekday windows for testers.,539.13,1368.57,0.829
+OPT-05,Reclaim inactive GitHub Enterprise and Copilot seats (90+ days idle),shared-platform,platform-eng,License hygiene,Realized,2026-10-01,650.0,GitHub,,644.0,1288.0,0.991
+OPT-06,1-year Azure SQL reserved capacity for MA PFML Business Critical,ma-pfml,states-delivery,Commitment,Realized,2026-08-01,3500.0,SQL Database,Realized savings measured against pay-as-you-go list rate.,3536.76,14382.82,1.011
+OPT-07,1-year Compute Savings Plan for Blue Button legacy EC2 fleet,cms-bfd,cms-delivery,Commitment,Realized,2025-12-01,1200.0,Savings Plans for Compute,Net of unused commitment; review size before Open Enrollment ends Dec 7.,1013.76,6183.93,0.845
+OPT-08,Stop untagged g5.12xlarge GPU box in VA dev; schedule future fine-tune runs,va-claims-ai,ai-platform,Idle resources,Approved,,4086.0,Amazon EC2,Runs about $163/day while on.,0.0,0.0,
+OPT-09,Turn off debug logging in IL dev; daily cap on dev Log Analytics workspace,il-ui-portal,states-delivery,Usage change,In progress,,3300.0,Log Analytics,,0.0,0.0,
+OPT-10,Delete orphaned EBS volumes and snapshots in nonprod (owner sign-off),Unallocated,platform-eng,Idle resources,In progress,,1100.0,Amazon EC2,,0.0,0.0,
+OPT-11,Graviton (m7g) nodes for VA EKS prod after compatibility test,va-claims-ai,ai-platform,Architecture,Proposed,,420.0,Amazon EC2,,0.0,0.0,
+OPT-12,Datadog log exclusion filters for health-check noise (all programs),shared-platform,platform-eng,Usage change,Proposed,,900.0,Datadog,,0.0,0.0,
+OPT-13,Prompt caching on VA Bedrock classification prompts (static instructions),va-claims-ai,ai-platform,Architecture,Proposed,,900.0,Amazon Bedrock,,0.0,0.0,
+OPT-14,Tune DMOD Glue ETL jobs (FFP order: savings go to margin),cms-dmod,cms-delivery,Rightsizing,Proposed,,700.0,AWS Glue,,0.0,0.0,
+OPT-15,Downsize MA PFML prod SQL to General Purpose,ma-pfml,states-delivery,Rightsizing,Rejected,,1800.0,SQL Database,Rejected: failover and latency SLA need Business Critical tier.,0.0,0.0,

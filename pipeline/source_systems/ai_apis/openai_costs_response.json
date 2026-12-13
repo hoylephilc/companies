@@ -1,0 +1,42 @@
+{
+ "_note": "SYNTHETIC. Shape of GET /v1/organization/costs?start_time=<unix>&bucket_width=1d&group_by=project_id,line_item (Admin key).",
+ "object": "page",
+ "data": [
+  {
+   "object": "bucket",
+   "start_time": 1793664000,
+   "end_time": 1793750400,
+   "results": [
+    {
+     "object": "organization.costs.result",
+     "amount": {
+      "value": 17.4414,
+      "currency": "usd"
+     },
+     "line_item": "gpt-4.1, input+output",
+     "project_id": "proj_labs_eval"
+    },
+    {
+     "object": "organization.costs.result",
+     "amount": {
+      "value": 0.163,
+      "currency": "usd"
+     },
+     "line_item": "text-embedding-3-large, input+output",
+     "project_id": "proj_ma_search"
+    },
+    {
+     "object": "organization.costs.result",
+     "amount": {
+      "value": 2.623,
+      "currency": "usd"
+     },
+     "line_item": "gpt-4.1-mini, input+output",
+     "project_id": "proj_ma_search"
+    }
+   ]
+  }
+ ],
+ "has_more": true,
+ "next_page": "page_AAAAAGd..."
+}

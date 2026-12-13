@@ -1,0 +1,11 @@
+voucher_id,vendor,invoice_id,invoice_date,service_period,po_number,billing_basis,terms,amount_usd,received_by_close,coding_status,approver,status,source
+V26-01100,AWS,GOV2026110417,2026-12-02,2026-11,PO-26-0112,"Usage-based, card on file via AWS invoice",Net 30,61101.45,True,Coded by FinOps distribution file,FinOps manager,Approved for payment,SYNTHETIC
+V26-01101,Anthropic,ANT-INV-2611-0187,2026-12-01,2026-11,,Corporate card,Card,9144.66,True,Coded by AP default account,FinOps manager,Approved for payment,SYNTHETIC
+V26-01102,Atlassian,AT-2026-11-5521,2026-12-01,2026-11,PO-26-0087,"Annual subscription, billed monthly",Net 30,16922.82,True,Coded by AP default account,IT / tool owner,Approved for payment,SYNTHETIC
+V26-01103,Datadog,DD-2026-11-4410,2026-12-01,2026-11,PO-26-0091,"Annual commit, billed monthly",Net 30,7468.52,True,Coded by AP default account,IT / tool owner,Approved for payment,SYNTHETIC
+V26-01104,GitHub,GH-2026-11-88123,2026-12-01,2026-11,PO-26-0079,"Enterprise agreement, billed monthly",Net 30,16970.0,True,Coded by AP default account,IT / tool owner,Approved for payment,SYNTHETIC
+V26-01105,Google Cloud,GCP-3301-2611,2026-12-01,2026-11,PO-26-0140,Usage-based,Net 30,3778.51,True,Coded by AP default account,FinOps manager,Approved for payment,SYNTHETIC
+V26-01106,Microsoft,E0700-2026-11-4471,2026-12-01,2026-11,PO-26-0103,"Azure Government EA, monthly invoice",Net 30,17350.63,True,Coded by FinOps distribution file,FinOps manager,Approved for payment,SYNTHETIC
+V26-01107,OpenAI,OAI-2611-0042,2026-12-01,2026-11,,"Usage-based, card",Card,417.35,False,Coded by AP default account,FinOps manager,Accrued - invoice pending,SYNTHETIC
+V26-01108,PagerDuty,PD-2026-11-0091,2026-12-01,2026-11,PO-26-0095,"Annual subscription, billed monthly",Net 30,3977.0,True,Coded by AP default account,IT / tool owner,Approved for payment,SYNTHETIC
+V26-01109,GitHub,GH-2026-11-88123,2026-12-01,2026-11,PO-26-0079,"Enterprise agreement, billed monthly",Net 30,16970.0,True,Coded by AP default account,IT / tool owner,Duplicate - void before pay run (break R3),SYNTHETIC

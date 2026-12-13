@@ -1,0 +1,51 @@
+[
+ {
+  "id": "big-picture",
+  "n": 1,
+  "title": "The big picture",
+  "text": "Welcome, Phil. Take a breath. There is a lot here, but it is really just five things, and they line up with the job posting. First, a dashboard and a monthly spend review deck. That is the posting's cost visibility and reporting section. Second, a forecasting page. That is budgeting, forecasting and cost optimization. Third, a governance page. That is governance, controls and billing. Fourth and fifth, two research decks about Nava itself: its likely financial state, and its technology spend. Those are your interview prep. One rule holds everything together. The programs and contract numbers are real, pulled from USAspending, the public federal spending database. Every dollar of cloud, tool and AI spend is synthetic. It is made up, but scaled to look like a seven hundred person firm. Always say that out loud when you show it. In this tour, three stops are must know: the dashboard, the monthly spend deck, and the financial state deck. Everything else is reference. You only need to know it exists.",
+  "dur": 68
+ },
+ {
+  "id": "dashboard",
+  "n": 2,
+  "title": "The dashboard: your home base",
+  "text": "Stop two is the dashboard. Think of it as home base. If you only remember one link, remember this one, because it links to every other page in this tour. What it is: one screen showing November 2026 spend across AWS, Azure, Google Cloud, software tools and AI tokens, broken out by Nava program. Why a CFO cares: it answers the three questions a CFO actually asks. How much did we spend, are we on budget, and who pays for it. Total spend was about one hundred thirty eight thousand dollars, two percent over budget. The one thing to look at is the section called programs, contracts and billability. You can also use the billability filter at the top. It splits spend into time and materials work, where cloud costs can be billed to the client, and firm fixed price work, where every overrun comes out of Nava's margin. Your talking point: the same dollar of cloud spend means something different depending on the contract type, and FinOps has to report it that way.",
+  "dur": 67
+ },
+ {
+  "id": "monthly-deck",
+  "n": 3,
+  "title": "Monthly spend review deck",
+  "text": "Stop three is the monthly spend review deck. It is sixteen slides, the kind of pack you would hand Finance leadership every month. This is must know, because it shows you can turn raw billing data into a story a CFO can act on. Click to slide two, the summary, first. Its headline says spend rose about five percent, and the overrun is two leaks, not demand. That is exactly the kind of sentence a CFO wants. Then click to the anomalies slide. It tells a story you can retell from memory: an untagged GPU instance was left running in a VA development account, and it was costing about five thousand dollars a month until someone noticed. Your talking point: my job is to catch that in days, not at month end, and to explain variance in plain words, not just show a chart. Near the end there is a client appendix for two CMS programs and a method slide. Skip those unless you are asked.",
+  "dur": 56
+ },
+ {
+  "id": "forecast",
+  "n": 4,
+  "title": "Forecasting page",
+  "text": "Stop four is the forecasting page. Treat it as good to know. It covers fiscal year 2027, which runs from October 2026 to September 2027. The headline is simple. The budget is one point six three million dollars. The base forecast lands about five percent over. After the savings backlog is worked, the managed forecast comes in about two percent under. Why a CFO cares: a forecast tied to the roadmap, like VA claims volume nearly doubling, beats a straight line, and it flags risks early enough to act. The one thing to look at is the contract level budget to actual section. It shows, for each award, who absorbs an overrun: the client up to the cost ceiling on time and materials orders, or Nava's margin on fixed price orders. Your talking point: I do not just forecast spend, I forecast who pays for it, and what we can do before it becomes a problem.",
+  "dur": 63
+ },
+ {
+  "id": "governance",
+  "n": 5,
+  "title": "Governance page",
+  "text": "Stop five is the governance page. This one is reference only. It is deep, and it is for proving depth if someone pushes, not for leading with. It has budget alerts written as code, a cost approval process, rules on which costs are allowable to bill under federal acquisition rules, and a reconciliation that matches vendor invoices against usage data and the general ledger. If you open it at all, click the worked incident: the same idle GPU from the monthly deck, written up the way an engineer would write up an outage, with the timeline, the cost, and the fix. Your talking point: governance should be guardrails, not gates. Teams move fast, and alerts and tagging rules catch mistakes automatically. One honest caveat to keep in your pocket: the code has been format checked, not run against real accounts.",
+  "dur": 52
+ },
+ {
+  "id": "research",
+  "n": 6,
+  "title": "The two research decks",
+  "text": "Stop six is the two research decks about Nava. These are your homework, and the financial state deck is must know. It is built from real public contract data. Nava has received about three hundred sixty two million dollars in federal prime obligations since 2016, and about seventy three percent comes from one client, the Centers for Medicare and Medicaid Services. Obligations peaked near eighty seven million dollars in fiscal 2025, then dropped sharply in fiscal 2026, partly from timing. The slide to click is the contract wall. Six CMS orders, worth about one hundred fifty nine million dollars, reach their end dates between now and September 2027. That is the CFO's real worry, and you should know it. Be careful here: Nava publishes no financials, so revenue and margin figures are estimates, and you should say so. The second deck, technology spend, is reference. Its one line: Nava's own tech bill is probably around eight million dollars a year, but the client cloud spend it influences is far bigger.",
+  "dur": 73
+ },
+ {
+  "id": "cfo-demo",
+  "n": 7,
+  "title": "Your five minute CFO demo",
+  "text": "Last stop: what to actually show the CFO if you get five minutes. Minute one, open the dashboard and say up front: real Nava programs, synthetic spend, built to show how I would work on day one. Minutes two and three, show the billability section, then the GPU anomaly. That shows you understand contract types, and that you catch problems early. Minute four, open the forecasting page's contract section and show who absorbs an overrun. Minute five, stop showing and start asking. Ask which cloud spend actually runs on Nava's paper, how finance treats AI tools, and how they are thinking about the CMS orders ending next year. Questions show judgment more than any chart does. What to skip: the governance code, the reconciliation details, the raw data files, and the tech spend deck, unless they ask. Your next step today: open the dashboard and click through it once, then say the five minute demo out loud twice. That is it. You have got this.",
+  "dur": 64
+ }
+]

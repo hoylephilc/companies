@@ -1,0 +1,4 @@
+anomaly,provider,project,environment,service,started,excess_cost_usd,found_without_controls,days_to_find_without,alert_with_controls,days_to_alert_with,avoidable_if_actioned_same_day_usd
+g5.12xlarge GPU instance (Name=va-claims-finetune-test) running 24x7 since Nov 6,AWS,va-claims-ai,dev,Amazon EC2,2026-11-06,4086.0,2026-12-02,26,2026-11-07,1,3759.12
+Log Analytics ingestion ~7x normal,Microsoft,il-ui-portal,dev,Log Analytics,2026-11-18,1458.24,2026-12-02,14,2026-11-19,1,1250.01
+Claude Sonnet token volume 4-5x normal,AWS,va-claims-ai,prod,Amazon Bedrock,2026-10-14,607.97,2026-10-17,3,2026-10-15,1,209.14

@@ -1,0 +1,16 @@
+activity,FinOps manager,Engineering team lead,Program / project manager,Finance & Accounting,Contracts,Security / platform eng,CFO
+Define tagging and account standards,A/R,C,I,C,I,R,I
+Enforce guardrails (tag policy; SCPs; Azure Policy),A,I,I,I,I,R,I
+Set monthly budgets per project and contract,R,C,A,C,C,I,I
+Configure budgets; alerts and anomaly monitors,A/R,I,I,I,I,C,I
+Triage anomaly alerts (first 24 h),A,R,I,I,I,C,I
+Resolve anomaly (stop; resize; fix code),C,A/R,I,I,I,C,I
+Approve new service (tier 1 <$1K/mo),R,A,I,I,I,C,I
+Approve new service (tier 2 $1K-$10K/mo or new vendor),A/R,C,C,C,C,C,I
+Approve new service (tier 3 >$10K/mo; AI on client data; new contract ODC),R,C,C,C,C,C,A
+Cost-allowability determination,C,I,I,A/R,C,I,I
+Billing ODCs on T&M invoices,R,I,C,A,C,I,I
+Monthly invoice-usage-GL reconciliation,R,I,I,A,I,I,I
+Monthly spend review with variance explanations,A/R,C,R,C,I,I,I
+Exception to guardrails (time-boxed),R,R,C,I,I,A,I
+Annual policy review,R,C,C,C,C,C,A

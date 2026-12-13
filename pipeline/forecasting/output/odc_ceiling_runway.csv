@@ -1,0 +1,4 @@
+project,program,period,start,end,ceiling_usd,burned_to_date_usd,pct_burned,forecast_at_period_end_usd,forecast_pct_of_ceiling,month_ceiling_exceeded,note
+cms-ab2d,CMS AB2D,Option period 3,2026-01-01,2026-12-31,176000,155878.14,0.8857,168300.85,0.9563,Not exceeded,Jan-May estimated at the June run rate (dataset starts June)
+cms-ab2d,CMS AB2D,Option period 4 (not yet exercised),2027-01-01,2027-12-31,150000,0.0,0.0,160985.47,1.0732,2027-12,Ceiling in the draft option mod; sized before the Part D data growth driver
+cms-bfd,CMS Blue Button / BFD,Option period 2,2026-08-17,2027-08-16,150000,47854.5,0.319,161182.37,1.0745,2027-08,August prorated from Aug 17

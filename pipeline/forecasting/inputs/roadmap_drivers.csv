@@ -1,0 +1,44 @@
+id,project,category,title,driver,assumption,in_budget,confidence,owner
+RM-01,va-claims-ai,Token,VA claims AI national rollout,Claims classified per month,"86,000 in Nov to 160,000 by Jun 2027 at $0.0314 variable cost per claim (Bedrock, Textract, Claude)","Partly (budget +$1,500/mo from Apr)",Medium,ai-platform
+RM-02,va-claims-ai,Cloud,VA prod EKS capacity for rollout,Prod node count,+4 m6i.2xlarge nodes from Mar 2027 (GovCloud on-demand $0.484/hr),No,Medium,ai-platform
+RM-03,va-claims-ai,Cloud,Scheduled model fine-tune runs (planned GPU),GPU hours,"200 g5.12xlarge hours a month Feb-Apr 2027 at $6.81/hr, stopped between runs",No,High,ai-platform
+RM-04C,cms-bfd,Cloud,Medicare Open Enrollment scale-down (cloud),Seasonal API traffic,"Oct-Nov uplift of $4,473/mo (cloud and platform) ends Dec 7; returns Oct-Dec 2027",Yes (budget drops to $23.0K in Jan),High,cms-delivery
+RM-04P,cms-bfd,Platform,Medicare Open Enrollment scale-down (platform),Seasonal API traffic,"Oct-Nov uplift of $4,473/mo (cloud and platform) ends Dec 7; returns Oct-Dec 2027",Yes (budget drops to $23.0K in Jan),High,cms-delivery
+RM-05,cms-bfd,Cloud,Bulk FHIR export v3 launch,API calls (millions/mo),+30% API calls from Apr 2027; Fargate scales at 0.7x elasticity on $5.8K prod Fargate,No,Medium,cms-delivery
+RM-06,cms-ab2d,Cloud,Part D sponsor data growth (option year 2027),Claims records stored,+3.5 TB a month into Intelligent-Tiering (blended $0.022/GB-mo) plus 0.6%/mo compute growth,Yes,High,cms-delivery
+RM-07,cms-dmod,Cloud,DMOD data lake migration: dual-running,Parallel environments,Legacy and new pipelines run side by side Feb-Apr 2027 (+60% DMOD cloud),Partly (budget +$2.5K Feb-Apr),Medium,cms-delivery
+RM-08,cms-dmod,Cloud,DMOD legacy decommission,Retired legacy Redshift/EC2,-15% DMOD cloud from May 2027 once cut-over is signed off,No,Medium,cms-delivery
+RM-09,hhs-grants,Cloud,Simpler Grants full application launch,Applicant sessions,Traffic 2.5x from Mar 2027: Fargate tasks and an RDS read replica (+$2.6K/mo at full ramp),Yes (+$2.0K/mo from Mar),Medium,civic-grants
+RM-10,il-ui-portal,Cloud,Illinois UI winter claims surge,UI claims filed,"Claims 63K to 95K in Jan; elastic prod tier scales (+$2.2K Jan, +$1.8K Feb, +$0.6K Mar)",Yes (+$2.0K Jan-Feb),High,states-delivery
+RM-11,ma-pfml,Token,MA PFML policy search to production,Staff search queries,"POC moves to prod in May 2027: Azure OpenAI +$900/mo, AI Search +$300/mo",No,Low,states-delivery
+RM-12,nava-labs,Token,Nava Labs agent evaluation program,Eval runs per month,Grant-funded eval program grows token use 5% a month (observed Aug-Nov: ~8%),No (grant cap $6.0K/mo),Medium,nava-labs
+RM-13-cms-bfd,cms-bfd,Tool,GitHub Copilot to all engineers,Copilot seats,"384 to 560 seats from Jan 2027 at $19/seat ($3,344/mo), split by engineering seats",No,High,platform-eng
+RM-13-cms-ab2d,cms-ab2d,Tool,GitHub Copilot to all engineers,Copilot seats,"384 to 560 seats from Jan 2027 at $19/seat ($3,344/mo), split by engineering seats",No,High,platform-eng
+RM-13-cms-dmod,cms-dmod,Tool,GitHub Copilot to all engineers,Copilot seats,"384 to 560 seats from Jan 2027 at $19/seat ($3,344/mo), split by engineering seats",No,High,platform-eng
+RM-13-hhs-grants,hhs-grants,Tool,GitHub Copilot to all engineers,Copilot seats,"384 to 560 seats from Jan 2027 at $19/seat ($3,344/mo), split by engineering seats",No,High,platform-eng
+RM-13-va-claims-ai,va-claims-ai,Tool,GitHub Copilot to all engineers,Copilot seats,"384 to 560 seats from Jan 2027 at $19/seat ($3,344/mo), split by engineering seats",No,High,platform-eng
+RM-13-il-ui-portal,il-ui-portal,Tool,GitHub Copilot to all engineers,Copilot seats,"384 to 560 seats from Jan 2027 at $19/seat ($3,344/mo), split by engineering seats",No,High,platform-eng
+RM-13-ma-pfml,ma-pfml,Tool,GitHub Copilot to all engineers,Copilot seats,"384 to 560 seats from Jan 2027 at $19/seat ($3,344/mo), split by engineering seats",No,High,platform-eng
+RM-13-shared-platform,shared-platform,Tool,GitHub Copilot to all engineers,Copilot seats,"384 to 560 seats from Jan 2027 at $19/seat ($3,344/mo), split by engineering seats",No,High,platform-eng
+RM-13-nava-labs,nava-labs,Tool,GitHub Copilot to all engineers,Copilot seats,"384 to 560 seats from Jan 2027 at $19/seat ($3,344/mo), split by engineering seats",No,High,platform-eng
+RM-13-corporate,corporate,Tool,GitHub Copilot to all engineers,Copilot seats,"384 to 560 seats from Jan 2027 at $19/seat ($3,344/mo), split by engineering seats",No,High,platform-eng
+RM-14-cms-bfd,cms-bfd,Platform,Datadog renewal price uplift,Contract renewal,Renewal Mar 2027 at +10% (budget assumed +5%),Partly (+5%),High,platform-eng
+RM-14-cms-ab2d,cms-ab2d,Platform,Datadog renewal price uplift,Contract renewal,Renewal Mar 2027 at +10% (budget assumed +5%),Partly (+5%),High,platform-eng
+RM-14-cms-dmod,cms-dmod,Platform,Datadog renewal price uplift,Contract renewal,Renewal Mar 2027 at +10% (budget assumed +5%),Partly (+5%),High,platform-eng
+RM-14-hhs-grants,hhs-grants,Platform,Datadog renewal price uplift,Contract renewal,Renewal Mar 2027 at +10% (budget assumed +5%),Partly (+5%),High,platform-eng
+RM-14-va-claims-ai,va-claims-ai,Platform,Datadog renewal price uplift,Contract renewal,Renewal Mar 2027 at +10% (budget assumed +5%),Partly (+5%),High,platform-eng
+RM-14-il-ui-portal,il-ui-portal,Platform,Datadog renewal price uplift,Contract renewal,Renewal Mar 2027 at +10% (budget assumed +5%),Partly (+5%),High,platform-eng
+RM-14-ma-pfml,ma-pfml,Platform,Datadog renewal price uplift,Contract renewal,Renewal Mar 2027 at +10% (budget assumed +5%),Partly (+5%),High,platform-eng
+RM-14-shared-platform,shared-platform,Platform,Datadog renewal price uplift,Contract renewal,Renewal Mar 2027 at +10% (budget assumed +5%),Partly (+5%),High,platform-eng
+RM-14-nava-labs,nava-labs,Platform,Datadog renewal price uplift,Contract renewal,Renewal Mar 2027 at +10% (budget assumed +5%),Partly (+5%),High,platform-eng
+RM-14-corporate,corporate,Platform,Datadog renewal price uplift,Contract renewal,Renewal Mar 2027 at +10% (budget assumed +5%),Partly (+5%),High,platform-eng
+RM-15-cms-bfd,cms-bfd,Tool,"Atlassian renewal (Jira, Confluence Premium)",Contract renewal,Feb 2027 renewal at +7% on $16.9K/mo,Yes,High,corporate
+RM-15-cms-ab2d,cms-ab2d,Tool,"Atlassian renewal (Jira, Confluence Premium)",Contract renewal,Feb 2027 renewal at +7% on $16.9K/mo,Yes,High,corporate
+RM-15-cms-dmod,cms-dmod,Tool,"Atlassian renewal (Jira, Confluence Premium)",Contract renewal,Feb 2027 renewal at +7% on $16.9K/mo,Yes,High,corporate
+RM-15-hhs-grants,hhs-grants,Tool,"Atlassian renewal (Jira, Confluence Premium)",Contract renewal,Feb 2027 renewal at +7% on $16.9K/mo,Yes,High,corporate
+RM-15-va-claims-ai,va-claims-ai,Tool,"Atlassian renewal (Jira, Confluence Premium)",Contract renewal,Feb 2027 renewal at +7% on $16.9K/mo,Yes,High,corporate
+RM-15-il-ui-portal,il-ui-portal,Tool,"Atlassian renewal (Jira, Confluence Premium)",Contract renewal,Feb 2027 renewal at +7% on $16.9K/mo,Yes,High,corporate
+RM-15-ma-pfml,ma-pfml,Tool,"Atlassian renewal (Jira, Confluence Premium)",Contract renewal,Feb 2027 renewal at +7% on $16.9K/mo,Yes,High,corporate
+RM-15-shared-platform,shared-platform,Tool,"Atlassian renewal (Jira, Confluence Premium)",Contract renewal,Feb 2027 renewal at +7% on $16.9K/mo,Yes,High,corporate
+RM-15-nava-labs,nava-labs,Tool,"Atlassian renewal (Jira, Confluence Premium)",Contract renewal,Feb 2027 renewal at +7% on $16.9K/mo,Yes,High,corporate
+RM-15-corporate,corporate,Tool,"Atlassian renewal (Jira, Confluence Premium)",Contract renewal,Feb 2027 renewal at +7% on $16.9K/mo,Yes,High,corporate

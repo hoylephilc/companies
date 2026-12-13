@@ -1,0 +1,324 @@
+{
+ "CONT_AWD_75FCMC19F0104_7530_47QTCA18D008M_4732": [],
+ "CONT_AWD_75FCMC23F0009_7530_47QTCA18D008M_4732": [
+  {
+   "id": 11330969,
+   "subaward_number": "2024-SUB-EL-CMSAB2D-01",
+   "description": "PROVIDE FHIR IMPLEMENTATION ENGINEERING SUPPORT",
+   "action_date": "2023-02-07",
+   "amount": 1351051.65,
+   "recipient_name": "ELEMENT SOLUTIONS LLC"
+  },
+  {
+   "id": 11330971,
+   "subaward_number": "2024-SUB-VER-CMSAB2D-01",
+   "description": "PROVIDE SOFTWARE ENGINEERING SUPPORT",
+   "action_date": "2023-03-07",
+   "amount": 1083143.2,
+   "recipient_name": "VERDANCE LLC"
+  },
+  {
+   "id": 11330965,
+   "subaward_number": "2024-SUB-AIRCMSAB2D- 01",
+   "description": "PROVIDE MEDICARE CLAIM SME SUPPORT",
+   "action_date": "2023-04-12",
+   "amount": 788616.11,
+   "recipient_name": "AMERICAN INSTITUTES FOR RESEARCH IN THE BEHAVIORAL SCIENCES"
+  },
+  {
+   "id": 11330968,
+   "subaward_number": "2024-SUB-AQUIA-CMSAB2D-01",
+   "description": "PROVIDE INFRASTRUCTURE ENGINEERING SUPPORT",
+   "action_date": "2023-03-20",
+   "amount": 490268.0,
+   "recipient_name": "AQUIA INC."
+  }
+ ],
+ "CONT_AWD_75FCMC23F0001_7530_75FCMC19A0010_7530": [
+  {
+   "id": 11330919,
+   "subaward_number": "PO #: 0000001411",
+   "description": "PROVIDE SOFTWARE ENGINEERING SUPPORT",
+   "action_date": "2023-07-24",
+   "amount": 2729590.66,
+   "recipient_name": "PERATON INC"
+  },
+  {
+   "id": 11330920,
+   "subaward_number": "2024-VER-SUB-DMOD-01",
+   "description": "PROVIDE SOFTWARE ENGINEERING SUPPORT",
+   "action_date": "2024-10-24",
+   "amount": 912653.8,
+   "recipient_name": "VERDANCE LLC"
+  },
+  {
+   "id": 11330921,
+   "subaward_number": "2025-AQUIA-SUB-DMOD-01",
+   "description": "PROVIDE SOFTWARE ENGINEERING SUPPORT",
+   "action_date": "2025-10-01",
+   "amount": 221410.8,
+   "recipient_name": "AQUIA INC."
+  },
+  {
+   "id": 11330918,
+   "subaward_number": "20251020-DMOD-QDIGT-01",
+   "description": "APPLICATION DEVELOPMENT",
+   "action_date": "2025-10-14",
+   "amount": 16920.0,
+   "recipient_name": "QUADRATIC DIGITAL, LLC"
+  },
+  {
+   "id": 11330976,
+   "subaward_number": "2025-5POINT-SUB-DMOD-01",
+   "description": "PROVIDE ENGINEERING SUPPORT",
+   "action_date": "2025-10-20",
+   "amount": 0.0,
+   "recipient_name": "5POINTE, LLC"
+  }
+ ],
+ "CONT_AWD_75FCMC22F0116_7530_47QTCA18D008M_4732": [
+  {
+   "id": 11330927,
+   "subaward_number": "CCXP-SUB-BLUE-01",
+   "description": "PROVIDE DATA SCIENTIST SUPPORT",
+   "action_date": "2024-09-09",
+   "amount": 902400.0,
+   "recipient_name": "INROADS ADVISORY, INC."
+  },
+  {
+   "id": 11330930,
+   "subaward_number": "CCXP-SUB-VERDANCE-01",
+   "description": "PROVIDE SOFTWARE ENGINEERING SUPPORT",
+   "action_date": "2025-10-06",
+   "amount": 240000.0,
+   "recipient_name": "VERDANCE LLC"
+  },
+  {
+   "id": 11330925,
+   "subaward_number": "CCXP-SUB-AIR-01",
+   "description": "PROVIDE MEDICARE CLAIMS DATA SME SUPPORT",
+   "action_date": "2024-09-13",
+   "amount": 237600.0,
+   "recipient_name": "AMERICAN INSTITUTES FOR RESEARCH IN THE BEHAVIORAL SCIENCES"
+  }
+ ],
+ "CONT_AWD_75P00124F37001_7570_75P00124A00012_7570": [
+  {
+   "id": 11330946,
+   "subaward_number": "2024-FOCUS-SUB-HHS-01",
+   "description": "PROVIDE ENGINEERING AND DESIGN/RESEARCH SUPPORT",
+   "action_date": "2024-09-09",
+   "amount": 2390494.67,
+   "recipient_name": "FOCUS CONSULTING LLC"
+  },
+  {
+   "id": 11330948,
+   "subaward_number": "2024-PBP-SUB-HHS-01",
+   "description": "BUDGETARY ADVISING",
+   "action_date": "2024-10-07",
+   "amount": 164500.0,
+   "recipient_name": "THE PARTICIPATORY BUDGETING PROJECT INC"
+  }
+ ],
+ "CONT_AWD_75FCMC22F0001_7530_75FCMC19A0010_7530": [
+  {
+   "id": 11330973,
+   "subaward_number": "2024-FOCUS-SUB-OSRE2-01",
+   "description": "PROVIDE BUSINESS ANALYTICS SUPPORT",
+   "action_date": "2024-09-30",
+   "amount": 6627126.8,
+   "recipient_name": "FOCUS CONSULTING LLC"
+  },
+  {
+   "id": 11330974,
+   "subaward_number": "PO #000000000794",
+   "description": "PROVIDE VISUAL DESIGNING SUPPORT",
+   "action_date": "2023-09-27",
+   "amount": 452051.28,
+   "recipient_name": "VERDANCE LLC"
+  }
+ ],
+ "CONT_AWD_75FCMC24F0041_7530_47QTCA18D008M_4732": [
+  {
+   "id": 11330911,
+   "subaward_number": "2024-ICF-CMSBB-01",
+   "description": "PROVIDE SOFTWARE ENGINEERING SUPPORT",
+   "action_date": "2024-02-23",
+   "amount": 3942216.52,
+   "recipient_name": "ICF INCORPORATED, L.L.C."
+  },
+  {
+   "id": 11330905,
+   "subaward_number": "2024-FP-CMSBB-01",
+   "description": "PROVIDE SOFTWARE ENGINEERING SUPPORT",
+   "action_date": "2024-03-06",
+   "amount": 1463023.6,
+   "recipient_name": "FOR PEOPLE LLC"
+  },
+  {
+   "id": 11330915,
+   "subaward_number": "2024-ELEMENT-CMSBB-01",
+   "description": "PROVIDE SOFTWARE ENGINEERING SUPPORT",
+   "action_date": "2024-08-12",
+   "amount": 820218.2,
+   "recipient_name": "ELEMENT SOLUTIONS LLC"
+  },
+  {
+   "id": 11330913,
+   "subaward_number": "2024-AIR-CMSBB-01",
+   "description": "PROVIDE SOFTWARE ENGINEERING SUPPORT",
+   "action_date": "2024-03-18",
+   "amount": 186120.0,
+   "recipient_name": "AMERICAN INSTITUTES FOR RESEARCH IN THE BEHAVIORAL SCIENCES"
+  }
+ ],
+ "CONT_AWD_75FCMC23F0124_7530_47QTCA18D008M_4732": [
+  {
+   "id": 11330963,
+   "subaward_number": "2025-SUB-DH-CMSFFS- 01",
+   "description": "PROVIDE ENGINEERING SUPPORT",
+   "action_date": "2025-06-11",
+   "amount": 45000.0,
+   "recipient_name": "DIGITAL HARBOR FOUNDATION, INC."
+  }
+ ],
+ "CONT_AWD_47QFSA22F0142_4732_47QFSA22A0011_4732": [],
+ "CONT_AWD_75P00125F37002_7570_75P00124A00012_7570": [
+  {
+   "id": 11330960,
+   "subaward_number": "20250930-REI-SWIFT4-01",
+   "description": "PROVIDE SOFTWARE ENGINEERING SUPPORT",
+   "action_date": "2025-09-26",
+   "amount": 830222.4,
+   "recipient_name": "REI SYSTEMS, INC."
+  },
+  {
+   "id": 11330958,
+   "subaward_number": "20240801-SA-HORUS-CMS-01",
+   "description": "PROVIDE FRONTEND ENGINEERING SUPPORT",
+   "action_date": "2025-08-08",
+   "amount": 226085.04,
+   "recipient_name": "HORUS TECHNOLOGY SOLUTIONS, INC."
+  },
+  {
+   "id": 11330956,
+   "subaward_number": "20251031-FOCUS-SWIFT4-03",
+   "description": "FULLSTACK ENGINEER SUPPORT",
+   "action_date": "2025-09-26",
+   "amount": 163484.0,
+   "recipient_name": "FOCUS CONSULTING LLC"
+  },
+  {
+   "id": 11330961,
+   "subaward_number": "20251017-BPSCO-SWIFT4-02",
+   "description": "TEST AUTOMATION ENGINEERING SUPPORT",
+   "action_date": "2025-10-29",
+   "amount": 127800.0,
+   "recipient_name": "BUSINESS PERFORMANCE SYSTEMS, LLC"
+  }
+ ],
+ "CONT_AWD_50310225F0004_5000_50310223A0004_5000": [
+  {
+   "id": 11330922,
+   "subaward_number": "202412-MOBOM-SECWE-01",
+   "description": "PROVIDE SOFTWARE ENGINEERING SUPPORT",
+   "action_date": "2025-01-14",
+   "amount": 610668.0,
+   "recipient_name": "MOBOMO, LLC"
+  },
+  {
+   "id": 11330923,
+   "subaward_number": "20250116-AQUIA-SECWE-01",
+   "description": "PROVIDE SOFTWARE ENGINEERING SUPPORT",
+   "action_date": "2025-02-25",
+   "amount": 170136.0,
+   "recipient_name": "AQUIA INC."
+  },
+  {
+   "id": 12410958,
+   "subaward_number": "20250930-AQUIA-SECDEV-01",
+   "description": "PROVIDE SOFTWARE ENGINEERING SUPPORT",
+   "action_date": "2025-09-30",
+   "amount": 157040.0,
+   "recipient_name": "AQUIA INC."
+  }
+ ],
+ "CONT_AWD_HHSM500201600086C_7530_-NONE-_-NONE-": [],
+ "CONT_AWD_75FCMC19F0001_7530_75FCMC19A0010_7530": [],
+ "CONT_AWD_75FCMC21F0001_7530_75FCMC19A0010_7530": [],
+ "CONT_AWD_24322623F0089_2400_24322623A0005_2400": [
+  {
+   "id": 11330962,
+   "subaward_number": "OPM-RMCI-HI-TO-01",
+   "description": "PROVIDE ENGINEERING SUPPORT",
+   "action_date": "2023-05-05",
+   "amount": 1849480.0,
+   "recipient_name": "RESEARCH MANAGEMENT CONSULTANTS INC"
+  }
+ ],
+ "CONT_AWD_47QFSA24F0074_4732_47QFSA22A0011_4732": [
+  {
+   "id": 11330940,
+   "subaward_number": "2024-AQUIA-SUB-CDC-01",
+   "description": "PROVIDE SWE AND INFRASTRUCTURE ENGINEERING SUPPORT",
+   "action_date": "2024-10-01",
+   "amount": 1770428.31,
+   "recipient_name": "AQUIA INC."
+  },
+  {
+   "id": 11330939,
+   "subaward_number": "2024-FOCUS-SUB-CDC-01",
+   "description": "PROVIDE INFRASTRUCTURE AND SOFTWARE ENGINEERING SUPPORT",
+   "action_date": "2024-09-30",
+   "amount": 1675824.58,
+   "recipient_name": "FOCUS CONSULTING LLC"
+  },
+  {
+   "id": 11330943,
+   "subaward_number": "2024-VERDANCE-SUB-CDC-01",
+   "description": "PROVIDE FRONTEND ENGINEERING SUPPORT",
+   "action_date": "2024-09-30",
+   "amount": 283378.8,
+   "recipient_name": "VERDANCE LLC"
+  },
+  {
+   "id": 11330945,
+   "subaward_number": "PURCHASE ORDER NUMBER 782",
+   "description": "PROVIDE BACKEND ENGINEERING SUPPORT",
+   "action_date": "2024-09-30",
+   "amount": 31500.0,
+   "recipient_name": "AGILE SIX APPLICATIONS, INC"
+  }
+ ],
+ "CONT_AWD_1605TA22F00059_1605_47QTCA18D008M_4732": [],
+ "CONT_AWD_15JPSS21F00000452_1501_47QTCA18D008M_4732": [],
+ "CONT_AWD_50310225F0100_5000_50310223A0004_5000": [],
+ "CONT_AWD_47QACA26F0128_4732_47QTCA18D008M_4732": [],
+ "CONT_AWD_24322624F0225_2400_24322623A0005_2400": [],
+ "CONT_AWD_75FCMC25FJ061_7530_75FCMC23A0006_7530": [
+  {
+   "id": 11330937,
+   "subaward_number": "2025-SUB-ICF-CMS-01",
+   "description": "PROVIDE ENGINEERING, DATA ANALYTICS, AND CONTENT STRATEGY SUPPORT",
+   "action_date": "2025-06-14",
+   "amount": 145923.43,
+   "recipient_name": "ICF INCORPORATED, L.L.C."
+  }
+ ],
+ "CONT_AWD_19AQMM25F0866_1900_47QTCA18D008M_4732": [],
+ "CONT_IDV_80TECH26D1322_8000": [],
+ "CONT_IDV_75P00124A00012_7570": [],
+ "CONT_IDV_75FCMC23A0006_7530": [],
+ "CONT_IDV_75FCMC19A0010_7530": [],
+ "CONT_IDV_50310223A0004_5000": [],
+ "CONT_IDV_47QTCA18D008M_4732": [],
+ "CONT_IDV_47QFSA22A0011_4732": [],
+ "CONT_IDV_47QACA26A0052_4732": [],
+ "CONT_IDV_24322623A0005_2400": [],
+ "CONT_IDV_12314424G0041_1205": [],
+ "CONT_AWD_36C10B25N00020002_3600_36C10B25D0002_3600": [],
+ "CONT_AWD_36C10B25N00020003_3600_36C10B25D0002_3600": [],
+ "CONT_AWD_36C10B25N00020001_3600_36C10B25D0002_3600": [],
+ "CONT_IDV_36C10B25D0002_3600": [],
+ "CONT_IDV_12314424G0019_1205": []
+}

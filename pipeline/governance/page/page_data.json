@@ -1,0 +1,1017 @@
+{
+ "month": "2026-11",
+ "total": 138314.5,
+ "budget": [
+  {
+   "project": "va-claims-ai",
+   "budget_usd": 13000,
+   "actual_usd": 17096.16,
+   "pct_of_budget": 131.5,
+   "pricing_type": "Not public",
+   "highest_alert": 120
+  },
+  {
+   "project": "cms-bfd",
+   "budget_usd": 27500,
+   "actual_usd": 26715.11,
+   "pct_of_budget": 97.1,
+   "pricing_type": "T&M",
+   "highest_alert": 80
+  },
+  {
+   "project": "cms-ab2d",
+   "budget_usd": 25500,
+   "actual_usd": 21225.4,
+   "pct_of_budget": 83.2,
+   "pricing_type": "T&M",
+   "highest_alert": 80
+  },
+  {
+   "project": "cms-dmod",
+   "budget_usd": 16500,
+   "actual_usd": 16949.18,
+   "pct_of_budget": 102.7,
+   "pricing_type": "FFP",
+   "highest_alert": 100
+  },
+  {
+   "project": "hhs-grants",
+   "budget_usd": 9500,
+   "actual_usd": 9140.99,
+   "pct_of_budget": 96.2,
+   "pricing_type": "FFP",
+   "highest_alert": 80
+  },
+  {
+   "project": "il-ui-portal",
+   "budget_usd": 19500,
+   "actual_usd": 20488.69,
+   "pct_of_budget": 105.1,
+   "pricing_type": "Not public",
+   "highest_alert": 100
+  },
+  {
+   "project": "ma-pfml",
+   "budget_usd": 12500,
+   "actual_usd": 11036.56,
+   "pct_of_budget": 88.3,
+   "pricing_type": "Not public",
+   "highest_alert": 80
+  },
+  {
+   "project": "nava-labs",
+   "budget_usd": 6000,
+   "actual_usd": 6551.32,
+   "pct_of_budget": 109.2,
+   "pricing_type": NaN,
+   "highest_alert": 100
+  },
+  {
+   "project": "shared-platform",
+   "budget_usd": 2800,
+   "actual_usd": 2728.06,
+   "pct_of_budget": 97.4,
+   "pricing_type": NaN,
+   "highest_alert": 80
+  },
+  {
+   "project": "corporate",
+   "budget_usd": 2800,
+   "actual_usd": 2753.1,
+   "pct_of_budget": 98.3,
+   "pricing_type": NaN,
+   "highest_alert": 80
+  }
+ ],
+ "alerts": [
+  {
+   "month": "2026-11",
+   "project": "cms-dmod",
+   "alert_date": "2026-11-05",
+   "alert_type": "FORECASTED",
+   "threshold_pct": 100,
+   "budget_usd": 16500,
+   "value_usd": 17252.31,
+   "routed_to": "Program director + FinOps + Finance BP"
+  },
+  {
+   "month": "2026-11",
+   "project": "nava-labs",
+   "alert_date": "2026-11-05",
+   "alert_type": "FORECASTED",
+   "threshold_pct": 100,
+   "budget_usd": 6000,
+   "value_usd": 6265.01,
+   "routed_to": "Program director + FinOps + Finance BP"
+  },
+  {
+   "month": "2026-11",
+   "project": "va-claims-ai",
+   "alert_date": "2026-11-11",
+   "alert_type": "FORECASTED",
+   "threshold_pct": 100,
+   "budget_usd": 13000,
+   "value_usd": 13654.91,
+   "routed_to": "Program director + FinOps + Finance BP"
+  },
+  {
+   "month": "2026-11",
+   "project": "va-claims-ai",
+   "alert_date": "2026-11-14",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 50,
+   "budget_usd": 13000,
+   "value_usd": 6904.11,
+   "routed_to": "Project lead (email)"
+  },
+  {
+   "month": "2026-11",
+   "project": "nava-labs",
+   "alert_date": "2026-11-14",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 50,
+   "budget_usd": 6000,
+   "value_usd": 3025.74,
+   "routed_to": "Project lead (email)"
+  },
+  {
+   "month": "2026-11",
+   "project": "cms-dmod",
+   "alert_date": "2026-11-15",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 50,
+   "budget_usd": 16500,
+   "value_usd": 8385.91,
+   "routed_to": "Project lead (email)"
+  },
+  {
+   "month": "2026-11",
+   "project": "cms-bfd",
+   "alert_date": "2026-11-16",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 50,
+   "budget_usd": 27500,
+   "value_usd": 14203.42,
+   "routed_to": "Project lead (email)"
+  },
+  {
+   "month": "2026-11",
+   "project": "shared-platform",
+   "alert_date": "2026-11-16",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 50,
+   "budget_usd": 2800,
+   "value_usd": 1449.11,
+   "routed_to": "Project lead (email)"
+  },
+  {
+   "month": "2026-11",
+   "project": "hhs-grants",
+   "alert_date": "2026-11-16",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 50,
+   "budget_usd": 9500,
+   "value_usd": 4864.73,
+   "routed_to": "Project lead (email)"
+  },
+  {
+   "month": "2026-11",
+   "project": "corporate",
+   "alert_date": "2026-11-16",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 50,
+   "budget_usd": 2800,
+   "value_usd": 1465.98,
+   "routed_to": "Project lead (email)"
+  },
+  {
+   "month": "2026-11",
+   "project": "il-ui-portal",
+   "alert_date": "2026-11-16",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 50,
+   "budget_usd": 19500,
+   "value_usd": 10137.5,
+   "routed_to": "Project lead (email)"
+  },
+  {
+   "month": "2026-11",
+   "project": "ma-pfml",
+   "alert_date": "2026-11-17",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 50,
+   "budget_usd": 12500,
+   "value_usd": 6252.26,
+   "routed_to": "Project lead (email)"
+  },
+  {
+   "month": "2026-11",
+   "project": "cms-ab2d",
+   "alert_date": "2026-11-19",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 50,
+   "budget_usd": 25500,
+   "value_usd": 13477.52,
+   "routed_to": "Project lead (email)"
+  },
+  {
+   "month": "2026-11",
+   "project": "va-claims-ai",
+   "alert_date": "2026-11-20",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 80,
+   "budget_usd": 13000,
+   "value_usd": 10873.2,
+   "routed_to": "Project lead + FinOps (Slack #finops-alerts)"
+  },
+  {
+   "month": "2026-11",
+   "project": "il-ui-portal",
+   "alert_date": "2026-11-20",
+   "alert_type": "FORECASTED",
+   "threshold_pct": 100,
+   "budget_usd": 19500,
+   "value_usd": 19597.56,
+   "routed_to": "Program director + FinOps + Finance BP"
+  },
+  {
+   "month": "2026-11",
+   "project": "nava-labs",
+   "alert_date": "2026-11-23",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 80,
+   "budget_usd": 6000,
+   "value_usd": 4940.9,
+   "routed_to": "Project lead + FinOps (Slack #finops-alerts)"
+  },
+  {
+   "month": "2026-11",
+   "project": "il-ui-portal",
+   "alert_date": "2026-11-24",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 80,
+   "budget_usd": 19500,
+   "value_usd": 16039.8,
+   "routed_to": "Project lead + FinOps (Slack #finops-alerts)"
+  },
+  {
+   "month": "2026-11",
+   "project": "va-claims-ai",
+   "alert_date": "2026-11-24",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 100,
+   "budget_usd": 13000,
+   "value_usd": 13299.21,
+   "routed_to": "Program director + FinOps + Finance BP"
+  },
+  {
+   "month": "2026-11",
+   "project": "cms-dmod",
+   "alert_date": "2026-11-24",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 80,
+   "budget_usd": 16500,
+   "value_usd": 13543.13,
+   "routed_to": "Project lead + FinOps (Slack #finops-alerts)"
+  },
+  {
+   "month": "2026-11",
+   "project": "shared-platform",
+   "alert_date": "2026-11-25",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 80,
+   "budget_usd": 2800,
+   "value_usd": 2276.24,
+   "routed_to": "Project lead + FinOps (Slack #finops-alerts)"
+  },
+  {
+   "month": "2026-11",
+   "project": "hhs-grants",
+   "alert_date": "2026-11-25",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 80,
+   "budget_usd": 9500,
+   "value_usd": 7628.49,
+   "routed_to": "Project lead + FinOps (Slack #finops-alerts)"
+  },
+  {
+   "month": "2026-11",
+   "project": "cms-bfd",
+   "alert_date": "2026-11-25",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 80,
+   "budget_usd": 27500,
+   "value_usd": 22309.81,
+   "routed_to": "Project lead + FinOps (Slack #finops-alerts)"
+  },
+  {
+   "month": "2026-11",
+   "project": "corporate",
+   "alert_date": "2026-11-25",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 80,
+   "budget_usd": 2800,
+   "value_usd": 2295.39,
+   "routed_to": "Project lead + FinOps (Slack #finops-alerts)"
+  },
+  {
+   "month": "2026-11",
+   "project": "nava-labs",
+   "alert_date": "2026-11-27",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 100,
+   "budget_usd": 6000,
+   "value_usd": 6107.81,
+   "routed_to": "Program director + FinOps + Finance BP"
+  },
+  {
+   "month": "2026-11",
+   "project": "va-claims-ai",
+   "alert_date": "2026-11-28",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 120,
+   "budget_usd": 13000,
+   "value_usd": 15872.4,
+   "routed_to": "CFO delegate; change freeze on non-prod"
+  },
+  {
+   "month": "2026-11",
+   "project": "ma-pfml",
+   "alert_date": "2026-11-28",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 80,
+   "budget_usd": 12500,
+   "value_usd": 10313.96,
+   "routed_to": "Project lead + FinOps (Slack #finops-alerts)"
+  },
+  {
+   "month": "2026-11",
+   "project": "il-ui-portal",
+   "alert_date": "2026-11-29",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 100,
+   "budget_usd": 19500,
+   "value_usd": 19689.56,
+   "routed_to": "Program director + FinOps + Finance BP"
+  },
+  {
+   "month": "2026-11",
+   "project": "cms-ab2d",
+   "alert_date": "2026-11-29",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 80,
+   "budget_usd": 25500,
+   "value_usd": 20476.72,
+   "routed_to": "Project lead + FinOps (Slack #finops-alerts)"
+  },
+  {
+   "month": "2026-11",
+   "project": "cms-dmod",
+   "alert_date": "2026-11-30",
+   "alert_type": "ACTUAL",
+   "threshold_pct": 100,
+   "budget_usd": 16500,
+   "value_usd": 16949.18,
+   "routed_to": "Program director + FinOps + Finance BP"
+  }
+ ],
+ "alerts_total": 29,
+ "backtest": [
+  {
+   "anomaly": "g5.12xlarge GPU instance (Name=va-claims-finetune-test) running 24x7 since Nov 6",
+   "provider": "AWS",
+   "project": "va-claims-ai",
+   "environment": "dev",
+   "service": "Amazon EC2",
+   "started": "2026-11-06",
+   "excess_cost_usd": 4086.0,
+   "found_without_controls": "2026-12-02",
+   "days_to_find_without": 26,
+   "alert_with_controls": "2026-11-07",
+   "days_to_alert_with": 1,
+   "avoidable_if_actioned_same_day_usd": 3759.12
+  },
+  {
+   "anomaly": "Log Analytics ingestion ~7x normal",
+   "provider": "Microsoft",
+   "project": "il-ui-portal",
+   "environment": "dev",
+   "service": "Log Analytics",
+   "started": "2026-11-18",
+   "excess_cost_usd": 1458.24,
+   "found_without_controls": "2026-12-02",
+   "days_to_find_without": 14,
+   "alert_with_controls": "2026-11-19",
+   "days_to_alert_with": 1,
+   "avoidable_if_actioned_same_day_usd": 1250.01
+  },
+  {
+   "anomaly": "Claude Sonnet token volume 4-5x normal",
+   "provider": "AWS",
+   "project": "va-claims-ai",
+   "environment": "prod",
+   "service": "Amazon Bedrock",
+   "started": "2026-10-14",
+   "excess_cost_usd": 607.97,
+   "found_without_controls": "2026-10-17",
+   "days_to_find_without": 3,
+   "alert_with_controls": "2026-10-15",
+   "days_to_alert_with": 1,
+   "avoidable_if_actioned_same_day_usd": 209.14
+  }
+ ],
+ "incident": {
+  "series": [
+   [
+    "2026-10-20",
+    68.72
+   ],
+   [
+    "2026-10-21",
+    68.79
+   ],
+   [
+    "2026-10-22",
+    68.87
+   ],
+   [
+    "2026-10-23",
+    68.94
+   ],
+   [
+    "2026-10-24",
+    69.02
+   ],
+   [
+    "2026-10-25",
+    69.09
+   ],
+   [
+    "2026-10-26",
+    69.16
+   ],
+   [
+    "2026-10-27",
+    69.24
+   ],
+   [
+    "2026-10-28",
+    69.31
+   ],
+   [
+    "2026-10-29",
+    69.39
+   ],
+   [
+    "2026-10-30",
+    69.46
+   ],
+   [
+    "2026-10-31",
+    69.54
+   ],
+   [
+    "2026-11-01",
+    70.77
+   ],
+   [
+    "2026-11-02",
+    70.85
+   ],
+   [
+    "2026-11-03",
+    70.92
+   ],
+   [
+    "2026-11-04",
+    71.0
+   ],
+   [
+    "2026-11-05",
+    71.08
+   ],
+   [
+    "2026-11-06",
+    234.59
+   ],
+   [
+    "2026-11-07",
+    234.67
+   ],
+   [
+    "2026-11-08",
+    234.75
+   ],
+   [
+    "2026-11-09",
+    234.82
+   ],
+   [
+    "2026-11-10",
+    234.9
+   ],
+   [
+    "2026-11-11",
+    234.98
+   ],
+   [
+    "2026-11-12",
+    235.05
+   ],
+   [
+    "2026-11-13",
+    235.13
+   ],
+   [
+    "2026-11-14",
+    235.21
+   ],
+   [
+    "2026-11-15",
+    235.28
+   ],
+   [
+    "2026-11-16",
+    235.36
+   ],
+   [
+    "2026-11-17",
+    235.44
+   ],
+   [
+    "2026-11-18",
+    235.51
+   ],
+   [
+    "2026-11-19",
+    235.59
+   ],
+   [
+    "2026-11-20",
+    235.67
+   ],
+   [
+    "2026-11-21",
+    235.74
+   ],
+   [
+    "2026-11-22",
+    235.82
+   ],
+   [
+    "2026-11-23",
+    235.9
+   ],
+   [
+    "2026-11-24",
+    235.97
+   ],
+   [
+    "2026-11-25",
+    236.05
+   ],
+   [
+    "2026-11-26",
+    236.13
+   ],
+   [
+    "2026-11-27",
+    236.2
+   ],
+   [
+    "2026-11-28",
+    236.28
+   ],
+   [
+    "2026-11-29",
+    236.36
+   ],
+   [
+    "2026-11-30",
+    236.43
+   ]
+  ],
+  "gpu_cost": 4086.0,
+  "gpu_days": 25
+ },
+ "pools": [
+  {
+   "cost_pool": "Direct - billable ODC (T&M)",
+   "effective_cost_usd": 27508.33,
+   "share_pct": 19.9
+  },
+  {
+   "cost_pool": "Direct - absorbed in fixed price (FFP)",
+   "effective_cost_usd": 12114.04,
+   "share_pct": 8.8
+  },
+  {
+   "cost_pool": "Direct - billing hold (terms to confirm)",
+   "effective_cost_usd": 30270.95,
+   "share_pct": 21.9
+  },
+  {
+   "cost_pool": "IR&D (FAR 31.205-18)",
+   "effective_cost_usd": 5106.27,
+   "share_pct": 3.7
+  },
+  {
+   "cost_pool": "Overhead pool (shared platform, tools, dev AI)",
+   "effective_cost_usd": 56931.89,
+   "share_pct": 41.2
+  },
+  {
+   "cost_pool": "G&A pool",
+   "effective_cost_usd": 2753.1,
+   "share_pct": 2.0
+  },
+  {
+   "cost_pool": "Suspense - unallocated (resolve before invoicing)",
+   "effective_cost_usd": 3629.91,
+   "share_pct": 2.6
+  }
+ ],
+ "views": [
+  {
+   "project": "Unallocated",
+   "management_view_usd": 3629.91,
+   "direct_cost_usd": 0.0,
+   "indirect_share_usd": 3629.91,
+   "reasonableness_exclusion_usd": 0.0,
+   "pricing_type": "",
+   "billing_treatment": "Resolve",
+   "billable_odc_usd": 0.0
+  },
+  {
+   "project": "cms-ab2d",
+   "management_view_usd": 21225.4,
+   "direct_cost_usd": 12272.09,
+   "indirect_share_usd": 8953.31,
+   "reasonableness_exclusion_usd": 0.0,
+   "pricing_type": "T&M",
+   "billing_treatment": "Billable ODC (T&M)",
+   "billable_odc_usd": 12272.09
+  },
+  {
+   "project": "cms-bfd",
+   "management_view_usd": 26715.11,
+   "direct_cost_usd": 15236.24,
+   "indirect_share_usd": 11478.87,
+   "reasonableness_exclusion_usd": 0.0,
+   "pricing_type": "T&M",
+   "billing_treatment": "Billable ODC (T&M)",
+   "billable_odc_usd": 15236.24
+  },
+  {
+   "project": "cms-dmod",
+   "management_view_usd": 16949.18,
+   "direct_cost_usd": 7891.47,
+   "indirect_share_usd": 9057.71,
+   "reasonableness_exclusion_usd": 0.0,
+   "pricing_type": "FFP",
+   "billing_treatment": "Absorbed in fixed price (FFP)",
+   "billable_odc_usd": 0.0
+  },
+  {
+   "project": "corporate",
+   "management_view_usd": 2753.1,
+   "direct_cost_usd": 0.0,
+   "indirect_share_usd": 2753.1,
+   "reasonableness_exclusion_usd": 0.0,
+   "pricing_type": NaN,
+   "billing_treatment": "Indirect",
+   "billable_odc_usd": 0.0
+  },
+  {
+   "project": "hhs-grants",
+   "management_view_usd": 9140.99,
+   "direct_cost_usd": 4222.57,
+   "indirect_share_usd": 4918.42,
+   "reasonableness_exclusion_usd": 0.0,
+   "pricing_type": "FFP",
+   "billing_treatment": "Absorbed in fixed price (FFP)",
+   "billable_odc_usd": 0.0
+  },
+  {
+   "project": "il-ui-portal",
+   "management_view_usd": 20488.69,
+   "direct_cost_usd": 13103.88,
+   "indirect_share_usd": 7384.81,
+   "reasonableness_exclusion_usd": -1458.24,
+   "pricing_type": "Not public",
+   "billing_treatment": "Billable status to confirm",
+   "billable_odc_usd": 0.0
+  },
+  {
+   "project": "ma-pfml",
+   "management_view_usd": 11036.56,
+   "direct_cost_usd": 5484.58,
+   "indirect_share_usd": 5551.98,
+   "reasonableness_exclusion_usd": 0.0,
+   "pricing_type": "Not public",
+   "billing_treatment": "Billable status to confirm",
+   "billable_odc_usd": 0.0
+  },
+  {
+   "project": "nava-labs",
+   "management_view_usd": 6551.32,
+   "direct_cost_usd": 0.0,
+   "indirect_share_usd": 6551.32,
+   "reasonableness_exclusion_usd": 0.0,
+   "pricing_type": NaN,
+   "billing_treatment": "Indirect",
+   "billable_odc_usd": 0.0
+  },
+  {
+   "project": "shared-platform",
+   "management_view_usd": 2728.06,
+   "direct_cost_usd": 0.0,
+   "indirect_share_usd": 2728.06,
+   "reasonableness_exclusion_usd": 0.0,
+   "pricing_type": NaN,
+   "billing_treatment": "Indirect",
+   "billable_odc_usd": 0.0
+  },
+  {
+   "project": "va-claims-ai",
+   "management_view_usd": 17096.16,
+   "direct_cost_usd": 11682.48,
+   "indirect_share_usd": 5413.68,
+   "reasonableness_exclusion_usd": -4086.0,
+   "pricing_type": "Not public",
+   "billing_treatment": "Billable status to confirm",
+   "billable_odc_usd": 0.0
+  }
+ ],
+ "excl": [
+  {
+   "project": "va-claims-ai",
+   "item": "g5.12xlarge GPU instance (Name=va-claims-finetune-test) running 24x7 since Nov 6",
+   "amount_usd": -4086.0,
+   "cite": "FAR 31.201-3 reasonableness",
+   "treatment": "Remove from client billing / job cost; absorb in Nava unbillable charge code"
+  },
+  {
+   "project": "il-ui-portal",
+   "item": "Log Analytics ingestion ~7x normal",
+   "amount_usd": -1458.24,
+   "cite": "FAR 31.201-3 reasonableness",
+   "treatment": "Remove from client billing / job cost; absorb in Nava unbillable charge code"
+  }
+ ],
+ "olm": [
+  {
+   "project": "cms-bfd",
+   "award_id": "75FCMC24F0041",
+   "order_obligated_usd": 19643272,
+   "odc_jun_to_nov_usd": 78322.16,
+   "odc_annualized_usd": 156644.31,
+   "annualized_pct_of_order": 0.8,
+   "cap_pct": 33.33,
+   "headroom_usd": 6390458.25,
+   "over_sat_350k_per_year": false,
+   "note": "Under SAT for a single year; track cumulative vendor spend across the period of performance"
+  },
+  {
+   "project": "cms-ab2d",
+   "award_id": "75FCMC23F0009",
+   "order_obligated_usd": 39692462,
+   "odc_jun_to_nov_usd": 82863.54,
+   "odc_annualized_usd": 165727.09,
+   "annualized_pct_of_order": 0.42,
+   "cap_pct": 33.33,
+   "headroom_usd": 13063770.5,
+   "over_sat_350k_per_year": false,
+   "note": "Under SAT for a single year; track cumulative vendor spend across the period of performance"
+  }
+ ],
+ "recon": [
+  {
+   "vendor": "AWS",
+   "usage_source": "CUR 2.0 (Data Exports)",
+   "usage_total_usd": 61101.45,
+   "invoice_id": "GOV2026110417",
+   "invoice_total_usd": 61101.45,
+   "gl_before_usd": 58978.28,
+   "usage_vs_invoice_usd": 0.0,
+   "gl_vs_invoice_before_usd": -2123.17,
+   "adjustments_usd": 2123.18,
+   "gl_after_usd": 61101.46,
+   "gl_vs_invoice_after_usd": 0.01,
+   "breaks": "R1",
+   "status": "Tied after adjustments"
+  },
+  {
+   "vendor": "Anthropic",
+   "usage_source": "Console usage & cost export",
+   "usage_total_usd": 9144.66,
+   "invoice_id": "ANT-INV-2611-0187",
+   "invoice_total_usd": 9144.66,
+   "gl_before_usd": 9144.66,
+   "usage_vs_invoice_usd": 0.0,
+   "gl_vs_invoice_before_usd": 0.0,
+   "adjustments_usd": 0.0,
+   "gl_after_usd": 9144.66,
+   "gl_vs_invoice_after_usd": 0.0,
+   "breaks": "R5",
+   "status": "Tied after adjustments"
+  },
+  {
+   "vendor": "Atlassian",
+   "usage_source": "IdP active users (Okta)",
+   "usage_total_usd": 16922.82,
+   "invoice_id": "AT-2026-11-5521",
+   "invoice_total_usd": 16922.82,
+   "gl_before_usd": 16922.82,
+   "usage_vs_invoice_usd": 0.0,
+   "gl_vs_invoice_before_usd": 0.0,
+   "adjustments_usd": 0.0,
+   "gl_after_usd": 16922.82,
+   "gl_vs_invoice_after_usd": 0.0,
+   "breaks": "R7",
+   "status": "Dollars tie; quantity break open"
+  },
+  {
+   "vendor": "Datadog",
+   "usage_source": "Usage attribution",
+   "usage_total_usd": 7468.52,
+   "invoice_id": "DD-2026-11-4410",
+   "invoice_total_usd": 7468.52,
+   "gl_before_usd": 10480.92,
+   "usage_vs_invoice_usd": 0.0,
+   "gl_vs_invoice_before_usd": 3012.4,
+   "adjustments_usd": -3012.4,
+   "gl_after_usd": 7468.52,
+   "gl_vs_invoice_after_usd": 0.0,
+   "breaks": "R8",
+   "status": "Tied after adjustments"
+  },
+  {
+   "vendor": "GitHub",
+   "usage_source": "Seat + Actions usage report",
+   "usage_total_usd": 16970.0,
+   "invoice_id": "GH-2026-11-88123",
+   "invoice_total_usd": 16970.0,
+   "gl_before_usd": 33940.0,
+   "usage_vs_invoice_usd": 0.0,
+   "gl_vs_invoice_before_usd": 16970.0,
+   "adjustments_usd": -16970.0,
+   "gl_after_usd": 16970.0,
+   "gl_vs_invoice_after_usd": 0.0,
+   "breaks": "R3",
+   "status": "Tied after adjustments"
+  },
+  {
+   "vendor": "Google Cloud",
+   "usage_source": "BigQuery billing export",
+   "usage_total_usd": 3778.51,
+   "invoice_id": "GCP-3301-2611",
+   "invoice_total_usd": 3778.51,
+   "gl_before_usd": 3851.34,
+   "usage_vs_invoice_usd": 0.0,
+   "gl_vs_invoice_before_usd": 72.83,
+   "adjustments_usd": -72.83,
+   "gl_after_usd": 3778.51,
+   "gl_vs_invoice_after_usd": 0.0,
+   "breaks": "R4",
+   "status": "Tied after adjustments"
+  },
+  {
+   "vendor": "Microsoft",
+   "usage_source": "Cost Management export (EA)",
+   "usage_total_usd": 17350.63,
+   "invoice_id": "E0700-2026-11-4471",
+   "invoice_total_usd": 17350.63,
+   "gl_before_usd": 17350.63,
+   "usage_vs_invoice_usd": -0.0,
+   "gl_vs_invoice_before_usd": 0.0,
+   "adjustments_usd": 0.0,
+   "gl_after_usd": 17350.63,
+   "gl_vs_invoice_after_usd": 0.0,
+   "breaks": "R2",
+   "status": "Tied after adjustments"
+  },
+  {
+   "vendor": "OpenAI",
+   "usage_source": "Organization costs export",
+   "usage_total_usd": 417.35,
+   "invoice_id": "OAI-2611-0042",
+   "invoice_total_usd": 417.35,
+   "gl_before_usd": 0.0,
+   "usage_vs_invoice_usd": -0.0,
+   "gl_vs_invoice_before_usd": -417.35,
+   "adjustments_usd": 417.35,
+   "gl_after_usd": 417.35,
+   "gl_vs_invoice_after_usd": -0.0,
+   "breaks": "R6",
+   "status": "Tied after adjustments"
+  },
+  {
+   "vendor": "PagerDuty",
+   "usage_source": "Seat report",
+   "usage_total_usd": 3977.0,
+   "invoice_id": "PD-2026-11-0091",
+   "invoice_total_usd": 3977.0,
+   "gl_before_usd": 3977.0,
+   "usage_vs_invoice_usd": 0.0,
+   "gl_vs_invoice_before_usd": 0.0,
+   "adjustments_usd": 0.0,
+   "gl_after_usd": 3977.0,
+   "gl_vs_invoice_after_usd": 0.0,
+   "breaks": "",
+   "status": "Tied"
+  }
+ ],
+ "breaks": [
+  {
+   "id": "R1",
+   "vendor": "AWS",
+   "type": "Timing (accrual vs final invoice)",
+   "amount_usd": 2123.16,
+   "found_by": "GL vs invoice",
+   "root_cause": "Nov 30 accrual used Cost Explorer, which lags ~24 h; final invoice GOV2026110417 includes Nov 30 usage.",
+   "resolution": "True-up accrual to invoice in December; FinOps accrual now uses CUR through Nov 30 + 1-day run-rate.",
+   "billing_impact": "T&M ODC must be invoiced from the final AWS invoice / CUR, not the accrual.",
+   "owner": "Accounting (AP) with FinOps"
+  },
+  {
+   "id": "R2",
+   "vendor": "Microsoft",
+   "type": "Charge-code miscoding",
+   "amount_usd": 1469.95,
+   "found_by": "GL by charge code vs usage by subscription",
+   "root_cause": "MA-PFML-NonProd subscription mapped to IL UI charge code in the distribution file after a subscription rename.",
+   "resolution": "Reclass IL-UI-PORTAL.ODC to MA-PFML.ODC; lock the subscription-to-charge-code map in reference/account_map.csv with change approval.",
+   "billing_impact": "Would have billed one state client for another state's cloud spend.",
+   "owner": "FinOps"
+  },
+  {
+   "id": "R3",
+   "vendor": "GitHub",
+   "type": "Duplicate payable",
+   "amount_usd": 16970.0,
+   "found_by": "GL vs invoice (GL = 2x invoice)",
+   "root_cause": "Invoice keyed twice: once from the emailed PDF, once from the vendor portal upload.",
+   "resolution": "Void duplicate AP-GH-2026-11-88123-DUP before the payment run; turn on duplicate invoice-number check in AP.",
+   "billing_impact": "None to clients (overhead), but overstated overhead pool and a duplicate payment risk.",
+   "owner": "Accounting (AP)"
+  },
+  {
+   "id": "R4",
+   "vendor": "Google Cloud",
+   "type": "Credit not posted",
+   "amount_usd": -72.83,
+   "found_by": "Usage net of credits vs GL gross",
+   "root_cause": "Sustained-use discount arrives as a credit line; AP posted gross charges only.",
+   "resolution": "Post credit to IR&D (7400) against NAVA-LABS.IND.",
+   "billing_impact": "None (IR&D), but credits on client accounts must be passed through (FAR 31.201-5).",
+   "owner": "Accounting with FinOps"
+  },
+  {
+   "id": "R5",
+   "vendor": "Anthropic",
+   "type": "Cost-pool misclassification",
+   "amount_usd": 1595.34,
+   "found_by": "Usage by workspace vs GL account",
+   "root_cause": "Whole invoice paid on corporate card and coded to overhead AI developer tools (6320).",
+   "resolution": "Reclass va-claims-ai-eval workspace ($630.66) to 5210 VA-CLAIMS-AI.ODC and nava-labs-rnd ($964.68) to 7400 IR&D.",
+   "billing_impact": "Client-specific evaluation tokens were sitting in overhead; IR&D was understated (affects the IR&D ceiling / disclosure).",
+   "owner": "FinOps"
+  },
+  {
+   "id": "R6",
+   "vendor": "OpenAI",
+   "type": "Unrecorded liability",
+   "amount_usd": 417.35,
+   "found_by": "Usage export with no GL entry",
+   "root_cause": "Usage-based invoice not received by close.",
+   "resolution": "Accrue from the organization costs export; reverse on invoice receipt.",
+   "billing_impact": "Includes MA PFML policy-search POC tokens: hold until state terms confirmed.",
+   "owner": "Accounting with FinOps"
+  },
+  {
+   "id": "R7",
+   "vendor": "Atlassian",
+   "type": "Usage vs invoice (licence true-up)",
+   "amount_usd": 431.46,
+   "found_by": "Invoice seats vs IdP active users",
+   "root_cause": "706 seats billed vs 688 active users; offboarded staff not deprovisioned.",
+   "resolution": "Remove 18 seats before the next billing date; add IdP-driven deprovisioning. Monthly saving shown.",
+   "billing_impact": "None this month (invoice is correct); recurring overhead waste.",
+   "owner": "IT with FinOps"
+  },
+  {
+   "id": "R8",
+   "vendor": "Datadog",
+   "type": "Non-invoice spend in vendor account + unallowable",
+   "amount_usd": 3012.4,
+   "found_by": "GL vs invoice (GL > invoice)",
+   "root_cause": "Corporate card charges for DASH conference posted to the Datadog software account.",
+   "resolution": "Reclass $2,400.00 registrations to 6400 training & conferences (FAR 31.205-43/44); $612.40 vendor dinner to 7900 unallowable entertainment (FAR 31.205-14).",
+   "billing_impact": "Unallowable cost must be excluded from indirect rates and any billing (FAR 31.201-6).",
+   "owner": "Accounting"
+  }
+ ],
+ "gl_lines": 22,
+ "aje_lines": 21
+}

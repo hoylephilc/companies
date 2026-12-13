@@ -1,0 +1,19 @@
+field,value,source,source_url,confidence,usaspending_check
+Legal name,Nava PBC (Nava Public Benefit Corporation),SAM.gov via HigherGov,https://www.highergov.com/awardee/nava-pbc-10001451/,High,"Confirmed (USAspending recipient record: NAVA PBC, UEI E9T7F9N2ERR4)"
+UEI,E9T7F9N2ERR4,SAM.gov via HigherGov and GovCon in a Box,https://www.govconinabox.com/explore/contractors/profile/E9T7F9N2ERR4,High,"Confirmed (USAspending recipient record: NAVA PBC, UEI E9T7F9N2ERR4)"
+CAGE,7M2L6,SAM.gov via HigherGov and GovCon in a Box,https://www.govconinabox.com/explore/contractors/profile/E9T7F9N2ERR4,High,Not checked: SAM.gov API needs a key (none available)
+HQ address,"1 Thomas Cir NW, Fl 9, Washington, DC 20005",SAM.gov via GovCon in a Box; matches PPP record,https://www.govconinabox.com/explore/contractors/profile/E9T7F9N2ERR4,High,"DIFFERS: USAspending shows 601 13th St NW, Fl 12, Washington DC 20005-3819 (from SAM via latest award). Nava may have moved; verify on SAM.gov"
+Entity type,"For-profit corporation, Delaware; public benefit corporation",SAM.gov via HigherGov,https://www.highergov.com/awardee/nava-pbc-10001451/,High,
+Incorporated,2015 (SAM lists June 26 2015; first SAM registration Dec 10 2015),Nava timeline; SAM via HigherGov,https://www.navapbc.com/nava-timeline,High,
+Company fiscal year end,December 31,SAM.gov via HigherGov,https://www.highergov.com/awardee/nava-pbc-10001451/,High,
+SAM registration,Active; last renewed May 15 2026; expires May 4 2027,SAM.gov via HigherGov,https://www.highergov.com/awardee/nava-pbc-10001451/,High,Not checked: SAM.gov API needs a key (none available)
+Primary NAICS,541511 Custom Computer Programming Services (19 NAICS registered),SAM.gov via HigherGov,https://www.highergov.com/awardee/nava-pbc-10001451/,High,Not checked: SAM.gov API needs a key (none available); every Nava prime award in USAspending uses 541511
+Federal size status,Other than small on most current actions; some older CMS BPA calls were small-business set-asides,FPDS via GovCon in a Box and HigherGov,https://www.highergov.com/contract/75FCMC19A0010-75FCMC22F0001,Medium,"USAspending lists both small_business and other_than_small_business; small-business set-asides on CMS orders 75FCMC23F0009, 23F0001, 22F0116, 24F0041 (2022-2024)"
+CFO,Darcy Williamson,HigherGov contacts,https://www.highergov.com/awardee/nava-pbc-10001451/,Medium (verify on LinkedIn/Nava site),
+CEO,Rohan Bhobe,Nava press release (Illinois UI),https://www.navapbc.com/news/illinois-ui,High,
+COO and co-founder,Sha Hwang,2025 Public Benefit Report press release,https://www.finanzen.net/nachricht/aktien/nava-releases-2025-public-benefit-report-building-long-term-momentum-for-effective-government-services-15112794,High,
+Audited financials,None published. Nava is privately held; Public Benefit Reports describe impact but give no revenue or profit figures.,Nava Public Benefit Reports 2018-2025,https://navapbc.com/public-benefit-reports/2025,High,
+DUNS (legacy),080016630,"USAspending API (api.usaspending.gov), pulled 2026-12-12",https://www.usaspending.gov/recipient/4a5ba8be-f336-2b9d-5169-fc227f96c3de-P/all,High,New
+Alternate names,NAVA PBC CORP; NAVA PBC CORPORATION,"USAspending API (api.usaspending.gov), pulled 2026-12-12",https://www.usaspending.gov/recipient/4a5ba8be-f336-2b9d-5169-fc227f96c3de-P/all,High,New
+JV entity,"Aquia Nava II LLC, UEI WFCXH3WKD4K7 (SDVOSB JV with Aquia; holds VA SPRUCE IDIQ 36C10B25D0002 and USDA STRATUS BOA 12314424G0019)","USAspending API (api.usaspending.gov), pulled 2026-12-12",https://www.usaspending.gov/recipient/6bad6a39-5fd4-43ba-aacd-d2d716f0ce2b-P/all,High,New
+Federal grants or loans received,None in USAspending (the 2020 PPP loan is an SBA guarantee to the lender and not listed under Nava's UEI),"USAspending API (api.usaspending.gov), pulled 2026-12-12",https://www.usaspending.gov/recipient/4a5ba8be-f336-2b9d-5169-fc227f96c3de-P/all,High,New

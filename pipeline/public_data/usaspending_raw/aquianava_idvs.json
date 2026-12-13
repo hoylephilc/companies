@@ -1,0 +1,42 @@
+[
+ {
+  "internal_id": 188536150,
+  "Award ID": "36C10B25D0002",
+  "Recipient Name": "AQUIA NAVA II LLC",
+  "Recipient UEI": "WFCXH3WKD4K7",
+  "Award Amount": 0.0,
+  "Total Outlays": null,
+  "Description": "THE OBJECTIVE OF THE SPRUCE IDIQ IS TO PROVIDE VA WITH A STREAMLINED ENTERPRISE-WIDE METHOD TO OBTAIN SUCH AGILE PRODUCT DESIGN AND DELIVERY SERVICES THROUGH THE ESTABLISHMENT OF MULTIPLE AWARDS.",
+  "Start Date": "2024-10-01",
+  "End Date": null,
+  "Awarding Agency": "Department of Veterans Affairs",
+  "Awarding Sub Agency": "Department of Veterans Affairs",
+  "Funding Agency": "Department of Veterans Affairs",
+  "Contract Award Type": "INDEFINITE DELIVERY / INDEFINITE QUANTITY",
+  "generated_internal_id": "CONT_IDV_36C10B25D0002_3600",
+  "Last Modified Date": "2026-08-27 10:09:42",
+  "def_codes": null,
+  "awarding_agency_id": 561,
+  "agency_slug": "department-of-veterans-affairs"
+ },
+ {
+  "internal_id": 188460684,
+  "Award ID": "12314424G0019",
+  "Recipient Name": "AQUIA NAVA II LLC",
+  "Recipient UEI": "WFCXH3WKD4K7",
+  "Award Amount": 0.0,
+  "Total Outlays": null,
+  "Description": "STRATUS BASIC ORDERING AGREEMENT - POOL 2 INTEGRATION AND  DEVELOPMENT SUPPORT SERVICES",
+  "Start Date": "2024-04-10",
+  "End Date": null,
+  "Awarding Agency": "Department of Agriculture",
+  "Awarding Sub Agency": "Office of the Chief Financial Officer",
+  "Funding Agency": "Department of Agriculture",
+  "Contract Award Type": "BOA",
+  "generated_internal_id": "CONT_IDV_12314424G0019_1205",
+  "Last Modified Date": "2026-12-04 16:27:06",
+  "def_codes": null,
+  "awarding_agency_id": 95,
+  "agency_slug": "department-of-agriculture"
+ }
+]

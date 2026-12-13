@@ -8,6 +8,10 @@ Independent research and work samples for companies I'm talking with. Each compa
 |---|---|---|
 | Nava PBC | `docs/nava/` | FinOps work samples: spend dashboard, monthly spend review deck, FY27 forecast, governance and billing controls, data-flow map. The two Nava research decks are kept in `private/nava-research/` (not deployed) |
 
+## Code
+
+The Python pipeline that builds the Nava work samples is in `pipeline/`. See [`pipeline/HOW_TO_RUN.md`](pipeline/HOW_TO_RUN.md). `pipeline/` sits outside `docs/`, so it is never deployed to the website.
+
 ## Show or hide a company
 
 Each company has a `visibility` setting in `companies.json`:

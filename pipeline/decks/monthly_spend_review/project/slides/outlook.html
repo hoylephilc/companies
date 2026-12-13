@@ -1,0 +1,11 @@
+<section id="outlook" class="foot">
+<p class="eyebrow">Forecast accuracy and December outlook</p>
+<h2>The trailing model has been 97% accurate; December lands near $134K</h2>
+<div class="cols">
+<div class="col"><h3>Back-test, portfolio level</h3><table class="at"><tr><th>Month</th><th class="num">Forecast</th><th class="num">Actual</th><th class="num">Accuracy</th></tr><tr><td>Aug</td><td class="num">$135,488</td><td class="num">$128,028</td><td class="num">94.2%</td></tr><tr><td>Sep</td><td class="num">$129,207</td><td class="num">$125,991</td><td class="num">97.4%</td></tr><tr><td>Oct</td><td class="num">$124,267</td><td class="num">$132,065</td><td class="num">94.1%</td></tr><tr><td>Nov</td><td class="num">$134,736</td><td class="num">$138,314</td><td class="num">97.4%</td></tr></table></div>
+<div class="col"><h3>December outlook (synthetic projection)</h3><table class="at"><tr><td>Trailing model</td><td class="num">$145,058</td></tr><tr><td>GPU instance stopped (OPT-08)</td><td class="num">−$5,067</td></tr><tr><td>IL dev logging fixed (OPT-09)</td><td class="num">−$2,782</td></tr><tr><td>Open Enrollment ends Dec 7</td><td class="num">−$3,206</td></tr><tr class="tot"><td>Adjusted outlook</td><td class="num">$134,003</td></tr><tr><td>December budget</td><td class="num">$135,600</td></tr></table>
+<p class="body" style="margin-top:24px">If both fixes land this week, December comes in about 1% under budget. The driver-based FY27 forecast lands at $134.7K (range $134.5K to $139.7K), because it assumes the leaks run to mid-December.</p></div>
+</div>
+<p class="source">Synthetic billing data for a portfolio demo. Programs and award IDs are real (USAspending); spend is not.</p>
+<aside>Model: next month = last month x (1 + average month-over-month growth of the last 3 months), capped at plus or minus 15%, per program. Adjustments are known events the model cannot see. The forecasting workstream builds the fuller driver-based model.</aside>
+</section>

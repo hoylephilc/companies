@@ -1,0 +1,3 @@
+rule,pattern,project,env,team
+name_prefix,va-claims-,va-claims-ai,dev,ai-platform
+name_prefix,bfd-,cms-bfd,,cms-delivery

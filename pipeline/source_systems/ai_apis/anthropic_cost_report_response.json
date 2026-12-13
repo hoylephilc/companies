@@ -1,0 +1,31 @@
+{
+ "_note": "SYNTHETIC. Shape of GET /v1/organizations/cost_report?starting_at=2026-11-03T00:00:00Z&group_by[]=workspace_id (Admin API key). Amounts are decimal strings in cents in the real API; shown here in USD for readability.",
+ "data": [
+  {
+   "starting_at": "2026-11-03T00:00:00Z",
+   "ending_at": "2026-11-04T00:00:00Z",
+   "results": [
+    {
+     "workspace_id": "eng-productivity",
+     "description": null,
+     "currency": "USD",
+     "amount_usd": 334.1
+    },
+    {
+     "workspace_id": "nava-labs-rnd",
+     "description": null,
+     "currency": "USD",
+     "amount_usd": 40.16
+    },
+    {
+     "workspace_id": "va-claims-ai-eval",
+     "description": null,
+     "currency": "USD",
+     "amount_usd": 32.75
+    }
+   ]
+  }
+ ],
+ "has_more": true,
+ "next_page": "page_2026-11-04"
+}

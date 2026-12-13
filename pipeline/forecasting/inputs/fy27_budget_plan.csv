@@ -1,0 +1,121 @@
+month,project,budget_usd,source
+2026-10,cms-bfd,27500.0,reference/budgets.csv
+2026-11,cms-bfd,27500.0,reference/budgets.csv
+2026-12,cms-bfd,27500.0,Synthetic FY27 plan
+2027-01,cms-bfd,23000.0,Synthetic FY27 plan
+2027-02,cms-bfd,23180.0,Synthetic FY27 plan
+2027-03,cms-bfd,23300.0,Synthetic FY27 plan
+2027-04,cms-bfd,23300.0,Synthetic FY27 plan
+2027-05,cms-bfd,23300.0,Synthetic FY27 plan
+2027-06,cms-bfd,23300.0,Synthetic FY27 plan
+2027-07,cms-bfd,23300.0,Synthetic FY27 plan
+2027-08,cms-bfd,23300.0,Synthetic FY27 plan
+2027-09,cms-bfd,23300.0,Synthetic FY27 plan
+2026-10,cms-ab2d,25500.0,reference/budgets.csv
+2026-11,cms-ab2d,25500.0,reference/budgets.csv
+2026-12,cms-ab2d,25500.0,Synthetic FY27 plan
+2027-01,cms-ab2d,25500.0,Synthetic FY27 plan
+2027-02,cms-ab2d,25660.0,Synthetic FY27 plan
+2027-03,cms-ab2d,25730.0,Synthetic FY27 plan
+2027-04,cms-ab2d,25730.0,Synthetic FY27 plan
+2027-05,cms-ab2d,25730.0,Synthetic FY27 plan
+2027-06,cms-ab2d,25730.0,Synthetic FY27 plan
+2027-07,cms-ab2d,25730.0,Synthetic FY27 plan
+2027-08,cms-ab2d,25730.0,Synthetic FY27 plan
+2027-09,cms-ab2d,25730.0,Synthetic FY27 plan
+2026-10,cms-dmod,16500.0,reference/budgets.csv
+2026-11,cms-dmod,16500.0,reference/budgets.csv
+2026-12,cms-dmod,16500.0,Synthetic FY27 plan
+2027-01,cms-dmod,16500.0,Synthetic FY27 plan
+2027-02,cms-dmod,19180.0,Synthetic FY27 plan
+2027-03,cms-dmod,19240.0,Synthetic FY27 plan
+2027-04,cms-dmod,19240.0,Synthetic FY27 plan
+2027-05,cms-dmod,16740.0,Synthetic FY27 plan
+2027-06,cms-dmod,16740.0,Synthetic FY27 plan
+2027-07,cms-dmod,16740.0,Synthetic FY27 plan
+2027-08,cms-dmod,16740.0,Synthetic FY27 plan
+2027-09,cms-dmod,16740.0,Synthetic FY27 plan
+2026-10,hhs-grants,9500.0,reference/budgets.csv
+2026-11,hhs-grants,9500.0,reference/budgets.csv
+2026-12,hhs-grants,9500.0,Synthetic FY27 plan
+2027-01,hhs-grants,9500.0,Synthetic FY27 plan
+2027-02,hhs-grants,9600.0,Synthetic FY27 plan
+2027-03,hhs-grants,11630.0,Synthetic FY27 plan
+2027-04,hhs-grants,11630.0,Synthetic FY27 plan
+2027-05,hhs-grants,11630.0,Synthetic FY27 plan
+2027-06,hhs-grants,11630.0,Synthetic FY27 plan
+2027-07,hhs-grants,11630.0,Synthetic FY27 plan
+2027-08,hhs-grants,11630.0,Synthetic FY27 plan
+2027-09,hhs-grants,11630.0,Synthetic FY27 plan
+2026-10,va-claims-ai,13000.0,reference/budgets.csv
+2026-11,va-claims-ai,13000.0,reference/budgets.csv
+2026-12,va-claims-ai,13000.0,Synthetic FY27 plan
+2027-01,va-claims-ai,13000.0,Synthetic FY27 plan
+2027-02,va-claims-ai,13090.0,Synthetic FY27 plan
+2027-03,va-claims-ai,13140.0,Synthetic FY27 plan
+2027-04,va-claims-ai,14640.0,Synthetic FY27 plan
+2027-05,va-claims-ai,14640.0,Synthetic FY27 plan
+2027-06,va-claims-ai,14640.0,Synthetic FY27 plan
+2027-07,va-claims-ai,14640.0,Synthetic FY27 plan
+2027-08,va-claims-ai,14640.0,Synthetic FY27 plan
+2027-09,va-claims-ai,14640.0,Synthetic FY27 plan
+2026-10,il-ui-portal,19500.0,reference/budgets.csv
+2026-11,il-ui-portal,19500.0,reference/budgets.csv
+2026-12,il-ui-portal,19500.0,Synthetic FY27 plan
+2027-01,il-ui-portal,21500.0,Synthetic FY27 plan
+2027-02,il-ui-portal,21660.0,Synthetic FY27 plan
+2027-03,il-ui-portal,19690.0,Synthetic FY27 plan
+2027-04,il-ui-portal,19690.0,Synthetic FY27 plan
+2027-05,il-ui-portal,19690.0,Synthetic FY27 plan
+2027-06,il-ui-portal,19690.0,Synthetic FY27 plan
+2027-07,il-ui-portal,19690.0,Synthetic FY27 plan
+2027-08,il-ui-portal,19690.0,Synthetic FY27 plan
+2027-09,il-ui-portal,19690.0,Synthetic FY27 plan
+2026-10,ma-pfml,12500.0,reference/budgets.csv
+2026-11,ma-pfml,12500.0,reference/budgets.csv
+2026-12,ma-pfml,12500.0,Synthetic FY27 plan
+2027-01,ma-pfml,12500.0,Synthetic FY27 plan
+2027-02,ma-pfml,12630.0,Synthetic FY27 plan
+2027-03,ma-pfml,12640.0,Synthetic FY27 plan
+2027-04,ma-pfml,12640.0,Synthetic FY27 plan
+2027-05,ma-pfml,12640.0,Synthetic FY27 plan
+2027-06,ma-pfml,12640.0,Synthetic FY27 plan
+2027-07,ma-pfml,12640.0,Synthetic FY27 plan
+2027-08,ma-pfml,12640.0,Synthetic FY27 plan
+2027-09,ma-pfml,12640.0,Synthetic FY27 plan
+2026-10,shared-platform,2800.0,reference/budgets.csv
+2026-11,shared-platform,2800.0,reference/budgets.csv
+2026-12,shared-platform,2800.0,Synthetic FY27 plan
+2027-01,shared-platform,2800.0,Synthetic FY27 plan
+2027-02,shared-platform,2860.0,Synthetic FY27 plan
+2027-03,shared-platform,2870.0,Synthetic FY27 plan
+2027-04,shared-platform,2870.0,Synthetic FY27 plan
+2027-05,shared-platform,2870.0,Synthetic FY27 plan
+2027-06,shared-platform,2870.0,Synthetic FY27 plan
+2027-07,shared-platform,2870.0,Synthetic FY27 plan
+2027-08,shared-platform,2870.0,Synthetic FY27 plan
+2027-09,shared-platform,2870.0,Synthetic FY27 plan
+2026-10,nava-labs,6000.0,reference/budgets.csv
+2026-11,nava-labs,6000.0,reference/budgets.csv
+2026-12,nava-labs,6000.0,Synthetic FY27 plan
+2027-01,nava-labs,6000.0,Synthetic FY27 plan
+2027-02,nava-labs,6040.0,Synthetic FY27 plan
+2027-03,nava-labs,6040.0,Synthetic FY27 plan
+2027-04,nava-labs,6040.0,Synthetic FY27 plan
+2027-05,nava-labs,6040.0,Synthetic FY27 plan
+2027-06,nava-labs,6040.0,Synthetic FY27 plan
+2027-07,nava-labs,6040.0,Synthetic FY27 plan
+2027-08,nava-labs,6040.0,Synthetic FY27 plan
+2027-09,nava-labs,6040.0,Synthetic FY27 plan
+2026-10,corporate,2800.0,reference/budgets.csv
+2026-11,corporate,2800.0,reference/budgets.csv
+2026-12,corporate,2800.0,Synthetic FY27 plan
+2027-01,corporate,2800.0,Synthetic FY27 plan
+2027-02,corporate,2880.0,Synthetic FY27 plan
+2027-03,corporate,2880.0,Synthetic FY27 plan
+2027-04,corporate,2880.0,Synthetic FY27 plan
+2027-05,corporate,2880.0,Synthetic FY27 plan
+2027-06,corporate,2880.0,Synthetic FY27 plan
+2027-07,corporate,2880.0,Synthetic FY27 plan
+2027-08,corporate,2880.0,Synthetic FY27 plan
+2027-09,corporate,2880.0,Synthetic FY27 plan

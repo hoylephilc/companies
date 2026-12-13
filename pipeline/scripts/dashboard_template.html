@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinOps spend dashboard</title>
+<meta name="claude:search" content="A FinOps dashboard of cloud, SaaS tool, AI token and platform spend for a government digital services firm, combining public contract data with synthetic billing data. Filter by month, provider, project, environment, team and contract billability to see totals, budget variance, federal obligations, trends, anomalies, token usage and unit costs. Black and white layout with a mint headline band, bar charts and tables, like a cloud cost management report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0e0f0f);--ink:light-dark(#111111,#efefef);--mute:light-dark(#5f6368,#a3a7ab);
+ --line:light-dark(#e4e6e8,#2a2d2f);--card:light-dark(#ffffff,#161818);--mint:light-dark(#b8f5d0,#123d29);--mintink:light-dark(#0b3a22,#b8f5d0);
+ --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);
+ --s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263);
+ --bad:light-dark(#c62828,#ff7a7a);--good:light-dark(#1b7f3a,#5fd38a);--warn:light-dark(#9a6200,#f2b84b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.05;margin:6px 0 14px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.15;margin:0 0 4px}
+h3{font-size:16px;margin:0 0 10px;font-family:Inter,sans-serif;font-weight:600}
+p{margin:0 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hero{background:var(--mint);color:var(--mintink);padding:28px 0 22px}
+.hero .lede{max-width:70ch;font-size:17px}
+.note{font-size:13px;color:var(--mute)}
+.hero .note{color:var(--mintink);opacity:.8}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--bg);color:var(--ink);border-radius:10px;padding:14px 16px}
+.kpi .l{font-size:13px;color:var(--mute)}
+.kpi .v{font-size:30px;font-weight:700;line-height:1.1;margin:4px 0}
+.kpi .d{font-size:13px}
+.up{color:var(--bad)}.down{color:var(--good)}.flat{color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;padding:12px 0;align-items:end}
+.filters label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:3px}
+select,button,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
+select{min-height:44px;padding:0 10px;max-width:220px}
+button{min-height:44px;padding:0 14px;cursor:pointer;font-weight:500}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.links{display:flex;gap:16px;overflow-x:auto;padding:0 0 10px;font-size:14px;white-space:nowrap}
+.links a{color:var(--mute);text-decoration:none}.links a:hover{color:var(--ink)}
+section{padding:30px 0 6px;border-bottom:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-bottom:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.2em;gap:10px;align-items:center;font-size:14px}
+.row .t{position:relative;height:18px;background:light-dark(#f1f3f4,#202324);border-radius:4px}
+.row .f{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;display:flex;gap:2px}
+.row .f span{height:100%}
+.row .f span:last-child{border-radius:0 4px 4px 0}
+.row .bud{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums}
+.row .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--mute);font-size:12px;font-family:Inter,sans-serif}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 10px;border-radius:8px;opacity:0;transition:opacity .1s;z-index:20;max-width:260px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.pill{background:light-dark(#eceff1,#2a2d2f);color:var(--mute)}.pill.a{background:light-dark(#fde2e2,#4a1d1d);color:var(--bad)}.pill.e{background:light-dark(#e6f4ea,#173a24);color:var(--good)}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.units .kpi{border:1px solid var(--line)}
+pre,.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere;font-size:13px}
+details{margin:14px 0}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;min-height:140px;padding:10px;font-family:ui-monospace,monospace;font-size:13px}
+footer{padding:26px 0 40px;font-size:13px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 5.4em}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(min-width:900px){html{scroll-padding-top:150px}}
+@media(max-width:899px){.bar{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div class="note">FinOps · Cloud, tool, token and platform spend · Real Nava programs from public data, synthetic spend</div>
+  <h1 id="headline">Spend dashboard</h1>
+  <p class="lede" id="lede"></p>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+
+<div class="bar"><div class="wrap">
+ <div class="filters" id="filters">
+  <label>Month<select id="f-month"></select></label>
+  <label>Provider<select id="f-prov"></select></label>
+  <label>Category<select id="f-dom"></select></label>
+  <label>Project<select id="f-proj"></select></label>
+  <label>Environment<select id="f-env"></select></label>
+  <label>Team<select id="f-team"></select></label>
+  <label>Billability<select id="f-bill"></select></label>
+  <label>Shared costs<select id="f-shared"><option value="all">Allocated to projects</option><option value="direct">Direct spend only</option></select></label>
+  <label>Cost basis<select id="f-basis"><option value="10">Effective (amortized)</option><option value="11">Billed (cash)</option></select></label>
+  <button id="reset" type="button">Reset</button>
+  <button id="copy" type="button">Copy view as CSV</button>
+ </div>
+ <nav class="links"><a href="#trend">Trend</a><a href="#breakdown">Breakdown</a><a href="#contracts">Contracts</a><a href="#matrix">Project × environment</a><a href="#anomalies">Anomalies</a><a href="#tokens">AI tokens</a><a href="#units">Unit costs</a><a href="#scorecard">Scorecard</a><a href="#savings">Savings</a><a href="#forecast">Forecast accuracy</a><a href="#allocation">Allocation</a><a href="#method">Method</a></nav>
+</div></div>
+
+<main class="wrap">
+ <section id="trend">
+  <h2 id="trend-h">Monthly spend by category</h2>
+  <p class="note">Six months, current filters. Hover a bar for values. The line marks the combined budget of the projects in view.</p>
+  <div class="grid2">
+   <div class="card"><div class="legend" id="lg-dom"></div><svg id="ch-month" height="260" role="img" aria-label="Monthly spend by category"></svg></div>
+   <div class="card"><h3 id="daily-h">Daily direct spend</h3><div class="legend"><span><i style="background:var(--s1)"></i>Daily spend</span><span><i style="background:var(--s8);opacity:.25"></i>Anomaly window</span></div><svg id="ch-daily" height="232" role="img" aria-label="Daily direct spend with anomaly windows"></svg></div>
+  </div>
+ </section>
+
+ <section id="breakdown">
+  <h2>Where the money went</h2>
+  <p class="note" id="bd-note"></p>
+  <div class="grid2">
+   <div class="card"><h3>By project, against budget</h3><div class="legend" id="lg-dom2"></div><div class="rows" id="by-proj"></div><p class="note" style="margin-top:10px">Black tick = monthly budget. Budgets include allocated shared costs.</p></div>
+   <div class="card"><h3>Top services</h3><div class="rows" id="by-svc"></div></div>
+   <div class="card"><h3>By environment</h3><div class="rows" id="by-env"></div></div>
+   <div class="card"><h3>By team</h3><div class="rows" id="by-team"></div></div>
+   <div class="card"><h3>By provider</h3><div class="rows" id="by-prov"></div></div>
+   <div class="card"><h3>By billability</h3><div class="rows" id="by-bill"></div><p class="note" style="margin-top:10px">From each program's contract pricing. T&amp;M orders can bill cloud as other direct costs; fixed-price orders absorb it.</p></div>
+   <div class="card"><h3>By charge type</h3><div class="rows" id="by-charge"></div><p class="note" style="margin-top:10px">Credits are negative. Purchases include commitment fees and SaaS seats.</p></div>
+  </div>
+ </section>
+
+ <section id="contracts">
+  <h2>Programs, contracts and billability</h2>
+  <p class="note">Programs, vehicles, award ids, pricing and obligations are real public data from USAspending and Nava press releases. The spend columns are synthetic.</p>
+  <div class="grid2">
+   <div class="card"><h3>Nava federal prime obligations by fiscal year</h3><div class="rows" id="pub-fy"></div><p class="note" style="margin-top:10px" id="pub-note"></p></div>
+   <div class="card"><h3>Obligations by awarding agency, all time</h3><div class="rows" id="pub-ag"></div></div>
+  </div>
+  <div class="card scroll"><table id="tb-contracts"></table></div>
+ </section>
+
+ <section id="matrix">
+  <h2>Project × environment</h2>
+  <p class="note">Selected month. Change is against the prior month.</p>
+  <div class="card scroll"><table id="tb-matrix"></table></div>
+ </section>
+
+ <section id="anomalies">
+  <h2>Anomalies</h2>
+  <p class="note">Daily cost above 1.6× its trailing 14-day median and more than $60 a day. Known business events are marked expected.</p>
+  <div class="card"><table class="stack" id="tb-anom"></table></div>
+ </section>
+
+ <section id="tokens">
+  <h2>AI model and token spend</h2>
+  <p class="note">Bedrock, Azure OpenAI, Vertex AI, Anthropic and OpenAI usage in the selected month, after project and provider filters.</p>
+  <div class="grid2">
+   <div class="card"><h3>Token spend by month and provider</h3><div class="legend" id="lg-tok"></div><svg id="ch-tok" height="230" role="img" aria-label="Token spend by month and provider"></svg></div>
+   <div class="card scroll"><h3>By model</h3><table id="tb-tok"></table></div>
+  </div>
+ </section>
+
+ <section id="units">
+  <h2>Unit costs</h2>
+  <p class="note">Fully allocated project spend divided by program volume. Effective cost, all environments.</p>
+  <div class="units" id="unit-tiles"></div>
+ </section>
+
+ <section id="scorecard">
+  <h2>FinOps scorecard</h2>
+  <p class="note">The metrics reviewed each month with Finance. Last three months, all programs. Targets are proposed starting points.</p>
+  <div class="card scroll"><table id="tb-score"></table></div>
+ </section>
+
+ <section id="savings">
+  <h2>Savings with engineering</h2>
+  <p class="note">Optimizations raised with program teams. Realized savings are measured from billing data against a pre-change baseline, not taken from the estimate. The backlog is synthetic.</p>
+  <div class="units" id="sv-tiles"></div>
+  <div class="grid2">
+   <div class="card"><h3>Realized vs estimated, selected month</h3><div class="rows" id="sv-bars"></div><p class="note" style="margin-top:10px">Bar = measured savings. Black tick = engineering's estimate at approval.</p></div>
+   <div class="card"><h3>Realized savings by month</h3><div class="rows" id="sv-month"></div></div>
+  </div>
+  <div class="card scroll"><table id="tb-opps"></table></div>
+ </section>
+
+ <section id="forecast">
+  <h2>Forecast accuracy</h2>
+  <p class="note">Each month's forecast was made from the three months before it (trailing trend), then compared with actuals. Accuracy = 1 − |actual − forecast| ÷ actual.</p>
+  <div class="grid2">
+   <div class="card"><h3>Portfolio forecast vs actual</h3><div class="rows" id="fc-month"></div><p class="note" style="margin-top:10px">Bar = actual. Black tick = forecast.</p></div>
+   <div class="card scroll"><h3 id="fc-h">By project</h3><table id="tb-fc"></table></div>
+  </div>
+ </section>
+
+ <section id="allocation">
+  <h2>Allocation quality</h2>
+  <p class="note">How each dollar in the selected month found its owner. The goal is to grow tag coverage and shrink the unallocated share.</p>
+  <div class="card"><div class="rows" id="by-alloc"></div></div>
+ </section>
+
+ <section id="related" hidden>
+  <h2>Related pages</h2>
+  <div class="rows" id="links"></div>
+ </section>
+
+ <section id="method">
+  <h2>Method and data</h2>
+  <div class="grid2">
+   <div>
+    <p>Native billing exports are normalized into one dataset with <a href="https://focus.finops.org/">FOCUS</a> 1.2 column names, then allocated.</p>
+    <ol>
+     <li><b>Sources:</b> AWS CUR 2.0 (GovCloud), Azure Cost Management export (Azure Government, EA schema), GCP standard billing export, SaaS invoices (GitHub, Datadog, Atlassian, PagerDuty), Anthropic and OpenAI usage and cost exports.</li>
+     <li><b>Effective cost</b> amortizes the AWS Compute Savings Plan and the Azure SQL reservation. Billed cost is the invoice view.</li>
+     <li><b>Direct allocation</b>, first match wins: tag, normalized tag, naming rule, account default, otherwise Unallocated.</li>
+     <li><b>Shared costs:</b> AWS shared services and Support pro rata on direct AWS spend; Datadog by usage attribution; GitHub, Copilot and Claude Code by engineering seats; Jira and Confluence by headcount; PagerDuty by on-call users.</li>
+    </ol>
+   </div>
+   <div>
+    <p><b>About this data.</b> Programs, contract vehicles, award ids, pricing types and federal obligations are real public data (USAspending, pulled Dec 12, 2026, and Nava press releases). All cloud, tool and token spend, accounts, budgets and volumes are synthetic and do not describe Nava's actual costs. Unit prices approximate public list prices. Headcount (about 700) and the CMS-heavy client mix set the synthetic scale.</p>
+    <p class="note" id="gen"></p>
+   </div>
+  </div>
+  <details>
+   <summary>Load your own data</summary>
+   <p class="note">Paste CSV with a header row of <code>month,provider,category,service,project,environment,team,cost</code>. Month is YYYY-MM and category is Cloud, Platform, Token or Tool. The page redraws with your rows; nothing leaves your browser.</p>
+   <textarea id="paste" spellcheck="false" aria-label="CSV to load"></textarea>
+   <p><button id="load" type="button">Load data</button> <span class="note" id="load-msg"></span></p>
+  </details>
+ </section>
+ <footer>Spend data is synthetic; program and contract data is public. Pipeline: Python scripts that read native exports, normalize to FOCUS, allocate shared costs and detect anomalies.</footer>
+</main>
+<div class="tip" id="tip" role="status"></div>
+
+<script>
+{
+const D = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd = (x, d=0) => (x < 0 ? '-' : '') + '$' + Math.abs(x).toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d});
+const k = x => Math.abs(x) >= 1e6 ? (x<0?'-':'')+'$' + (Math.abs(x)/1e6).toFixed(2) + 'M' : Math.abs(x) >= 1e4 ? (x<0?'-':'')+'$' + (Math.abs(x)/1e3).toFixed(1) + 'K' : usd(x);
+const pc = (a, b) => b ? (a - b) / Math.abs(b) * 100 : NaN;
+const sp = v => isNaN(v) ? 'n/a' : (v > 0 ? '+' : '') + v.toFixed(1) + '%';
+const cls = v => isNaN(v) || Math.abs(v) < 0.5 ? 'flat' : v > 0 ? 'up' : 'down';
+const DOMS = ['Cloud','Platform','Token','Tool'];
+const DCOL = {Cloud:'var(--s1)',Platform:'var(--s2)',Token:'var(--s3)',Tool:'var(--s4)'};
+const PCOL = {'AWS':'var(--s1)','Microsoft':'var(--s2)','Google Cloud':'var(--s3)','Anthropic':'var(--s4)','OpenAI':'var(--s5)'};
+const tip = $('#tip');
+const showTip = (e, html) => { tip.innerHTML = html; tip.style.opacity = 1; const w = tip.offsetWidth; tip.style.left = Math.min(innerWidth - w - 8, e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; };
+const hideTip = () => tip.style.opacity = 0;
+
+let TRACK = [], SAV = [], FC = [], SCORE = [], LINKS = [], PROJ = [], PUB = null, UNITDEFS = [], M = {}, PNAME = {}, budgets = [], metrics = [], daily = [], tokens = [], anomalies = [], allocation = [], months = [];
+function load(data) {
+  const dc = data.dicts, dims = data.dims;
+  const ix = n => dims.indexOf(n);
+  M.rows = data.rows.map(r => ({m: dc.x_Month[r[ix('x_Month')]], prov: dc.ProviderName[r[ix('ProviderName')]], dom: dc.x_SpendDomain[r[ix('x_SpendDomain')]],
+    cat: dc.ServiceCategory[r[ix('ServiceCategory')]], svc: dc.ServiceName[r[ix('ServiceName')]], proj: dc.x_Project[r[ix('x_Project')]],
+    env: dc.x_Environment[r[ix('x_Environment')]], team: dc.x_Team[r[ix('x_Team')]], ct: dc.x_CostType[r[ix('x_CostType')]],
+    ch: dc.ChargeCategory[r[ix('ChargeCategory')]], bill: dc.x_Billability ? dc.x_Billability[r[ix('x_Billability')]] : '', c: [r[dims.length], r[dims.length + 1]]}));
+  PROJ = data.projects || []; PUB = data.public || null; UNITDEFS = data.unitDefs || [];
+  TRACK = data.tracker || []; SAV = data.savings || []; FC = data.forecast || []; SCORE = data.scorecard || []; LINKS = data.links || [];
+  months = data.months; budgets = data.budgets; metrics = data.metrics; daily = data.daily; tokens = data.tokens;
+  anomalies = data.anomalies; allocation = data.allocation;
+  PNAME = Object.fromEntries((data.projects || []).map(p => [p[0], p[1]])); PNAME.Unallocated = 'Unallocated';
+  $('#gen').textContent = 'Data generated ' + data.generated + '. Report month ' + data.reportMonth + '.';
+  buildFilters(data.reportMonth);
+}
+const pn = p => PNAME[p] || p;
+
+function opts(sel, vals, all, label) {
+  const cur = sel.value;
+  sel.innerHTML = (all ? '<option value="">All</option>' : '') + vals.map(v => `<option value="${esc(v)}">${esc(label ? label(v) : v)}</option>`).join('');
+  if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+}
+function buildFilters(rm) {
+  const u = f => [...new Set(M.rows.map(f))].sort();
+  opts($('#f-month'), months.slice().reverse(), false, m => new Date(m + '-15').toLocaleString('en-US', {month:'long', year:'numeric'}));
+  $('#f-month').value = rm && months.includes(rm) ? rm : months[months.length - 1];
+  opts($('#f-prov'), u(r => r.prov), true); opts($('#f-dom'), DOMS.filter(d => M.rows.some(r => r.dom === d)), true);
+  opts($('#f-proj'), u(r => r.proj), true, pn); opts($('#f-env'), u(r => r.env), true); opts($('#f-team'), u(r => r.team), true); opts($('#f-bill'), u(r => r.bill).filter(Boolean), true);
+}
+const F = () => ({m: $('#f-month').value, prov: $('#f-prov').value, dom: $('#f-dom').value, proj: $('#f-proj').value, env: $('#f-env').value,
+  team: $('#f-team').value, bill: $('#f-bill').value, shared: $('#f-shared').value, b: +$('#f-basis').value - 10});
+function pass(r, f, skip = {}) {
+  return (!f.prov || r.prov === f.prov) && (!f.dom || r.dom === f.dom) && (!f.proj || r.proj === f.proj) && (!f.env || r.env === f.env) &&
+    (!f.team || r.team === f.team) && (!f.bill || r.bill === f.bill) && (f.shared === 'all' || r.ct !== 'Shared (allocated)') && (skip.m || r.m === f.m);
+}
+const sum = (rs, b) => rs.reduce((a, r) => a + r.c[b], 0);
+const groupSum = (rs, key, b) => { const o = {}; for (const r of rs) o[key(r)] = (o[key(r)] || 0) + r.c[b]; return o; };
+const prevM = m => months[months.indexOf(m) - 1];
+const budgetFor = (m, f) => budgets.filter(x => x[0] === m && (!f.proj || x[1] === f.proj)).reduce((a, x) => a + x[2], 0);
+const budgetComparable = f => !f.prov && !f.dom && !f.env && !f.team && f.shared === 'all';
+const budgetForBill = (m, f) => budgets.filter(x => x[0] === m && (!f.proj || x[1] === f.proj) && (!f.bill || (PROJ.find(p => p[0] === x[1]) || [])[8] === f.bill)).reduce((a, x) => a + x[2], 0);
+const mName = m => new Date(m + '-15').toLocaleString('en-US', {month:'long'});
+
+function bars(el, entries, opt = {}) {
+  const max = Math.max(1, ...entries.map(e => Math.max(e.total, e.budget || 0)));
+  el.innerHTML = entries.map(e => {
+    const segs = (e.segs || [[e.total, e.color || 'var(--s1)']]).filter(s => s[0] > 0);
+    const w = Math.max(0, e.total) / max * 100;
+    const segHtml = segs.map(s => `<span style="flex:${s[0]};background:${s[1]}"></span>`).join('');
+    const bud = e.budget ? `<i class="bud" style="left:${e.budget / max * 100}%"></i>` : '';
+    return `<div class="row" data-k="${esc(e.key)}"><span class="n" title="${esc(e.label)}">${esc(e.label)}</span><span class="t"><span class="f" style="width:${w}%">${segHtml}</span>${bud}</span><span class="v">${k(e.total)}</span></div>`;
+  }).join('') || '<p class="note">No spend for these filters.</p>';
+  el.querySelectorAll('.row').forEach((row, i) => {
+    const e = entries[i];
+    row.addEventListener('pointermove', ev => showTip(ev, `<b>${esc(e.label)}</b><br>${usd(e.total)}` + (e.budget ? `<br>Budget ${usd(e.budget)} (${sp(pc(e.total, e.budget))})` : '') +
+      (e.prev !== undefined ? `<br>Prior month ${usd(e.prev)} (${sp(pc(e.total, e.prev))})` : '') + (e.segs ? '<br>' + e.segs.filter(s => s[0]).map(s => `${esc(s[2])} ${usd(s[0])}`).join('<br>') : '')));
+    row.addEventListener('pointerleave', hideTip);
+  });
+}
+
+function kpis(f) {
+  const cur = M.rows.filter(r => pass(r, f)), prv = M.rows.filter(r => pass(r, {...f, m: prevM(f.m)}));
+  const T = sum(cur, f.b), P = sum(prv, f.b);
+  const tok = sum(cur.filter(r => r.dom === 'Token'), f.b), tokP = sum(prv.filter(r => r.dom === 'Token'), f.b);
+  const un = sum(cur.filter(r => r.proj === 'Unallocated'), f.b);
+  const bud = budgetComparable(f) ? budgetForBill(f.m, f) : 0;
+  const ffp = sum(cur.filter(r => r.bill === 'Absorbed in fixed price (FFP)'), f.b);
+  const an = anomalies.filter(a => a.status === 'Needs action' && a.end.slice(0, 7) === f.m && (!f.proj || a.project === f.proj) && (!f.env || a.environment === f.env));
+  const tiles = [
+    ['Total spend', k(T), P ? `<span class="${cls(pc(T,P))}">${sp(pc(T, P))}</span> vs ${mName(prevM(f.m) || f.m)}` : 'First month'],
+    ['Against budget', bud ? `<span class="${cls(pc(T,bud))}">${sp(pc(T, bud))}</span>` : 'n/a', bud ? `${k(T)} of ${k(bud)} budget` : 'Budgets apply to whole projects with shared costs'],
+    ['AI token spend', k(tok), `${T ? (tok / T * 100).toFixed(0) : 0}% of total · <span class="${cls(pc(tok,tokP))}">${sp(pc(tok, tokP))}</span>`],
+    ['On fixed-price orders', k(ffp), `${T ? (ffp / T * 100).toFixed(0) : 0}% of spend comes out of margin`],
+    ['Unallocated', k(un), `${T ? (un / T * 100).toFixed(1) : 0}% of spend has no owner`],
+    ['Anomalies to act on', String(an.length), an.length ? `${usd(an.reduce((a, x) => a + x.excess_cost, 0))} above baseline` : 'None this month'],
+  ];
+  $('#kpis').innerHTML = tiles.map(t => `<div class="kpi"><div class="l">${t[0]}</div><div class="v num">${t[1]}</div><div class="d">${t[2]}</div></div>`).join('');
+  const scope = [f.proj && pn(f.proj), f.prov, f.dom, f.env, f.team, f.bill].filter(Boolean).join(', ');
+  $('#headline').textContent = `${mName(f.m)} spend ${k(T)}, ${sp(pc(T, P)).replace('n/a', 'flat')} on ${mName(prevM(f.m) || f.m)}` ;
+  const top = Object.entries(groupSum(cur, r => r.svc + '|' + r.proj, f.b)).map(([kk, v]) => [kk, v - (groupSum(prv, r => r.svc + '|' + r.proj, f.b)[kk] || 0)]).sort((a, b) => b[1] - a[1])[0];
+  $('#lede').textContent = (scope ? `Filtered to ${scope}. ` : 'All providers, projects and teams. ') +
+    (bud ? `Spend is ${sp(pc(T, bud))} against budget. ` : '') +
+    (top && top[1] > 0 ? `The biggest increase was ${top[0].split('|')[0]} for ${pn(top[0].split('|')[1])} (+${usd(top[1])}). ` : '') +
+    (an.length ? `${an.length} anomal${an.length > 1 ? 'ies need' : 'y needs'} action.` : '');
+}
+
+function monthChart(f) {
+  const svg = $('#ch-month'), W = svg.clientWidth || 500, H = 260, L = 52, R = 8, T = 10, B = 26;
+  const data = months.map(m => { const rs = M.rows.filter(r => pass(r, {...f, m})); const g = groupSum(rs, r => r.dom, f.b);
+    return {m, g, tot: DOMS.reduce((a, d) => a + Math.max(0, g[d] || 0), 0), bud: budgetComparable(f) ? budgetForBill(m, f) : 0}; });
+  const max = Math.max(1, ...data.map(d => Math.max(d.tot, d.bud))) * 1.08;
+  const bw = (W - L - R) / data.length, y = v => T + (H - T - B) * (1 - v / max);
+  let s = '';
+  for (let i = 0; i <= 4; i++) { const v = max / 4 * i; s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${k(v)}</text>`; }
+  data.forEach((d, i) => {
+    let acc = 0; const x = L + i * bw + bw * 0.18, w = bw * 0.64;
+    DOMS.forEach((dm, j) => { const v = Math.max(0, d.g[dm] || 0); if (!v) return; const y0 = y(acc), y1 = y(acc + v); acc += v;
+      s += `<rect x="${x}" y="${y1 + 1}" width="${w}" height="${Math.max(0, y0 - y1 - 2)}" rx="${j === DOMS.length - 1 || acc >= d.tot - 0.01 ? 3 : 0}" fill="${DCOL[dm]}" ${d.m === f.m ? '' : 'opacity=".55"'}/>`; });
+    s += `<text x="${x + w / 2}" y="${H - 8}" text-anchor="middle" ${d.m === f.m ? 'style="fill:var(--ink);font-weight:600"' : ''}>${new Date(d.m + '-15').toLocaleString('en-US', {month:'short'})}</text>`;
+    if (d.bud) s += `<line x1="${x - 4}" x2="${x + w + 4}" y1="${y(d.bud)}" y2="${y(d.bud)}" stroke="var(--ink)" stroke-width="2"/>`;
+    s += `<rect x="${L + i * bw}" y="${T}" width="${bw}" height="${H - T - B}" fill="transparent" data-i="${i}"/>`;
+  });
+  svg.innerHTML = s;
+  svg.querySelectorAll('rect[data-i]').forEach(r => { const d = data[+r.dataset.i];
+    r.addEventListener('pointermove', e => showTip(e, `<b>${new Date(d.m + '-15').toLocaleString('en-US', {month:'long', year:'numeric'})}</b><br>Total ${usd(d.tot)}` +
+      DOMS.filter(x => d.g[x]).map(x => `<br>${x} ${usd(d.g[x])}`).join('') + (d.bud ? `<br>Budget ${usd(d.bud)}` : '')));
+    r.addEventListener('pointerleave', hideTip); r.addEventListener('click', () => { $('#f-month').value = d.m; draw(); }); });
+  const lg = DOMS.map(d => `<span><i style="background:${DCOL[d]}"></i>${d}</span>`).join('');
+  $('#lg-dom').innerHTML = lg + (budgetComparable(f) ? '<span><i style="background:var(--ink);height:2px"></i>Budget</span>' : '');
+  $('#lg-dom2').innerHTML = lg;
+}
+
+function dailyChart(f) {
+  const svg = $('#ch-daily'), W = svg.clientWidth || 500, H = 232, L = 52, R = 8, T = 10, B = 26;
+  const byDay = {};
+  for (const r of daily) if ((!f.prov || r[1] === f.prov) && (!f.proj || r[2] === f.proj)) byDay[r[0]] = (byDay[r[0]] || 0) + r[3];
+  const days = Object.keys(byDay).sort(); if (!days.length) { svg.innerHTML = ''; return; }
+  const max = Math.max(...days.map(d => byDay[d])) * 1.1, x = i => L + (W - L - R) * i / (days.length - 1), y = v => T + (H - T - B) * (1 - v / max);
+  let s = '';
+  for (let i = 0; i <= 3; i++) { const v = max / 3 * i; s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${k(v)}</text>`; }
+  anomalies.filter(a => a.status === 'Needs action' && (!f.proj || a.project === f.proj) && (!f.prov || a.provider === f.prov)).forEach(a => {
+    const i0 = days.indexOf(a.start), i1 = days.indexOf(a.end); if (i0 < 0) return;
+    s += `<rect x="${x(i0)}" y="${T}" width="${Math.max(3, x(i1) - x(i0))}" height="${H - T - B}" fill="var(--s8)" opacity=".16"/>`; });
+  months.forEach(m => { const i = days.indexOf(m + '-01'); if (i >= 0) s += `<text x="${x(i) + 2}" y="${H - 8}">${new Date(m + '-15').toLocaleString('en-US', {month:'short'})}</text>`; });
+  s += `<path d="${days.map((d, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(byDay[d]).toFixed(1)).join('')}" fill="none" stroke="var(--s1)" stroke-width="2"/>`;
+  s += `<line id="xh" y1="${T}" y2="${H - B}" stroke="var(--mute)" opacity="0"/><circle id="xc" r="4" fill="var(--s1)" stroke="var(--card)" stroke-width="2" opacity="0"/>`;
+  s += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="hit"/>`;
+  svg.innerHTML = s;
+  const hit = svg.querySelector('#hit'), xh = svg.querySelector('#xh'), xc = svg.querySelector('#xc');
+  hit.addEventListener('pointermove', e => { const bx = svg.getBoundingClientRect(); const i = Math.max(0, Math.min(days.length - 1, Math.round((e.clientX - bx.left - L) / (W - L - R) * (days.length - 1))));
+    xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.setAttribute('opacity', 1); xc.setAttribute('cx', x(i)); xc.setAttribute('cy', y(byDay[days[i]])); xc.setAttribute('opacity', 1);
+    const an = anomalies.find(a => a.status === 'Needs action' && a.start <= days[i] && days[i] <= a.end && (!f.proj || a.project === f.proj) && (!f.prov || a.provider === f.prov));
+    showTip(e, `<b>${days[i]}</b><br>${usd(byDay[days[i]])}` + (an ? `<br>Anomaly: ${esc(an.service)} in ${esc(pn(an.project))} ${esc(an.environment)}` : '')); });
+  hit.addEventListener('pointerleave', () => { hideTip(); xh.setAttribute('opacity', 0); xc.setAttribute('opacity', 0); });
+  $('#daily-h').textContent = 'Daily direct spend' + (f.proj ? ', ' + pn(f.proj) : '') + (f.prov ? ', ' + f.prov : '');
+}
+
+function breakdown(f) {
+  const cur = M.rows.filter(r => pass(r, f)), prv = M.rows.filter(r => pass(r, {...f, m: prevM(f.m)}));
+  const showBud = budgetComparable({...f, proj: ''});
+  const byP = {}; for (const r of cur) { (byP[r.proj] ||= {}); byP[r.proj][r.dom] = (byP[r.proj][r.dom] || 0) + r.c[f.b]; }
+  const pPrev = groupSum(prv, r => r.proj, f.b);
+  bars($('#by-proj'), Object.entries(byP).map(([p, g]) => ({key: p, label: pn(p), total: DOMS.reduce((a, d) => a + (g[d] || 0), 0), prev: pPrev[p] || 0,
+    segs: DOMS.map(d => [Math.max(0, g[d] || 0), DCOL[d], d]), budget: showBud ? (budgets.find(b => b[0] === f.m && b[1] === p) || [])[2] : 0})).sort((a, b) => b.total - a.total));
+  const simple = (el, key, n, col) => { const g = groupSum(cur, key, f.b), gp = groupSum(prv, key, f.b);
+    bars(el, Object.entries(g).sort((a, b) => b[1] - a[1]).slice(0, n).map(([kk, v]) => ({key: kk, label: kk, total: v, prev: gp[kk] || 0, color: col ? col(kk) : 'var(--s1)'}))); };
+  simple($('#by-svc'), r => r.svc, 10); simple($('#by-env'), r => r.env, 8); simple($('#by-team'), r => r.team, 8);
+  simple($('#by-prov'), r => r.prov, 10, p => PCOL[p] || 'var(--s7)'); simple($('#by-bill'), r => r.bill, 6, b => b.startsWith('Absorbed') ? 'var(--s8)' : b.startsWith('Billable ODC') ? 'var(--s6)' : b.startsWith('Billable status') ? 'var(--s4)' : 'var(--s7)'); simple($('#by-charge'), r => r.ch, 6, c => c === 'Credit' ? 'var(--s6)' : 'var(--s7)');
+  $('#bd-note').textContent = `${mName(f.m)}, ${f.b ? 'billed' : 'effective'} cost. Hover any bar for the prior month and budget.`;
+  // matrix
+  const envs = [...new Set(cur.map(r => r.env))].sort(), projs = Object.keys(byP).sort((a, b) => (sum(cur.filter(r => r.proj === b), f.b)) - sum(cur.filter(r => r.proj === a), f.b));
+  const cell = (p, e) => sum(cur.filter(r => r.proj === p && r.env === e), f.b);
+  let h = `<tr><th>Project</th>${envs.map(e => `<th class="r">${esc(e)}</th>`).join('')}<th class="r">Total</th><th class="r">Change</th></tr>`;
+  for (const p of projs) { const t = envs.reduce((a, e) => a + cell(p, e), 0), pv = pPrev[p] || 0;
+    h += `<tr><td>${esc(pn(p))}</td>${envs.map(e => { const v = cell(p, e); return `<td class="r">${Math.abs(v) >= 0.5 ? k(v) : '–'}</td>`; }).join('')}<td class="r"><b>${k(t)}</b></td><td class="r ${cls(pc(t, pv))}">${sp(pc(t, pv))}</td></tr>`; }
+  const tt = sum(cur, f.b);
+  h += `<tr><td><b>Total</b></td>${envs.map(e => `<td class="r"><b>${k(sum(cur.filter(r => r.env === e), f.b))}</b></td>`).join('')}<td class="r"><b>${k(tt)}</b></td><td class="r ${cls(pc(tt, sum(prv, f.b)))}">${sp(pc(tt, sum(prv, f.b)))}</td></tr>`;
+  $('#tb-matrix').innerHTML = h;
+}
+
+function contracts(f) {
+  if (PUB) {
+    bars($('#pub-fy'), PUB.fy.map(r => ({key: r[0], label: r[0], total: r[1], segs: [[r[2], 'var(--s1)', 'CMS'], [r[1] - r[2], 'var(--s7)', 'Other agencies']]})));
+    bars($('#pub-ag'), PUB.agencies.map(r => ({key: r[0], label: r[0], total: r[1], color: 'var(--s1)'})));
+    $('#pub-note').innerHTML = `Blue = CMS, violet = other agencies. Total $${(PUB.total / 1e6).toFixed(1)}M since FY2016; ${Math.round(PUB.vehicleShare * 100)}% through Nava's GSA MAS contract. Obligations are not revenue. <a href="${esc(PUB.source)}">USAspending</a>`;
+  }
+  const cur = M.rows.filter(r => pass(r, {...f, proj: ''}));
+  const g = groupSum(cur, r => r.proj, f.b);
+  const rows = PROJ.filter(p => p[6] && (!f.proj || p[0] === f.proj));
+  $('#tb-contracts').innerHTML = `<tr><th>Program</th><th>Client</th><th>Vehicle</th><th>Award</th><th>Pricing</th><th>Billability</th><th class="r">Public obligated</th><th class="r">${mName(f.m)} spend</th><th class="r">vs budget</th></tr>` +
+    rows.map(p => { const v = g[p[0]] || 0, b = (budgets.find(x => x[0] === f.m && x[1] === p[0]) || [])[2], ok = budgetComparable(f) && !f.bill && b;
+      return `<tr><td>${p[10] ? `<a href="${esc(p[10])}">${esc(p[1])}</a>` : esc(p[1])}</td><td>${esc(p[2])}</td><td>${esc(p[5])}</td><td>${esc(p[6])}</td><td>${esc(p[7])}</td><td>${esc(p[8])}</td><td class="r">${+p[9] ? k(+p[9]) : 'n/a'}</td><td class="r">${k(v)}</td><td class="r ${ok ? cls(pc(v, b)) : 'flat'}">${ok ? sp(pc(v, b)) : 'n/a'}</td></tr>`; }).join('');
+}
+
+const fmtV = (v, u) => v === '' || v === null || isNaN(v) ? 'n/a' : u === 'pct' ? (v * 100).toFixed(1) + '%' : u === 'count' ? String(Math.round(v)) : usd(v, v && Math.abs(v) < 10 ? 3 : v && Math.abs(v) < 1000 ? 2 : 0);
+function scorecard(f) {
+  const ms = months.filter(m => m <= f.m).slice(-3);
+  const metrics = [...new Map(SCORE.map(r => [r.metric, r])).values()];
+  let h = `<tr><th>Group</th><th>Metric</th>${ms.map(m => `<th class="r">${new Date(m + '-15').toLocaleString('en-US', {month:'short'})}</th>`).join('')}<th class="r">Target</th><th>Status</th></tr>`;
+  for (const mt of metrics) {
+    const cur = SCORE.find(r => r.metric === mt.metric && r.month === f.m) || {};
+    h += `<tr><td class="note">${esc(mt.group)}</td><td>${esc(mt.metric)}</td>` + ms.map(m => { const r = SCORE.find(x => x.metric === mt.metric && x.month === m); return `<td class="r">${r ? fmtV(r.value, r.unit) : 'n/a'}</td>`; }).join('') +
+      `<td class="r">${mt.target === '' ? '' : (mt.better === 'higher' ? '≥ ' : '≤ ') + fmtV(mt.target, mt.unit)}</td><td>${cur.status ? `<span class="pill ${cur.status === 'On target' ? 'e' : 'a'}">${esc(cur.status)}</span>` : ''}</td></tr>`;
+  }
+  $('#tb-score').innerHTML = SCORE.length ? h : '<tr><td>No scorecard data.</td></tr>';
+}
+function savings(f) {
+  const tr = TRACK.filter(o => !f.proj || o.project === f.proj);
+  const sv = SAV.filter(o => !f.proj || o.project === f.proj);
+  const mSv = sv.filter(r => r.month === f.m).reduce((a, r) => a + r.realized_usd, 0);
+  const toDate = sv.filter(r => r.month <= f.m).reduce((a, r) => a + r.realized_usd, 0);
+  const pipe = tr.filter(o => ['Approved', 'In progress', 'Proposed'].includes(o.status)).reduce((a, o) => a + o.est_monthly_usd, 0);
+  const real = tr.filter(o => o.status === 'Realized'), estR = real.reduce((a, o) => a + o.est_monthly_usd, 0);
+  const rate = estR ? mSv / estR : NaN;
+  $('#sv-tiles').innerHTML = [['Realized savings, ' + mName(f.m), k(mSv), 'Measured from billing data'], ['Realized since June', k(toDate), `${real.length} implemented items`],
+    ['Realized vs estimate', isNaN(rate) ? 'n/a' : (rate * 100).toFixed(0) + '%', 'Target 80% or better'], ['Open pipeline', k(pipe) + '/mo', `${tr.filter(o => ['Approved', 'In progress', 'Proposed'].includes(o.status)).length} items approved, in progress or proposed`]]
+    .map(t => `<div class="kpi"><div class="l">${t[0]}</div><div class="v num">${t[1]}</div><div class="d">${t[2]}</div></div>`).join('');
+  bars($('#sv-bars'), real.map(o => { const v = sv.filter(r => r.opportunity_id === o.opportunity_id && r.month === f.m).reduce((a, r) => a + r.realized_usd, 0);
+    return {key: o.opportunity_id, label: `${o.opportunity_id} ${o.lever}`, total: v, budget: o.est_monthly_usd, color: 'var(--s6)'}; }).filter(e => e.total > 0));
+  bars($('#sv-month'), months.map(m => ({key: m, label: mName(m), total: sv.filter(r => r.month === m).reduce((a, r) => a + r.realized_usd, 0), color: 'var(--s6)'})));
+  const order = {'Realized': 0, 'Approved': 1, 'In progress': 2, 'Proposed': 3, 'Rejected': 4};
+  $('#tb-opps').innerHTML = `<tr><th>ID</th><th>Optimization</th><th>Program</th><th>Owner</th><th>Lever</th><th>Status</th><th class="r">Est. / month</th><th class="r">Realized ${mName(f.m)}</th><th class="r">Realized to date</th></tr>` +
+    tr.slice().sort((a, b) => order[a.status] - order[b.status] || b.est_monthly_usd - a.est_monthly_usd).map(o => {
+      const v = sv.filter(r => r.opportunity_id === o.opportunity_id && r.month === f.m).reduce((a, r) => a + r.realized_usd, 0);
+      const td = sv.filter(r => r.opportunity_id === o.opportunity_id && r.month <= f.m).reduce((a, r) => a + r.realized_usd, 0);
+      return `<tr><td>${esc(o.opportunity_id)}</td><td>${esc(o.title)}${o.notes ? `<br><span class="note">${esc(o.notes)}</span>` : ''}</td><td>${esc(pn(o.project))}</td><td>${esc(o.owner_team)}</td><td>${esc(o.lever)}</td><td><span class="pill ${o.status === 'Realized' ? 'e' : o.status === 'Rejected' ? '' : 'a'}">${esc(o.status)}</span></td><td class="r">${usd(o.est_monthly_usd)}</td><td class="r">${v ? usd(v) : '–'}</td><td class="r">${td ? usd(td) : '–'}</td></tr>`; }).join('');
+}
+function forecastView(f) {
+  const ms = [...new Set(FC.map(r => r.month))].sort();
+  bars($('#fc-month'), ms.map(m => { const rs = FC.filter(r => r.month === m && (!f.proj || r.project === f.proj)); const a = rs.reduce((x, r) => x + r.actual_usd, 0), fc = rs.reduce((x, r) => x + r.forecast_usd, 0);
+    return {key: m, label: `${mName(m)} (${a ? (100 - Math.abs(a - fc) / a * 100).toFixed(1) : 'n/a'}%)`, total: a, budget: fc, color: 'var(--s1)'}; }));
+  const rs = FC.filter(r => r.month === f.m && (!f.proj || r.project === f.proj)).sort((a, b) => b.actual_usd - a.actual_usd);
+  $('#fc-h').textContent = 'By project, ' + mName(f.m);
+  $('#tb-fc').innerHTML = rs.length ? `<tr><th>Project</th><th class="r">Forecast</th><th class="r">Actual</th><th class="r">Variance</th><th class="r">Accuracy</th></tr>` +
+    rs.map(r => `<tr><td>${esc(pn(r.project))}</td><td class="r">${k(r.forecast_usd)}</td><td class="r">${k(r.actual_usd)}</td><td class="r ${cls(pc(r.actual_usd, r.forecast_usd))}">${usd(r.variance_usd)}</td><td class="r">${r.abs_pct_error === '' ? 'n/a' : (100 - r.abs_pct_error * 100).toFixed(1) + '%'}</td></tr>`).join('')
+    : '<tr><td>No forecast for this month (the backtest starts in August).</td></tr>';
+}
+function related() {
+  if (!LINKS.length) return;
+  $('#related').hidden = false;
+  $('#links').innerHTML = LINKS.filter(l => /^https:\/\//.test(l.url)).map(l => `<p><a href="${esc(l.url)}">${esc(l.title)}</a><br><span class="note">${esc(l.description || '')}</span></p>`).join('');
+}
+
+function anomalyTable(f) {
+  const rs = anomalies.filter(a => (!f.proj || a.project === f.proj) && (!f.prov || a.provider === f.prov) && (!f.env || a.environment === f.env));
+  $('#tb-anom').innerHTML = `<thead><tr><th>Status</th><th>Project</th><th>Env</th><th>Service</th><th>Dates</th><th class="r">Baseline/day</th><th class="r">Peak/day</th><th class="r">Excess</th><th>What happened</th></tr></thead><tbody>` +
+    (rs.map(a => `<tr><td><span class="pill ${a.status === 'Expected' ? 'e' : 'a'}">${esc(a.status)}</span></td><td>${esc(pn(a.project))}</td><td>${esc(a.environment)}</td><td>${esc(a.service)}</td><td>${esc(a.start)} to ${esc(a.end)}</td><td class="r">${usd(a.baseline_per_day)}</td><td class="r">${usd(a.peak_per_day)}</td><td class="r">${usd(a.excess_cost)}</td><td>${esc(a.explanation)}</td></tr>`).join('') ||
+    '<tr><td colspan="9">No anomalies for these filters.</td></tr>') + '</tbody>';
+}
+
+function tokenViews(f) {
+  const ok = t => (!f.prov || t[1] === f.prov) && (!f.proj || t[3] === f.proj);
+  const provs = [...new Set(tokens.map(t => t[1]))];
+  const svg = $('#ch-tok'), W = svg.clientWidth || 500, H = 230, L = 52, R = 8, T = 10, B = 26;
+  const data = months.map(m => { const g = {}; tokens.filter(t => t[0] === m && ok(t)).forEach(t => g[t[1]] = (g[t[1]] || 0) + t[7 + f.b]); return {m, g, tot: Object.values(g).reduce((a, b) => a + Math.max(0, b), 0)}; });
+  const max = Math.max(1, ...data.map(d => d.tot)) * 1.1, bw = (W - L - R) / months.length, y = v => T + (H - T - B) * (1 - v / max);
+  let s = '';
+  for (let i = 0; i <= 3; i++) { const v = max / 3 * i; s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${k(v)}</text>`; }
+  data.forEach((d, i) => { let acc = 0; const x = L + i * bw + bw * .18, w = bw * .64;
+    provs.forEach(p => { const v = Math.max(0, d.g[p] || 0); if (!v) return; const y0 = y(acc), y1 = y(acc + v); acc += v; s += `<rect x="${x}" y="${y1 + 1}" width="${w}" height="${Math.max(0, y0 - y1 - 2)}" fill="${PCOL[p] || 'var(--s7)'}" ${d.m === f.m ? '' : 'opacity=".55"'}/>`; });
+    s += `<text x="${x + w / 2}" y="${H - 8}" text-anchor="middle">${new Date(d.m + '-15').toLocaleString('en-US', {month:'short'})}</text><rect x="${L + i * bw}" y="${T}" width="${bw}" height="${H - T - B}" fill="transparent" data-i="${i}"/>`; });
+  svg.innerHTML = s;
+  svg.querySelectorAll('rect[data-i]').forEach(r => { const d = data[+r.dataset.i]; r.addEventListener('pointermove', e => showTip(e, `<b>${mName(d.m)}</b><br>Total ${usd(d.tot)}` + provs.filter(p => d.g[p]).map(p => `<br>${esc(p)} ${usd(d.g[p])}`).join(''))); r.addEventListener('pointerleave', hideTip); });
+  $('#lg-tok').innerHTML = provs.map(p => `<span><i style="background:${PCOL[p] || 'var(--s7)'}"></i>${esc(p)}</span>`).join('');
+  const g = {}; tokens.filter(t => t[0] === f.m && ok(t)).forEach(t => { const kk = t[1] + '|' + t[2]; g[kk] ||= [0, 0, 0, 0]; g[kk][0] += t[4]; g[kk][1] += t[5]; g[kk][2] += t[6]; g[kk][3] += t[7 + f.b]; });
+  const rows = Object.entries(g).sort((a, b) => b[1][3] - a[1][3]);
+  $('#tb-tok').innerHTML = `<tr><th>Model</th><th class="r">Input M</th><th class="r">Output M</th><th class="r">Cost</th><th class="r">Blended $ per M</th></tr>` +
+    rows.map(([kk, v]) => `<tr><td>${esc(kk.split('|')[1])}<br><span class="note">${esc(kk.split('|')[0])}</span></td><td class="r">${(v[0] / 1e6).toLocaleString('en-US', {maximumFractionDigits:0})}</td><td class="r">${(v[1] / 1e6).toLocaleString('en-US', {maximumFractionDigits:1})}</td><td class="r">${usd(v[3])}</td><td class="r">${usd(v[3] / ((v[0] + v[1]) / 1e6), 2)}</td></tr>`).join('');
+}
+
+function units(f) {
+  const defs = UNITDEFS;
+  const met = (m, p, n) => (metrics.find(x => x[0] === m && x[1] === p && x[2] === n) || [])[3];
+  const cost = (m, p) => M.rows.filter(r => r.m === m && r.proj === p).reduce((a, r) => a + r.c[0], 0);
+  $('#unit-tiles').innerHTML = defs.filter(d => !f.proj || f.proj === d[0]).map(([p, n, lab, per]) => {
+    const v = met(f.m, p, n), vp = met(prevM(f.m), p, n); if (!v) return '';
+    const u = cost(f.m, p) / v * per, up = vp ? cost(prevM(f.m), p) / vp * per : NaN;
+    return `<div class="kpi"><div class="l">${esc(pn(p))}</div><div class="v num">${usd(u, u < 10 ? 3 : 2)}</div><div class="d">${esc(lab)} · <span class="${cls(pc(u, up))}">${sp(pc(u, up))}</span><br><span class="note">${Number(v).toLocaleString('en-US')} ${lab.includes('1M') ? 'million' : 'units'} this month</span></div></div>`;
+  }).join('') || '<p class="note">No unit metric for this project.</p>';
+}
+
+function allocView(f) {
+  const rs = allocation.filter(a => a[0] === f.m), tot = rs.reduce((a, x) => a + x[2], 0);
+  const col = m => m.startsWith('Tag') ? 'var(--s6)' : m.startsWith('Shared') ? 'var(--s2)' : m === 'Unallocated' ? 'var(--s8)' : 'var(--s4)';
+  bars($('#by-alloc'), rs.sort((a, b) => b[2] - a[2]).map(a => ({key: a[1], label: `${a[1]} (${(a[2] / tot * 100).toFixed(1)}%)`, total: a[2], color: col(a[1])})));
+}
+
+let raf;
+function draw() { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const f = F(); kpis(f); monthChart(f); dailyChart(f); breakdown(f); contracts(f); anomalyTable(f); tokenViews(f); units(f); scorecard(f); savings(f); forecastView(f); allocView(f); }); }
+
+$('#filters').addEventListener('change', draw);
+$('#reset').addEventListener('click', () => { ['#f-prov', '#f-dom', '#f-proj', '#f-env', '#f-team', '#f-bill'].forEach(s => $(s).value = ''); $('#f-shared').value = 'all'; $('#f-basis').value = '10'; $('#f-month').value = months[months.length - 1]; draw(); });
+$('#copy').addEventListener('click', async () => {
+  const f = F(), rs = M.rows.filter(r => pass(r, f, {m: true}));
+  const csv = 'month,provider,category,service_category,service,project,environment,team,billability,cost_type,charge_category,effective_cost,billed_cost\n' +
+    rs.map(r => [r.m, r.prov, r.dom, r.cat, r.svc, r.proj, r.env, r.team, r.bill, r.ct, r.ch, r.c[0].toFixed(2), r.c[1].toFixed(2)].map(v => /[",]/.test(v) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(',')).join('\n');
+  try { await navigator.clipboard.writeText(csv); $('#copy').textContent = `Copied ${rs.length} rows`; } catch { $('#copy').textContent = 'Copy blocked by browser'; }
+  setTimeout(() => $('#copy').textContent = 'Copy view as CSV', 2500);
+});
+$('#load').addEventListener('click', () => {
+  const lines = $('#paste').value.trim().split(/\r?\n/); const hd = (lines.shift() || '').split(',').map(s => s.trim().toLowerCase());
+  const need = ['month', 'provider', 'category', 'service', 'project', 'environment', 'team', 'cost'];
+  if (!need.every(n => hd.includes(n))) { $('#load-msg').textContent = 'Header must include: ' + need.join(', '); return; }
+  const at = n => hd.indexOf(n);
+  const rows = lines.map(l => l.split(',')).filter(c => c.length >= hd.length && /^\d{4}-\d{2}$/.test(c[at('month')].trim()));
+  if (!rows.length) { $('#load-msg').textContent = 'No valid rows found.'; return; }
+  M.rows = rows.map(c => ({m: c[at('month')].trim(), prov: c[at('provider')].trim(), dom: c[at('category')].trim(), cat: '', svc: c[at('service')].trim(), proj: c[at('project')].trim(),
+    env: c[at('environment')].trim(), team: c[at('team')].trim(), bill: '', ct: 'Direct', ch: 'Usage', c: [+c[at('cost')] || 0, +c[at('cost')] || 0]}));
+  months = [...new Set(M.rows.map(r => r.m))].sort(); budgets = []; daily = []; tokens = []; anomalies = []; allocation = []; metrics = []; PROJ = []; PUB = null; UNITDEFS = []; TRACK = []; SAV = []; FC = []; SCORE = []; PNAME = {Unallocated: 'Unallocated'};
+  buildFilters(months[months.length - 1]); draw(); $('#load-msg').textContent = `Loaded ${rows.length} rows.`;
+});
+const ro = new ResizeObserver(draw); ro.observe($('#ch-month'));
+load(D); related(); draw();
+}
+</script>
+</body>
+</html>

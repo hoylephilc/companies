@@ -1,0 +1,22 @@
+opportunity_id,month,realized_usd,project,lever,est_monthly_usd
+OPT-01,2026-11,629.58,cms-bfd,Usage change,600.0
+OPT-02,2026-10,1050.65,cms-ab2d,Rightsizing,1300.0
+OPT-02,2026-11,1135.4,cms-ab2d,Rightsizing,1300.0
+OPT-03,2026-09,1816.42,cms-ab2d,Storage tiering,2100.0
+OPT-03,2026-10,1864.47,cms-ab2d,Storage tiering,2100.0
+OPT-03,2026-11,1912.52,cms-ab2d,Storage tiering,2100.0
+OPT-04,2026-09,276.48,il-ui-portal,Idle resources,650.0
+OPT-04,2026-10,552.96,il-ui-portal,Idle resources,650.0
+OPT-04,2026-11,539.13,il-ui-portal,Idle resources,650.0
+OPT-05,2026-10,644.0,shared-platform,License hygiene,650.0
+OPT-05,2026-11,644.0,shared-platform,License hygiene,650.0
+OPT-06,2026-08,3654.65,ma-pfml,Commitment,3500.0
+OPT-06,2026-09,3536.76,ma-pfml,Commitment,3500.0
+OPT-06,2026-10,3654.65,ma-pfml,Commitment,3500.0
+OPT-06,2026-11,3536.76,ma-pfml,Commitment,3500.0
+OPT-07,2026-06,1013.76,cms-bfd,Commitment,1200.0
+OPT-07,2026-07,1047.55,cms-bfd,Commitment,1200.0
+OPT-07,2026-08,1047.55,cms-bfd,Commitment,1200.0
+OPT-07,2026-09,1013.76,cms-bfd,Commitment,1200.0
+OPT-07,2026-10,1047.55,cms-bfd,Commitment,1200.0
+OPT-07,2026-11,1013.76,cms-bfd,Commitment,1200.0

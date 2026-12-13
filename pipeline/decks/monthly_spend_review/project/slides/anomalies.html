@@ -1,0 +1,12 @@
+<section id="anomalies" class="foot">
+<p class="eyebrow">Anomalies and actions</p>
+<h2>All three unplanned spikes were in dev or batch jobs, and each has an owner</h2>
+<table class="at"><tr><th>Where</th><th>Service</th><th>Dates</th><th class="num">Excess</th><th>Cause</th></tr><tr><td>Illinois UI · dev</td><td>Log Analytics</td><td>Nov 18 to 30</td><td class="num">$1,458</td><td>Log Analytics ingestion ~7x normal</td></tr><tr><td>VA claims & AI (JV) · dev</td><td>Amazon EC2</td><td>Nov 6 to 30</td><td class="num">$4,086</td><td>g5.12xlarge GPU instance (Name=va-claims-finetune-test) running 24x7 since Nov 6</td></tr><tr><td>VA claims & AI (JV) · prod</td><td>Amazon Bedrock</td><td>Oct 14 to 16</td><td class="num">$608</td><td>Claude Sonnet token volume 4-5x normal</td></tr></table>
+<div class="cols" style="margin-top:48px">
+<div class="col"><h3>Action: GPU box</h3><p class="body">AI platform team stops it this week and moves fine-tune runs to scheduled jobs (OPT-08, about $4.1K a month).</p></div>
+<div class="col"><h3>Action: IL logging</h3><p class="body">States team turns off debug logs and sets a daily cap on the dev workspace (OPT-09, in progress).</p></div>
+<div class="col"><h3>Control gap</h3><p class="body">The GPU box had no tags, so it took 25 days to route. Tag policy at launch would have caught it on day 1.</p></div>
+</div>
+<p class="source">Synthetic billing data for a portfolio demo. Programs and award IDs are real (USAspending); spend is not.</p>
+<aside>Detection rule: daily cost above 1.6x the trailing 14-day median and above $60 a day. Blue Button's Open Enrollment rise is flagged as expected and left out.</aside>
+</section>

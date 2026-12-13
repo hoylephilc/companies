@@ -1,0 +1,6 @@
+app,assigned,active_30d,deprovision_pending,as_of,source
+Atlassian Cloud,706,688,18,2026-11-30,SYNTHETIC (Okta usage is an ASSUMPTION)
+GitHub Enterprise,459,441,0,2026-11-30,SYNTHETIC (Okta usage is an ASSUMPTION)
+GitHub Copilot,376,342,0,2026-11-30,SYNTHETIC (Okta usage is an ASSUMPTION)
+PagerDuty,97,97,0,2026-11-30,SYNTHETIC (Okta usage is an ASSUMPTION)
+Datadog,214,168,0,2026-11-30,SYNTHETIC (Okta usage is an ASSUMPTION)

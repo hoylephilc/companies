@@ -1,0 +1,9 @@
+agency,obligated_usd,share_pct,actions,source,source_url,scope_note
+HHS (CMS + HHS ASFR),270844160,84.6,12,AwardAtlas (USAspending data),https://awardatlas.pages.dev/vendor/nava-pbc/,"Covers 21 top-level award records in the UEI era; HigherGov separately reports CMS alone at ~65% of Nava's federal awards"
+GSA,23340319,7.3,2,AwardAtlas (USAspending data),https://awardatlas.pages.dev/vendor/nava-pbc/,
+SEC,9513799,3.0,2,AwardAtlas (USAspending data),https://awardatlas.pages.dev/vendor/nava-pbc/,
+OPM,7883835,2.5,2,AwardAtlas (USAspending data),https://awardatlas.pages.dev/vendor/nava-pbc/,
+DOL,4720605,1.5,1,AwardAtlas (USAspending data),https://awardatlas.pages.dev/vendor/nava-pbc/,
+DOJ,4016099,1.3,1,AwardAtlas (USAspending data),https://awardatlas.pages.dev/vendor/nava-pbc/,
+State,0,0.0,1,AwardAtlas (USAspending data),https://awardatlas.pages.dev/vendor/nava-pbc/,
+TOTAL,320318816,100.0,21,AwardAtlas (USAspending data),https://awardatlas.pages.dev/vendor/nava-pbc/,"Cross-check: GovCon in a Box shows $311.75M across 234 transactions, Apr 2022 to Dec 2025; GSA MAS 47QTCA18D008M shows $354.1M obligated over its life (HigherGov)"

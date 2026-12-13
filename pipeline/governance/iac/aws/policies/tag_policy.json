@@ -1,0 +1,21 @@
+{
+  "tags": {
+    "project": {
+      "tag_key": { "@@assign": "project" },
+      "tag_value": { "@@assign": ["va-claims-ai", "cms-bfd", "cms-ab2d", "cms-dmod", "hhs-grants", "shared-platform", "nava-labs", "corporate"] },
+      "enforced_for": { "@@assign": ["ec2:instance", "ec2:volume", "ec2:snapshot", "rds:db", "s3:bucket", "eks:cluster", "lambda:function", "bedrock:*"] }
+    },
+    "env": {
+      "tag_key": { "@@assign": "env" },
+      "tag_value": { "@@assign": ["prod", "staging", "dev", "shared"] },
+      "enforced_for": { "@@assign": ["ec2:instance", "ec2:volume", "rds:db", "s3:bucket", "eks:cluster"] }
+    },
+    "team": {
+      "tag_key": { "@@assign": "team" },
+      "tag_value": { "@@assign": ["ai-platform", "cms-delivery", "civic-grants", "platform-eng", "nava-labs", "corporate"] }
+    },
+    "charge-code": {
+      "tag_key": { "@@assign": "charge-code" }
+    }
+  }
+}

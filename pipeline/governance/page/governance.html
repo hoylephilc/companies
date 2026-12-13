@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinOps governance and billing controls</title>
+<meta name="claude:search" content="A FinOps governance and billing controls page for a government digital services firm, built on synthetic billing data. It shows project budgets and alerts, a worked cost anomaly incident, approval workflow and guardrails with a RACI, contract billing and FAR cost allowability, and an invoice to usage to general ledger reconciliation, with Terraform and policy files to copy. Black and white layout with a mint headline band, bar charts and tables, like a cloud cost management report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0e0f0f);--ink:light-dark(#111111,#efefef);--mute:light-dark(#5f6368,#a3a7ab);
+ --line:light-dark(#e4e6e8,#2a2d2f);--card:light-dark(#ffffff,#161818);--mint:light-dark(#b8f5d0,#123d29);--mintink:light-dark(#0b3a22,#b8f5d0);
+ --track:light-dark(#f1f3f4,#202324);
+ --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);
+ --s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263);
+ --bad:light-dark(#c62828,#ff7a7a);--good:light-dark(#1b7f3a,#5fd38a);--warn:light-dark(#9a6200,#f2b84b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:6px 0 14px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px}
+h3{font-size:16px;margin:0 0 10px;font-family:Inter,sans-serif;font-weight:600}
+p{margin:0 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hero{background:var(--mint);color:var(--mintink);padding:28px 0 26px}
+.hero .lede{max-width:66ch;font-size:17px}
+.heroGrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center}
+.note{font-size:13px;color:var(--mute)}
+.hero .note{color:var(--mintink);opacity:.85}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:20px}
+.kpi{background:var(--bg);color:var(--ink);border-radius:10px;padding:14px 16px}
+.kpi .l{font-size:13px;color:var(--mute)}
+.kpi .v{font-size:30px;font-weight:700;line-height:1.1;margin:4px 0}
+.kpi .d{font-size:13px}
+.chartBox{background:var(--bg);color:var(--ink);border-radius:12px;padding:16px}
+.up{color:var(--bad)}.down{color:var(--good)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.links{display:flex;gap:18px;overflow-x:auto;padding:14px 0;font-size:14px;white-space:nowrap}
+.links a{color:var(--mute);text-decoration:none;flex:none}.links a:hover{color:var(--ink)}
+section{padding:34px 0 14px;border-bottom:1px solid var(--line)}
+section>.wrap>p.sub{max-width:75ch;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.rows{display:flex;flex-direction:column;gap:9px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 7.6em;gap:10px;align-items:center;font-size:14px}
+.row .t{position:relative;height:18px;background:var(--track);border-radius:4px}
+.row .f{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0}
+.row .bud{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums}
+.row .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stackbar{display:flex;height:34px;border-radius:6px;overflow:hidden;gap:2px;margin:6px 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--mute);font-size:12px;font-family:Inter,sans-serif}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.a{background:light-dark(#fde2e2,#4a1d1d);color:var(--bad)}.pill.e{background:light-dark(#e6f4ea,#173a24);color:var(--good)}
+.pill.w{background:light-dark(#fff1d6,#3d2c0b);color:var(--warn)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;counter-reset:s;margin:14px 0}
+.steps div{border-top:3px solid var(--ink);padding:10px 2px 0;font-size:14px}
+.steps b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:16px;margin-bottom:2px}
+.tier .v{font-family:"Space Grotesk",Inter,sans-serif;font-size:22px;font-weight:700}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tl li b{font-variant-numeric:tabular-nums}
+.big{font-family:"Space Grotesk",Inter,sans-serif;font-size:40px;font-weight:700;line-height:1}
+pre,.scroll{overflow-x:auto}
+pre{background:var(--track);border-radius:8px;padding:12px;font-size:13px;line-height:1.45;margin:6px 0 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+details{margin:8px 0;border-bottom:1px solid var(--line);padding-bottom:8px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;font-size:15px}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 14px;cursor:pointer}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+footer{padding:26px 0 44px;font-size:13px;color:var(--mute)}
+footer code{font-size:12px}
+@media(max-width:820px){.heroGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 6.4em}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(min-width:900px){.bar{position:sticky}}@media(max-width:899px){.bar{position:static}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div class="note">FinOps governance, controls and billing · real Nava programs and contract types, synthetic spend, invoices and ledger · November 2026</div>
+  <div class="heroGrid">
+   <div>
+    <h1>Next-day alerts would have caught November's idle GPU 25 days sooner, and every billed dollar now ties to the ledger</h1>
+    <p class="lede">Budgets, anomaly monitors and guardrails as code. An approval path that scales with risk. Cost pools that keep T&amp;M billing and FAR allowability clean. A three-way match of usage, invoices and the general ledger that found eight breaks before close.</p>
+   </div>
+   <div class="chartBox">
+    <h3>Shared non-prod EC2, daily cost</h3>
+    <svg id="inc" height="230" role="img" aria-label="Daily EC2 cost in the shared non-prod account, jumping from about 71 dollars to 235 dollars a day on November 6"></svg>
+    <div class="note" id="incNote"></div>
+   </div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+<nav class="bar"><div class="wrap links scroll">
+ <a href="#budgets">Budgets and alerts</a><a href="#anomalies">Anomalies and incident</a><a href="#governance">Approvals and guardrails</a><a href="#billing">Contract billing</a><a href="#recon">Reconciliation</a><a href="#config">Config files</a>
+</div></nav>
+
+<section id="budgets"><div class="wrap">
+ <h2>Four of ten budgets ran over; forecast alerts warned 9 to 25 days before the overrun</h2>
+ <p class="sub">Each project has a monthly budget with alerts at 50, 80, 100 and 120 percent of actual cost and at 100 percent of forecast. Recurring SaaS fees accrue evenly across the month so they don't trip alerts on day one. The same thresholds are set in AWS Budgets, Azure and GCP budgets, and in a FOCUS-based check for SaaS and AI spend, which has no native budget service.</p>
+ <div class="grid2">
+  <div class="card"><h3>November actual vs budget (line marks 100 %)</h3><div class="rows" id="budRows"></div></div>
+  <div class="card"><h3>Alerts that needed action in November</h3><div class="scroll"><table class="stack" id="alertTbl"></table></div>
+   <p class="note" id="alertNote"></p></div>
+ </div>
+</div></section>
+
+<section id="anomalies"><div class="wrap">
+ <h2>Detection time is the cost driver: 26 days without monitors, 1 day with them</h2>
+ <p class="sub">The anomaly rule from the Terraform (impact at least $100 a day and at least 40 percent above the trailing 14-day median, delivered the day after usage) was replayed against the synthetic billing data.</p>
+ <div class="card scroll"><table class="stack" id="btTbl"></table></div>
+ <div class="grid2">
+  <div class="card"><h3>Worked incident: idle GPU in shared non-prod</h3>
+   <ul class="tl" id="tl"></ul>
+   <p class="note">Excess cost is excluded from client billing as unreasonable (FAR 31.201-3). Full write-up: <code>incidents/FINOPS-INC-2026-12-001_va_gpu_instance.md</code>. People and times are invented.</p></div>
+  <div class="card"><h3>Investigation runbook</h3>
+   <ol id="runbook" style="padding-left:20px;margin:0"></ol>
+   <p class="note">Sev 1: $1,000 a day or more, a T&amp;M ceiling at risk, or suspected compromise; acknowledge within 1 hour. Sev 2: the monitor rule; acknowledge within 4 business hours.</p></div>
+ </div>
+</div></section>
+
+<section id="governance"><div class="wrap">
+ <h2>Most requests are pre-approved; review effort grows with dollars and contract exposure</h2>
+ <div class="steps">
+  <div><b>Request</b>5-minute intake: service, charge code, cost driver, client data, owner, end date</div>
+  <div><b>Auto-check</b>Catalog status, open charge code, ODC allowed on the order, OLM headroom</div>
+  <div><b>Review by tier</b>Engineering lead, FinOps or CFO</div>
+  <div><b>Provision</b>Tags, budget and forecast line created in Terraform</div>
+  <div><b>30-day check</b>Actual vs estimate feeds forecast accuracy</div>
+ </div>
+ <div class="grid3" id="tiers"></div>
+ <div class="grid2">
+  <div class="card"><h3>Guardrails</h3><div class="scroll"><table class="stack" id="grTbl"></table></div></div>
+  <div class="card"><h3>Service catalog</h3><div class="scroll"><table class="stack" id="catTbl"></table></div></div>
+ </div>
+ <div class="card"><h3>RACI</h3><p class="note">R responsible · A accountable · C consulted · I informed</p><div class="scroll"><table id="raciTbl"></table></div></div>
+</div></section>
+
+<section id="billing"><div class="wrap">
+ <h2 id="billH"></h2>
+ <p class="sub">The dashboard spreads shared tools and platform across projects so program leads see their full footprint. Billing can't: under FAR 31.202(a), a cost recovered through the overhead rate cannot also be charged directly to an order. So invoices carry only direct cost, priced at effective cost (commitments amortized, credits applied), never list price.</p>
+ <div class="card"><h3>November technology spend by cost pool</h3><div class="stackbar" id="poolBar"></div><div class="legend" id="poolLeg"></div></div>
+ <div class="grid2">
+  <div class="card"><h3>Management view vs billing view</h3><div class="scroll"><table class="stack" id="viewTbl"></table></div>
+   <p class="note">Billing hold: state contract and VA joint-venture terms aren't public, so they wait on Contracts. Exclusions are open anomalies judged unreasonable.</p></div>
+  <div class="card"><h3>FFP vs T&amp;M</h3>
+   <table class="stack"><thead><tr><th></th><th>T&amp;M order</th><th>FFP order</th></tr></thead><tbody>
+    <tr><td>Cloud and AI</td><td>Reimbursed as materials at actual cost. FAR 16.601(a) names computer usage charges; paid under 52.232-7.</td><td>Inside the fixed price; overruns cut margin.</td></tr>
+    <tr><td>FinOps delivers</td><td>Monthly ODC backup by order, account, service and resource</td><td>Direct job cost and estimate at completion</td></tr>
+    <tr><td>Waste</td><td>Excluded from the invoice</td><td>Reported against margin</td></tr>
+   </tbody></table>
+   <h3 style="margin-top:16px">GSA MAS order-level materials</h3>
+   <p style="font-size:14px">Cloud on the Blue Button and AB2D orders is order-level material under GSAM 552.238-115: capped at 33.33 percent of order value, with three quotes above the $350,000 simplified acquisition threshold unless the purchasing system is approved.</p>
+   <div id="olm"></div></div>
+ </div>
+ <div class="card"><h3>Allowability matrix</h3><div class="scroll"><table class="stack" id="allowTbl"></table></div></div>
+</div></section>
+
+<section id="recon"><div class="wrap">
+ <h2 id="recH"></h2>
+ <p class="sub">Each month, usage from the provider exports is matched to the vendor invoice and to what Accounting posted. Invoices and the general ledger are synthetic, with breaks planted on purpose. Adjusting entries clear them before any ODC is invoiced.</p>
+ <div class="card scroll"><table class="stack" id="recTbl"></table></div>
+ <div class="card"><h3>Breaks and how they were resolved</h3><div class="scroll"><table class="stack" id="brTbl"></table></div></div>
+</div></section>
+
+<section id="config"><div class="wrap">
+ <h2>Config as code</h2>
+ <p class="sub">Terraform, CloudFormation and policy JSON behind the controls above. GovCloud usage is billed through its linked commercial account, so AWS Budgets and anomaly monitors are deployed there. Account ids, emails and amounts are placeholders. The Terraform is format-checked but has not been planned against live accounts.</p>
+ <details><summary>iac/aws/budgets.tf</summary><button class="cp" type="button">Copy</button><pre><code># Budgets: one cost budget per project (tag filter), alerting at 50/80/100/120 % of actual
+# and 100 % of forecast. Amortized cost matches the dashboard&#x27;s EffectiveCost.
+
+resource &quot;aws_sns_topic&quot; &quot;finops_alerts&quot; {
+  name              = &quot;finops-budget-and-anomaly-alerts&quot;
+  kms_master_key_id = &quot;alias/aws/sns&quot;
+}
+
+data &quot;aws_iam_policy_document&quot; &quot;sns_publish&quot; {
+  statement {
+    actions   = [&quot;SNS:Publish&quot;]
+    resources = [aws_sns_topic.finops_alerts.arn]
+    principals {
+      type        = &quot;Service&quot;
+      identifiers = [&quot;budgets.amazonaws.com&quot;, &quot;costalerts.amazonaws.com&quot;]
+    }
+  }
+}
+
+resource &quot;aws_sns_topic_policy&quot; &quot;finops_alerts&quot; {
+  arn    = aws_sns_topic.finops_alerts.arn
+  policy = data.aws_iam_policy_document.sns_publish.json
+}
+
+resource &quot;aws_budgets_budget&quot; &quot;project&quot; {
+  for_each     = var.project_budgets
+  name         = &quot;project-${each.key}-monthly&quot;
+  budget_type  = &quot;COST&quot;
+  limit_amount = tostring(each.value.monthly_usd)
+  limit_unit   = &quot;USD&quot;
+  time_unit    = &quot;MONTHLY&quot;
+
+  cost_filter {
+    name   = &quot;TagKeyValue&quot;
+    values = [&quot;user:project$${each.key}&quot;]
+  }
+
+  cost_types {
+    use_amortized   = true  # commitments spread over covered usage
+    include_credit  = false # credits shown separately; they are passed through on billing
+    include_refund  = false
+    include_support = true
+    include_tax     = true
+  }
+
+  dynamic &quot;notification&quot; {
+    for_each = [50, 80, 100, 120]
+    content {
+      comparison_operator        = &quot;GREATER_THAN&quot;
+      threshold                  = notification.value
+      threshold_type             = &quot;PERCENTAGE&quot;
+      notification_type          = &quot;ACTUAL&quot;
+      subscriber_email_addresses = notification.value &gt;= 80 ? [each.value.owner_email, var.finops_email] : [each.value.owner_email]
+      subscriber_sns_topic_arns  = notification.value &gt;= 80 ? [aws_sns_topic.finops_alerts.arn] : []
+    }
+  }
+
+  notification {
+    comparison_operator        = &quot;GREATER_THAN&quot;
+    threshold                  = 100
+    threshold_type             = &quot;PERCENTAGE&quot;
+    notification_type          = &quot;FORECASTED&quot;
+    subscriber_email_addresses = [each.value.owner_email, var.finops_email]
+    subscriber_sns_topic_arns  = [aws_sns_topic.finops_alerts.arn]
+  }
+
+  tags = { project = each.key, pricing = each.value.pricing, managed_by = &quot;finops-terraform&quot; }
+}
+
+# Catch-all: spend with no project tag. Anything here is unbillable until attributed.
+resource &quot;aws_budgets_budget&quot; &quot;untagged&quot; {
+  name         = &quot;untagged-spend-monthly&quot;
+  budget_type  = &quot;COST&quot;
+  limit_amount = &quot;500&quot;
+  limit_unit   = &quot;USD&quot;
+  time_unit    = &quot;MONTHLY&quot;
+
+  cost_filter {
+    name   = &quot;TagKeyValue&quot;
+    values = [&quot;user:project$&quot;] # empty value = resources without the tag
+  }
+
+  notification {
+    comparison_operator       = &quot;GREATER_THAN&quot;
+    threshold                 = 100
+    threshold_type            = &quot;PERCENTAGE&quot;
+    notification_type         = &quot;ACTUAL&quot;
+    subscriber_sns_topic_arns = [aws_sns_topic.finops_alerts.arn]
+  }
+}
+</code></pre></details><details><summary>iac/aws/anomaly_detection.tf</summary><button class="cp" type="button">Copy</button><pre><code># Cost Anomaly Detection: one AWS-managed service monitor, one per linked account, and a
+# custom monitor per project cost-allocation tag. Alerts when impact &gt;= $100 AND &gt;= 40 %
+# (the same rule the backtest in controls/anomaly_detection_backtest.csv replays).
+
+resource &quot;aws_ce_anomaly_monitor&quot; &quot;services&quot; {
+  name              = &quot;all-services&quot;
+  monitor_type      = &quot;DIMENSIONAL&quot;
+  monitor_dimension = &quot;SERVICE&quot;
+}
+
+resource &quot;aws_ce_anomaly_monitor&quot; &quot;linked_accounts&quot; {
+  name              = &quot;linked-accounts&quot;
+  monitor_type      = &quot;DIMENSIONAL&quot;
+  monitor_dimension = &quot;LINKED_ACCOUNT&quot;
+}
+
+resource &quot;aws_ce_anomaly_monitor&quot; &quot;project_tag&quot; {
+  for_each     = var.project_budgets
+  name         = &quot;project-${each.key}&quot;
+  monitor_type = &quot;CUSTOM&quot;
+  monitor_specification = jsonencode({
+    Tags = { Key = &quot;project&quot;, Values = [each.key], MatchOptions = [&quot;EQUALS&quot;] }
+  })
+}
+
+# Daily digest to FinOps by email
+resource &quot;aws_ce_anomaly_subscription&quot; &quot;daily_digest&quot; {
+  name      = &quot;finops-daily-digest&quot;
+  frequency = &quot;DAILY&quot;
+  monitor_arn_list = concat(
+    [aws_ce_anomaly_monitor.services.arn, aws_ce_anomaly_monitor.linked_accounts.arn],
+    [for m in aws_ce_anomaly_monitor.project_tag : m.arn]
+  )
+  subscriber {
+    type    = &quot;EMAIL&quot;
+    address = var.finops_email
+  }
+  threshold_expression {
+    dimension {
+      key           = &quot;ANOMALY_TOTAL_IMPACT_ABSOLUTE&quot;
+      match_options = [&quot;GREATER_THAN_OR_EQUAL&quot;]
+      values        = [&quot;100&quot;]
+    }
+  }
+}
+
+# Immediate alerts to SNS (-&gt; AWS Chatbot / Slack #finops-alerts, and the ticket webhook)
+resource &quot;aws_ce_anomaly_subscription&quot; &quot;immediate&quot; {
+  name      = &quot;finops-immediate&quot;
+  frequency = &quot;IMMEDIATE&quot;
+  monitor_arn_list = concat(
+    [aws_ce_anomaly_monitor.services.arn, aws_ce_anomaly_monitor.linked_accounts.arn],
+    [for m in aws_ce_anomaly_monitor.project_tag : m.arn]
+  )
+  subscriber {
+    type    = &quot;SNS&quot;
+    address = aws_sns_topic.finops_alerts.arn
+  }
+  threshold_expression {
+    and {
+      dimension {
+        key           = &quot;ANOMALY_TOTAL_IMPACT_ABSOLUTE&quot;
+        match_options = [&quot;GREATER_THAN_OR_EQUAL&quot;]
+        values        = [&quot;100&quot;]
+      }
+    }
+    and {
+      dimension {
+        key           = &quot;ANOMALY_TOTAL_IMPACT_PERCENTAGE&quot;
+        match_options = [&quot;GREATER_THAN_OR_EQUAL&quot;]
+        values        = [&quot;40&quot;]
+      }
+    }
+  }
+  depends_on = [aws_sns_topic_policy.finops_alerts]
+}
+</code></pre></details><details><summary>iac/aws/budget_actions.tf</summary><button class="cp" type="button">Copy</button><pre><code># Budget action: at 120 % of the non-prod budget, attach a deny-new-compute SCP to the
+# non-prod OU. Requires approval (manual) so a human confirms before delivery is affected.
+
+resource &quot;aws_budgets_budget&quot; &quot;nonprod&quot; {
+  name         = &quot;nonprod-shared-monthly&quot;
+  budget_type  = &quot;COST&quot;
+  limit_amount = &quot;12000&quot;
+  limit_unit   = &quot;USD&quot;
+  time_unit    = &quot;MONTHLY&quot;
+  cost_filter {
+    name   = &quot;LinkedAccount&quot;
+    values = [&quot;210000000003&quot;] # nonprod-shared (synthetic)
+  }
+}
+
+resource &quot;aws_organizations_policy&quot; &quot;nonprod_freeze&quot; {
+  name    = &quot;finops-nonprod-freeze&quot;
+  type    = &quot;SERVICE_CONTROL_POLICY&quot;
+  content = file(&quot;${path.module}/policies/scp_nonprod_freeze.json&quot;)
+}
+
+data &quot;aws_iam_policy_document&quot; &quot;budgets_assume&quot; {
+  statement {
+    actions = [&quot;sts:AssumeRole&quot;]
+    principals {
+      type        = &quot;Service&quot;
+      identifiers = [&quot;budgets.amazonaws.com&quot;]
+    }
+  }
+}
+
+resource &quot;aws_iam_role&quot; &quot;budget_action&quot; {
+  name               = &quot;finops-budget-action&quot;
+  assume_role_policy = data.aws_iam_policy_document.budgets_assume.json
+}
+
+resource &quot;aws_iam_role_policy_attachment&quot; &quot;budget_action&quot; {
+  role       = aws_iam_role.budget_action.name
+  policy_arn = &quot;arn:aws:iam::aws:policy/aws-service-role/AWSBudgetsActionsRolePolicyForResourceAdministrationWithSSM&quot;
+}
+
+resource &quot;aws_budgets_budget_action&quot; &quot;nonprod_freeze&quot; {
+  budget_name        = aws_budgets_budget.nonprod.name
+  action_type        = &quot;APPLY_SCP_POLICY&quot;
+  approval_model     = &quot;MANUAL&quot;
+  notification_type  = &quot;ACTUAL&quot;
+  execution_role_arn = aws_iam_role.budget_action.arn
+
+  action_threshold {
+    action_threshold_type  = &quot;PERCENTAGE&quot;
+    action_threshold_value = 120
+  }
+
+  definition {
+    scp_action_definition {
+      policy_id  = aws_organizations_policy.nonprod_freeze.id
+      target_ids = [var.nonprod_ou_id]
+    }
+  }
+
+  subscriber {
+    address           = var.finops_email
+    subscription_type = &quot;EMAIL&quot;
+  }
+}
+</code></pre></details><details><summary>iac/aws/policies/scp_cost_guardrails.json</summary><button class="cp" type="button">Copy</button><pre><code>{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {
+      &quot;Sid&quot;: &quot;DenyUntaggedCompute&quot;,
+      &quot;Effect&quot;: &quot;Deny&quot;,
+      &quot;Action&quot;: [&quot;ec2:RunInstances&quot;, &quot;ec2:CreateVolume&quot;, &quot;rds:CreateDBInstance&quot;, &quot;eks:CreateCluster&quot;, &quot;sagemaker:CreateTrainingJob&quot;],
+      &quot;Resource&quot;: [&quot;arn:aws-us-gov:ec2:*:*:instance/*&quot;, &quot;arn:aws-us-gov:ec2:*:*:volume/*&quot;, &quot;arn:aws-us-gov:rds:*:*:db:*&quot;, &quot;arn:aws-us-gov:eks:*:*:cluster/*&quot;, &quot;arn:aws-us-gov:sagemaker:*:*:training-job/*&quot;],
+      &quot;Condition&quot;: { &quot;Null&quot;: { &quot;aws:RequestTag/project&quot;: &quot;true&quot; } }
+    },
+    {
+      &quot;Sid&quot;: &quot;DenyUntaggedComputeEnv&quot;,
+      &quot;Effect&quot;: &quot;Deny&quot;,
+      &quot;Action&quot;: [&quot;ec2:RunInstances&quot;, &quot;rds:CreateDBInstance&quot;, &quot;eks:CreateCluster&quot;],
+      &quot;Resource&quot;: [&quot;arn:aws-us-gov:ec2:*:*:instance/*&quot;, &quot;arn:aws-us-gov:rds:*:*:db:*&quot;, &quot;arn:aws-us-gov:eks:*:*:cluster/*&quot;],
+      &quot;Condition&quot;: { &quot;Null&quot;: { &quot;aws:RequestTag/env&quot;: &quot;true&quot; } }
+    },
+    {
+      &quot;Sid&quot;: &quot;DenyGpuOutsideApprovedAccounts&quot;,
+      &quot;Effect&quot;: &quot;Deny&quot;,
+      &quot;Action&quot;: &quot;ec2:RunInstances&quot;,
+      &quot;Resource&quot;: &quot;arn:aws-us-gov:ec2:*:*:instance/*&quot;,
+      &quot;Condition&quot;: {
+        &quot;StringLike&quot;: { &quot;ec2:InstanceType&quot;: [&quot;p*&quot;, &quot;g*&quot;, &quot;trn*&quot;, &quot;inf*&quot;] },
+        &quot;StringNotEquals&quot;: { &quot;aws:PrincipalTag/gpu-approved&quot;: &quot;true&quot; }
+      }
+    },
+    {
+      &quot;Sid&quot;: &quot;DenyLargeInstancesInNonProd&quot;,
+      &quot;Effect&quot;: &quot;Deny&quot;,
+      &quot;Action&quot;: &quot;ec2:RunInstances&quot;,
+      &quot;Resource&quot;: &quot;arn:aws-us-gov:ec2:*:*:instance/*&quot;,
+      &quot;Condition&quot;: {
+        &quot;StringLike&quot;: { &quot;ec2:InstanceType&quot;: [&quot;*.12xlarge&quot;, &quot;*.16xlarge&quot;, &quot;*.24xlarge&quot;, &quot;*.metal*&quot;] },
+        &quot;StringEquals&quot;: { &quot;aws:RequestTag/env&quot;: [&quot;dev&quot;, &quot;staging&quot;] }
+      }
+    },
+    {
+      &quot;Sid&quot;: &quot;DenyUnapprovedBedrockModels&quot;,
+      &quot;Effect&quot;: &quot;Deny&quot;,
+      &quot;Action&quot;: [&quot;bedrock:InvokeModel&quot;, &quot;bedrock:InvokeModelWithResponseStream&quot;, &quot;bedrock:Converse&quot;, &quot;bedrock:ConverseStream&quot;],
+      &quot;NotResource&quot;: [
+        &quot;arn:aws-us-gov:bedrock:*::foundation-model/anthropic.claude-*&quot;,
+        &quot;arn:aws-us-gov:bedrock:*:*:inference-profile/*&quot;,
+        &quot;arn:aws-us-gov:bedrock:*:*:application-inference-profile/*&quot;
+      ]
+    },
+    {
+      &quot;Sid&quot;: &quot;DenyCommitmentPurchasesOutsideFinOps&quot;,
+      &quot;Effect&quot;: &quot;Deny&quot;,
+      &quot;Action&quot;: [&quot;savingsplans:CreateSavingsPlan&quot;, &quot;ec2:PurchaseReservedInstancesOffering&quot;, &quot;rds:PurchaseReservedDBInstancesOffering&quot;, &quot;aws-marketplace:Subscribe&quot;],
+      &quot;Resource&quot;: &quot;*&quot;,
+      &quot;Condition&quot;: { &quot;StringNotLike&quot;: { &quot;aws:PrincipalArn&quot;: &quot;arn:aws-us-gov:iam::*:role/finops-commitments&quot; } }
+    },
+    {
+      &quot;Sid&quot;: &quot;DenyUnapprovedRegions&quot;,
+      &quot;Effect&quot;: &quot;Deny&quot;,
+      &quot;NotAction&quot;: [&quot;iam:*&quot;, &quot;organizations:*&quot;, &quot;sts:*&quot;, &quot;support:*&quot;, &quot;budgets:*&quot;, &quot;ce:*&quot;, &quot;cur:*&quot;],
+      &quot;Resource&quot;: &quot;*&quot;,
+      &quot;Condition&quot;: { &quot;StringNotEquals&quot;: { &quot;aws:RequestedRegion&quot;: [&quot;us-gov-west-1&quot;, &quot;us-gov-east-1&quot;] } }
+    }
+  ]
+}
+</code></pre></details><details><summary>iac/aws/policies/tag_policy.json</summary><button class="cp" type="button">Copy</button><pre><code>{
+  &quot;tags&quot;: {
+    &quot;project&quot;: {
+      &quot;tag_key&quot;: { &quot;@@assign&quot;: &quot;project&quot; },
+      &quot;tag_value&quot;: { &quot;@@assign&quot;: [&quot;va-claims-ai&quot;, &quot;cms-bfd&quot;, &quot;cms-ab2d&quot;, &quot;cms-dmod&quot;, &quot;hhs-grants&quot;, &quot;shared-platform&quot;, &quot;nava-labs&quot;, &quot;corporate&quot;] },
+      &quot;enforced_for&quot;: { &quot;@@assign&quot;: [&quot;ec2:instance&quot;, &quot;ec2:volume&quot;, &quot;ec2:snapshot&quot;, &quot;rds:db&quot;, &quot;s3:bucket&quot;, &quot;eks:cluster&quot;, &quot;lambda:function&quot;, &quot;bedrock:*&quot;] }
+    },
+    &quot;env&quot;: {
+      &quot;tag_key&quot;: { &quot;@@assign&quot;: &quot;env&quot; },
+      &quot;tag_value&quot;: { &quot;@@assign&quot;: [&quot;prod&quot;, &quot;staging&quot;, &quot;dev&quot;, &quot;shared&quot;] },
+      &quot;enforced_for&quot;: { &quot;@@assign&quot;: [&quot;ec2:instance&quot;, &quot;ec2:volume&quot;, &quot;rds:db&quot;, &quot;s3:bucket&quot;, &quot;eks:cluster&quot;] }
+    },
+    &quot;team&quot;: {
+      &quot;tag_key&quot;: { &quot;@@assign&quot;: &quot;team&quot; },
+      &quot;tag_value&quot;: { &quot;@@assign&quot;: [&quot;ai-platform&quot;, &quot;cms-delivery&quot;, &quot;civic-grants&quot;, &quot;platform-eng&quot;, &quot;nava-labs&quot;, &quot;corporate&quot;] }
+    },
+    &quot;charge-code&quot;: {
+      &quot;tag_key&quot;: { &quot;@@assign&quot;: &quot;charge-code&quot; }
+    }
+  }
+}
+</code></pre></details><details><summary>iac/aws/cloudformation/anomaly_detection.yaml</summary><button class="cp" type="button">Copy</button><pre><code>AWSTemplateFormatVersion: &quot;2010-09-09&quot;
+Description: &gt;
+  FinOps cost anomaly detection (CloudFormation alternative to anomaly_detection.tf).
+  Deploy in the payer account that owns GovCloud billing. SYNTHETIC values.
+Parameters:
+  FinOpsEmail:
+    Type: String
+    Default: finops-alerts@example.com
+Resources:
+  AlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: finops-anomaly-alerts
+  AlertTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics: [!Ref AlertTopic]
+      PolicyDocument:
+        Version: &quot;2012-10-17&quot;
+        Statement:
+          - Effect: Allow
+            Principal: { Service: costalerts.amazonaws.com }
+            Action: SNS:Publish
+            Resource: !Ref AlertTopic
+  ServiceMonitor:
+    Type: AWS::CE::AnomalyMonitor
+    Properties:
+      MonitorName: all-services
+      MonitorType: DIMENSIONAL
+      MonitorDimension: SERVICE
+  VaClaimsMonitor:
+    Type: AWS::CE::AnomalyMonitor
+    Properties:
+      MonitorName: project-va-claims-ai
+      MonitorType: CUSTOM
+      MonitorSpecification: &#x27;{&quot;Tags&quot;:{&quot;Key&quot;:&quot;project&quot;,&quot;Values&quot;:[&quot;va-claims-ai&quot;],&quot;MatchOptions&quot;:[&quot;EQUALS&quot;]}}&#x27;
+  ImmediateSubscription:
+    Type: AWS::CE::AnomalySubscription
+    DependsOn: AlertTopicPolicy
+    Properties:
+      SubscriptionName: finops-immediate
+      Frequency: IMMEDIATE
+      MonitorArnList: [!Ref ServiceMonitor, !Ref VaClaimsMonitor]
+      Subscribers:
+        - Type: SNS
+          Address: !Ref AlertTopic
+      ThresholdExpression: &gt;-
+        {&quot;And&quot;:[{&quot;Dimensions&quot;:{&quot;Key&quot;:&quot;ANOMALY_TOTAL_IMPACT_ABSOLUTE&quot;,&quot;MatchOptions&quot;:[&quot;GREATER_THAN_OR_EQUAL&quot;],&quot;Values&quot;:[&quot;100&quot;]}},
+                {&quot;Dimensions&quot;:{&quot;Key&quot;:&quot;ANOMALY_TOTAL_IMPACT_PERCENTAGE&quot;,&quot;MatchOptions&quot;:[&quot;GREATER_THAN_OR_EQUAL&quot;],&quot;Values&quot;:[&quot;40&quot;]}}]}
+  DailyDigest:
+    Type: AWS::CE::AnomalySubscription
+    Properties:
+      SubscriptionName: finops-daily-digest
+      Frequency: DAILY
+      MonitorArnList: [!Ref ServiceMonitor, !Ref VaClaimsMonitor]
+      Subscribers:
+        - Type: EMAIL
+          Address: !Ref FinOpsEmail
+      ThresholdExpression: &#x27;{&quot;Dimensions&quot;:{&quot;Key&quot;:&quot;ANOMALY_TOTAL_IMPACT_ABSOLUTE&quot;,&quot;MatchOptions&quot;:[&quot;GREATER_THAN_OR_EQUAL&quot;],&quot;Values&quot;:[&quot;100&quot;]}}&#x27;
+</code></pre></details><details><summary>iac/azure/budgets.tf</summary><button class="cp" type="button">Copy</button><pre><code># Azure Government budgets per state subscription (SYNTHETIC subscription ids from
+# reference/account_map.csv). Cost Management budgets evaluate ~daily; alerts go to an
+# action group that emails FinOps and posts to the alert webhook.
+
+terraform {
+  required_providers {
+    azurerm = { source = &quot;hashicorp/azurerm&quot;, version = &quot;~&gt; 4.10&quot; }
+  }
+}
+
+provider &quot;azurerm&quot; {
+  features {}
+  environment = &quot;usgovernment&quot;
+}
+
+variable &quot;finops_email&quot; { default = &quot;finops-alerts@example.com&quot; }
+
+locals {
+  # Monthly budget per subscription. Project budgets from reference/budgets.csv split prod/non-prod 70/30.
+  subscriptions = {
+    &quot;IL-UI-Prod&quot;      = { id = &quot;6f1c2a10-0000-4000-8000-00000000a001&quot;, amount = 13650, owner = &quot;il-ui-lead@example.com&quot; }
+    &quot;IL-UI-NonProd&quot;   = { id = &quot;6f1c2a10-0000-4000-8000-00000000a002&quot;, amount = 5850, owner = &quot;il-ui-lead@example.com&quot; }
+    &quot;MA-PFML-Prod&quot;    = { id = &quot;6f1c2a10-0000-4000-8000-00000000b001&quot;, amount = 8750, owner = &quot;ma-pfml-lead@example.com&quot; }
+    &quot;MA-PFML-NonProd&quot; = { id = &quot;6f1c2a10-0000-4000-8000-00000000b002&quot;, amount = 3750, owner = &quot;ma-pfml-lead@example.com&quot; }
+  }
+}
+
+resource &quot;azurerm_resource_group&quot; &quot;finops&quot; {
+  name     = &quot;rg-finops-governance&quot;
+  location = &quot;usgovvirginia&quot;
+}
+
+resource &quot;azurerm_monitor_action_group&quot; &quot;finops&quot; {
+  name                = &quot;ag-finops-alerts&quot;
+  resource_group_name = azurerm_resource_group.finops.name
+  short_name          = &quot;finops&quot;
+  email_receiver {
+    name          = &quot;finops&quot;
+    email_address = var.finops_email
+  }
+  webhook_receiver {
+    name        = &quot;ticketing&quot;
+    service_uri = &quot;https://alerts.example.com/finops&quot; # placeholder
+  }
+}
+
+resource &quot;azurerm_consumption_budget_subscription&quot; &quot;sub&quot; {
+  for_each        = local.subscriptions
+  name            = &quot;budget-${lower(each.key)}&quot;
+  subscription_id = &quot;/subscriptions/${each.value.id}&quot;
+  amount          = each.value.amount
+  time_grain      = &quot;Monthly&quot;
+
+  time_period {
+    start_date = &quot;2026-12-01T00:00:00Z&quot;
+  }
+
+  dynamic &quot;notification&quot; {
+    for_each = { &quot;50&quot; = &quot;Actual&quot;, &quot;80&quot; = &quot;Actual&quot;, &quot;100&quot; = &quot;Actual&quot;, &quot;120&quot; = &quot;Actual&quot; }
+    content {
+      enabled        = true
+      threshold      = tonumber(notification.key)
+      operator       = &quot;GreaterThan&quot;
+      threshold_type = notification.value
+      contact_emails = tonumber(notification.key) &gt;= 80 ? [each.value.owner, var.finops_email] : [each.value.owner]
+      contact_groups = tonumber(notification.key) &gt;= 80 ? [azurerm_monitor_action_group.finops.id] : []
+    }
+  }
+
+  notification {
+    enabled        = true
+    threshold      = 100
+    operator       = &quot;GreaterThan&quot;
+    threshold_type = &quot;Forecasted&quot;
+    contact_emails = [each.value.owner, var.finops_email]
+    contact_groups = [azurerm_monitor_action_group.finops.id]
+  }
+}
+
+# Cost anomaly alerts are configured per subscription as a scheduled action of kind
+# InsightAlert (Cost Management &gt; Cost alerts &gt; Anomaly alert). The azapi provider can manage it:
+#   type = &quot;Microsoft.CostManagement/scheduledActions@2023-11-01&quot;, kind = &quot;InsightAlert&quot;,
+#   properties.viewId = &quot;.../providers/Microsoft.CostManagement/views/ms:DailyAnomalyByResourceGroup&quot;
+# Confirm availability in Azure Government before relying on it; the FOCUS-based detector in
+# scripts/05 covers the gap.
+</code></pre></details><details><summary>iac/azure/policy.tf</summary><button class="cp" type="button">Copy</button><pre><code># Azure Policy guardrails, assigned at the management group that holds the state subscriptions.
+
+variable &quot;mg_id&quot; { default = &quot;/providers/Microsoft.Management/managementGroups/mg-state-delivery&quot; }
+
+# Built-in: Require a tag on resource groups (Project, Env, Team)
+resource &quot;azurerm_management_group_policy_assignment&quot; &quot;require_rg_tags&quot; {
+  for_each             = toset([&quot;Project&quot;, &quot;Env&quot;, &quot;Team&quot;])
+  name                 = &quot;req-rg-tag-${lower(each.key)}&quot;
+  management_group_id  = var.mg_id
+  policy_definition_id = &quot;/providers/Microsoft.Authorization/policyDefinitions/96670d01-0a4d-4649-9c89-2d3abc0a5025&quot;
+  parameters           = jsonencode({ tagName = { value = each.key } })
+}
+
+# Built-in: Inherit a tag from the resource group if missing (modify effect, needs identity)
+resource &quot;azurerm_management_group_policy_assignment&quot; &quot;inherit_tags&quot; {
+  for_each             = toset([&quot;Project&quot;, &quot;Env&quot;, &quot;Team&quot;])
+  name                 = &quot;inherit-tag-${lower(each.key)}&quot;
+  management_group_id  = var.mg_id
+  location             = &quot;usgovvirginia&quot;
+  policy_definition_id = &quot;/providers/Microsoft.Authorization/policyDefinitions/ea3f2387-9b95-492a-a190-fcdc54f7b070&quot;
+  parameters           = jsonencode({ tagName = { value = each.key } })
+  identity { type = &quot;SystemAssigned&quot; }
+}
+
+# Custom: Log Analytics workspaces in non-prod must have a daily ingestion cap (IL debug-logging incident)
+resource &quot;azurerm_policy_definition&quot; &quot;la_daily_cap&quot; {
+  name                = &quot;finops-la-daily-cap-nonprod&quot;
+  policy_type         = &quot;Custom&quot;
+  mode                = &quot;Indexed&quot;
+  display_name        = &quot;Non-prod Log Analytics workspaces must set a daily cap&quot;
+  management_group_id = var.mg_id
+  policy_rule         = file(&quot;${path.module}/policy_la_daily_cap.json&quot;)
+}
+
+resource &quot;azurerm_management_group_policy_assignment&quot; &quot;la_daily_cap&quot; {
+  name                 = &quot;la-daily-cap-nonprod&quot;
+  management_group_id  = var.mg_id
+  policy_definition_id = azurerm_policy_definition.la_daily_cap.id
+}
+
+# Built-in: Allowed virtual machine size SKUs (blocks GPU sizes outside approved subscriptions)
+resource &quot;azurerm_management_group_policy_assignment&quot; &quot;allowed_vm_skus&quot; {
+  name                 = &quot;allowed-vm-skus&quot;
+  management_group_id  = var.mg_id
+  policy_definition_id = &quot;/providers/Microsoft.Authorization/policyDefinitions/cccc23c7-8427-4f53-ad12-b6a63eb452b3&quot;
+  parameters = jsonencode({ listOfAllowedSKUs = { value = [
+    &quot;Standard_B2s&quot;, &quot;Standard_B4ms&quot;, &quot;Standard_D2s_v5&quot;, &quot;Standard_D4s_v5&quot;, &quot;Standard_D8s_v5&quot;,
+    &quot;Standard_E4s_v5&quot;, &quot;Standard_E8s_v5&quot;, &quot;Standard_F4s_v2&quot;
+  ] } })
+}
+</code></pre></details><details><summary>iac/azure/policy_la_daily_cap.json</summary><button class="cp" type="button">Copy</button><pre><code>{
+  &quot;if&quot;: {
+    &quot;allOf&quot;: [
+      { &quot;field&quot;: &quot;type&quot;, &quot;equals&quot;: &quot;Microsoft.OperationalInsights/workspaces&quot; },
+      { &quot;field&quot;: &quot;tags[&#x27;Env&#x27;]&quot;, &quot;in&quot;: [&quot;dev&quot;, &quot;staging&quot;, &quot;nonprod&quot;] },
+      { &quot;anyOf&quot;: [
+        { &quot;field&quot;: &quot;Microsoft.OperationalInsights/workspaces/workspaceCapping.dailyQuotaGb&quot;, &quot;exists&quot;: &quot;false&quot; },
+        { &quot;field&quot;: &quot;Microsoft.OperationalInsights/workspaces/workspaceCapping.dailyQuotaGb&quot;, &quot;equals&quot;: -1 },
+        { &quot;field&quot;: &quot;Microsoft.OperationalInsights/workspaces/workspaceCapping.dailyQuotaGb&quot;, &quot;greater&quot;: 5 }
+      ] }
+    ]
+  },
+  &quot;then&quot;: { &quot;effect&quot;: &quot;deny&quot; }
+}
+</code></pre></details><details><summary>iac/gcp/budget.tf</summary><button class="cp" type="button">Copy</button><pre><code># GCP budgets for Nava Labs IR&amp;D projects (SYNTHETIC billing account id).
+# Budgets alert only; the Pub/Sub topic lets a Cloud Function cap the sandbox project
+# (disable billing) at 120 %, which is acceptable for a sandbox and never for production.
+
+terraform {
+  required_providers {
+    google = { source = &quot;hashicorp/google&quot;, version = &quot;~&gt; 6.10&quot; }
+  }
+}
+
+variable &quot;billing_account&quot; { default = &quot;01ABCD-234EFG-56HIJK&quot; }
+
+resource &quot;google_pubsub_topic&quot; &quot;budget_events&quot; {
+  name    = &quot;finops-budget-events&quot;
+  project = &quot;nava-labs-genai&quot;
+}
+
+resource &quot;google_billing_budget&quot; &quot;labs&quot; {
+  for_each        = { &quot;nava-labs-genai&quot; = 4500, &quot;nava-labs-sandbox&quot; = 1500 }
+  billing_account = var.billing_account
+  display_name    = &quot;budget-${each.key}&quot;
+
+  budget_filter {
+    projects               = [&quot;projects/${each.key}&quot;]
+    credit_types_treatment = &quot;INCLUDE_ALL_CREDITS&quot;
+    calendar_period        = &quot;MONTH&quot;
+  }
+
+  amount {
+    specified_amount {
+      currency_code = &quot;USD&quot;
+      units         = tostring(each.value)
+    }
+  }
+
+  threshold_rules { threshold_percent = 0.5 }
+  threshold_rules { threshold_percent = 0.8 }
+  threshold_rules { threshold_percent = 1.0 }
+  threshold_rules {
+    threshold_percent = 1.0
+    spend_basis       = &quot;FORECASTED_SPEND&quot;
+  }
+  threshold_rules { threshold_percent = 1.2 }
+
+  all_updates_rule {
+    pubsub_topic                     = google_pubsub_topic.budget_events.id
+    disable_default_iam_recipients   = false
+    monitoring_notification_channels = []
+  }
+}
+</code></pre></details>
+</div></section>
+
+<footer><div class="wrap">
+ <p>Programs, award ids, contract vehicles and pricing types are public USAspending data. Spend, budgets, invoices, ledger entries, incidents and people are synthetic, built for a FinOps portfolio. FAR and GSAM references are a practitioner's reading, not legal advice; confirm treatment with Contracts and Accounting.</p>
+ <p>Files: <code>finops/governance/</code> (iac, controls, runbooks, incidents, process, billing, reconciliation, governance_workbook.xlsx). Rebuild: <code>python3 governance/scripts/05_governance_controls.py . 2026-11</code> then <code>06_build_page.py .</code></p>
+</div></footer>
+
+<script>
+{
+const D={"month": "2026-11", "total": 138314.5, "budget": [{"project": "va-claims-ai", "budget_usd": 13000, "actual_usd": 17096.16, "pct_of_budget": 131.5, "pricing_type": "Not public", "highest_alert": 120}, {"project": "cms-bfd", "budget_usd": 27500, "actual_usd": 26715.11, "pct_of_budget": 97.1, "pricing_type": "T&M", "highest_alert": 80}, {"project": "cms-ab2d", "budget_usd": 25500, "actual_usd": 21225.4, "pct_of_budget": 83.2, "pricing_type": "T&M", "highest_alert": 80}, {"project": "cms-dmod", "budget_usd": 16500, "actual_usd": 16949.18, "pct_of_budget": 102.7, "pricing_type": "FFP", "highest_alert": 100}, {"project": "hhs-grants", "budget_usd": 9500, "actual_usd": 9140.99, "pct_of_budget": 96.2, "pricing_type": "FFP", "highest_alert": 80}, {"project": "il-ui-portal", "budget_usd": 19500, "actual_usd": 20488.69, "pct_of_budget": 105.1, "pricing_type": "Not public", "highest_alert": 100}, {"project": "ma-pfml", "budget_usd": 12500, "actual_usd": 11036.56, "pct_of_budget": 88.3, "pricing_type": "Not public", "highest_alert": 80}, {"project": "nava-labs", "budget_usd": 6000, "actual_usd": 6551.32, "pct_of_budget": 109.2, "pricing_type": NaN, "highest_alert": 100}, {"project": "shared-platform", "budget_usd": 2800, "actual_usd": 2728.06, "pct_of_budget": 97.4, "pricing_type": NaN, "highest_alert": 80}, {"project": "corporate", "budget_usd": 2800, "actual_usd": 2753.1, "pct_of_budget": 98.3, "pricing_type": NaN, "highest_alert": 80}], "alerts": [{"month": "2026-11", "project": "cms-dmod", "alert_date": "2026-11-05", "alert_type": "FORECASTED", "threshold_pct": 100, "budget_usd": 16500, "value_usd": 17252.31, "routed_to": "Program director + FinOps + Finance BP"}, {"month": "2026-11", "project": "nava-labs", "alert_date": "2026-11-05", "alert_type": "FORECASTED", "threshold_pct": 100, "budget_usd": 6000, "value_usd": 6265.01, "routed_to": "Program director + FinOps + Finance BP"}, {"month": "2026-11", "project": "va-claims-ai", "alert_date": "2026-11-11", "alert_type": "FORECASTED", "threshold_pct": 100, "budget_usd": 13000, "value_usd": 13654.91, "routed_to": "Program director + FinOps + Finance BP"}, {"month": "2026-11", "project": "va-claims-ai", "alert_date": "2026-11-14", "alert_type": "ACTUAL", "threshold_pct": 50, "budget_usd": 13000, "value_usd": 6904.11, "routed_to": "Project lead (email)"}, {"month": "2026-11", "project": "nava-labs", "alert_date": "2026-11-14", "alert_type": "ACTUAL", "threshold_pct": 50, "budget_usd": 6000, "value_usd": 3025.74, "routed_to": "Project lead (email)"}, {"month": "2026-11", "project": "cms-dmod", "alert_date": "2026-11-15", "alert_type": "ACTUAL", "threshold_pct": 50, "budget_usd": 16500, "value_usd": 8385.91, "routed_to": "Project lead (email)"}, {"month": "2026-11", "project": "cms-bfd", "alert_date": "2026-11-16", "alert_type": "ACTUAL", "threshold_pct": 50, "budget_usd": 27500, "value_usd": 14203.42, "routed_to": "Project lead (email)"}, {"month": "2026-11", "project": "shared-platform", "alert_date": "2026-11-16", "alert_type": "ACTUAL", "threshold_pct": 50, "budget_usd": 2800, "value_usd": 1449.11, "routed_to": "Project lead (email)"}, {"month": "2026-11", "project": "hhs-grants", "alert_date": "2026-11-16", "alert_type": "ACTUAL", "threshold_pct": 50, "budget_usd": 9500, "value_usd": 4864.73, "routed_to": "Project lead (email)"}, {"month": "2026-11", "project": "corporate", "alert_date": "2026-11-16", "alert_type": "ACTUAL", "threshold_pct": 50, "budget_usd": 2800, "value_usd": 1465.98, "routed_to": "Project lead (email)"}, {"month": "2026-11", "project": "il-ui-portal", "alert_date": "2026-11-16", "alert_type": "ACTUAL", "threshold_pct": 50, "budget_usd": 19500, "value_usd": 10137.5, "routed_to": "Project lead (email)"}, {"month": "2026-11", "project": "ma-pfml", "alert_date": "2026-11-17", "alert_type": "ACTUAL", "threshold_pct": 50, "budget_usd": 12500, "value_usd": 6252.26, "routed_to": "Project lead (email)"}, {"month": "2026-11", "project": "cms-ab2d", "alert_date": "2026-11-19", "alert_type": "ACTUAL", "threshold_pct": 50, "budget_usd": 25500, "value_usd": 13477.52, "routed_to": "Project lead (email)"}, {"month": "2026-11", "project": "va-claims-ai", "alert_date": "2026-11-20", "alert_type": "ACTUAL", "threshold_pct": 80, "budget_usd": 13000, "value_usd": 10873.2, "routed_to": "Project lead + FinOps (Slack #finops-alerts)"}, {"month": "2026-11", "project": "il-ui-portal", "alert_date": "2026-11-20", "alert_type": "FORECASTED", "threshold_pct": 100, "budget_usd": 19500, "value_usd": 19597.56, "routed_to": "Program director + FinOps + Finance BP"}, {"month": "2026-11", "project": "nava-labs", "alert_date": "2026-11-23", "alert_type": "ACTUAL", "threshold_pct": 80, "budget_usd": 6000, "value_usd": 4940.9, "routed_to": "Project lead + FinOps (Slack #finops-alerts)"}, {"month": "2026-11", "project": "il-ui-portal", "alert_date": "2026-11-24", "alert_type": "ACTUAL", "threshold_pct": 80, "budget_usd": 19500, "value_usd": 16039.8, "routed_to": "Project lead + FinOps (Slack #finops-alerts)"}, {"month": "2026-11", "project": "va-claims-ai", "alert_date": "2026-11-24", "alert_type": "ACTUAL", "threshold_pct": 100, "budget_usd": 13000, "value_usd": 13299.21, "routed_to": "Program director + FinOps + Finance BP"}, {"month": "2026-11", "project": "cms-dmod", "alert_date": "2026-11-24", "alert_type": "ACTUAL", "threshold_pct": 80, "budget_usd": 16500, "value_usd": 13543.13, "routed_to": "Project lead + FinOps (Slack #finops-alerts)"}, {"month": "2026-11", "project": "shared-platform", "alert_date": "2026-11-25", "alert_type": "ACTUAL", "threshold_pct": 80, "budget_usd": 2800, "value_usd": 2276.24, "routed_to": "Project lead + FinOps (Slack #finops-alerts)"}, {"month": "2026-11", "project": "hhs-grants", "alert_date": "2026-11-25", "alert_type": "ACTUAL", "threshold_pct": 80, "budget_usd": 9500, "value_usd": 7628.49, "routed_to": "Project lead + FinOps (Slack #finops-alerts)"}, {"month": "2026-11", "project": "cms-bfd", "alert_date": "2026-11-25", "alert_type": "ACTUAL", "threshold_pct": 80, "budget_usd": 27500, "value_usd": 22309.81, "routed_to": "Project lead + FinOps (Slack #finops-alerts)"}, {"month": "2026-11", "project": "corporate", "alert_date": "2026-11-25", "alert_type": "ACTUAL", "threshold_pct": 80, "budget_usd": 2800, "value_usd": 2295.39, "routed_to": "Project lead + FinOps (Slack #finops-alerts)"}, {"month": "2026-11", "project": "nava-labs", "alert_date": "2026-11-27", "alert_type": "ACTUAL", "threshold_pct": 100, "budget_usd": 6000, "value_usd": 6107.81, "routed_to": "Program director + FinOps + Finance BP"}, {"month": "2026-11", "project": "va-claims-ai", "alert_date": "2026-11-28", "alert_type": "ACTUAL", "threshold_pct": 120, "budget_usd": 13000, "value_usd": 15872.4, "routed_to": "CFO delegate; change freeze on non-prod"}, {"month": "2026-11", "project": "ma-pfml", "alert_date": "2026-11-28", "alert_type": "ACTUAL", "threshold_pct": 80, "budget_usd": 12500, "value_usd": 10313.96, "routed_to": "Project lead + FinOps (Slack #finops-alerts)"}, {"month": "2026-11", "project": "il-ui-portal", "alert_date": "2026-11-29", "alert_type": "ACTUAL", "threshold_pct": 100, "budget_usd": 19500, "value_usd": 19689.56, "routed_to": "Program director + FinOps + Finance BP"}, {"month": "2026-11", "project": "cms-ab2d", "alert_date": "2026-11-29", "alert_type": "ACTUAL", "threshold_pct": 80, "budget_usd": 25500, "value_usd": 20476.72, "routed_to": "Project lead + FinOps (Slack #finops-alerts)"}, {"month": "2026-11", "project": "cms-dmod", "alert_date": "2026-11-30", "alert_type": "ACTUAL", "threshold_pct": 100, "budget_usd": 16500, "value_usd": 16949.18, "routed_to": "Program director + FinOps + Finance BP"}], "alerts_total": 29, "backtest": [{"anomaly": "g5.12xlarge GPU instance (Name=va-claims-finetune-test) running 24x7 since Nov 6", "provider": "AWS", "project": "va-claims-ai", "environment": "dev", "service": "Amazon EC2", "started": "2026-11-06", "excess_cost_usd": 4086.0, "found_without_controls": "2026-12-02", "days_to_find_without": 26, "alert_with_controls": "2026-11-07", "days_to_alert_with": 1, "avoidable_if_actioned_same_day_usd": 3759.12}, {"anomaly": "Log Analytics ingestion ~7x normal", "provider": "Microsoft", "project": "il-ui-portal", "environment": "dev", "service": "Log Analytics", "started": "2026-11-18", "excess_cost_usd": 1458.24, "found_without_controls": "2026-12-02", "days_to_find_without": 14, "alert_with_controls": "2026-11-19", "days_to_alert_with": 1, "avoidable_if_actioned_same_day_usd": 1250.01}, {"anomaly": "Claude Sonnet token volume 4-5x normal", "provider": "AWS", "project": "va-claims-ai", "environment": "prod", "service": "Amazon Bedrock", "started": "2026-10-14", "excess_cost_usd": 607.97, "found_without_controls": "2026-10-17", "days_to_find_without": 3, "alert_with_controls": "2026-10-15", "days_to_alert_with": 1, "avoidable_if_actioned_same_day_usd": 209.14}], "incident": {"series": [["2026-10-20", 68.72], ["2026-10-21", 68.79], ["2026-10-22", 68.87], ["2026-10-23", 68.94], ["2026-10-24", 69.02], ["2026-10-25", 69.09], ["2026-10-26", 69.16], ["2026-10-27", 69.24], ["2026-10-28", 69.31], ["2026-10-29", 69.39], ["2026-10-30", 69.46], ["2026-10-31", 69.54], ["2026-11-01", 70.77], ["2026-11-02", 70.85], ["2026-11-03", 70.92], ["2026-11-04", 71.0], ["2026-11-05", 71.08], ["2026-11-06", 234.59], ["2026-11-07", 234.67], ["2026-11-08", 234.75], ["2026-11-09", 234.82], ["2026-11-10", 234.9], ["2026-11-11", 234.98], ["2026-11-12", 235.05], ["2026-11-13", 235.13], ["2026-11-14", 235.21], ["2026-11-15", 235.28], ["2026-11-16", 235.36], ["2026-11-17", 235.44], ["2026-11-18", 235.51], ["2026-11-19", 235.59], ["2026-11-20", 235.67], ["2026-11-21", 235.74], ["2026-11-22", 235.82], ["2026-11-23", 235.9], ["2026-11-24", 235.97], ["2026-11-25", 236.05], ["2026-11-26", 236.13], ["2026-11-27", 236.2], ["2026-11-28", 236.28], ["2026-11-29", 236.36], ["2026-11-30", 236.43]], "gpu_cost": 4086.0, "gpu_days": 25}, "pools": [{"cost_pool": "Direct - billable ODC (T&M)", "effective_cost_usd": 27508.33, "share_pct": 19.9}, {"cost_pool": "Direct - absorbed in fixed price (FFP)", "effective_cost_usd": 12114.04, "share_pct": 8.8}, {"cost_pool": "Direct - billing hold (terms to confirm)", "effective_cost_usd": 30270.95, "share_pct": 21.9}, {"cost_pool": "IR&D (FAR 31.205-18)", "effective_cost_usd": 5106.27, "share_pct": 3.7}, {"cost_pool": "Overhead pool (shared platform, tools, dev AI)", "effective_cost_usd": 56931.89, "share_pct": 41.2}, {"cost_pool": "G&A pool", "effective_cost_usd": 2753.1, "share_pct": 2.0}, {"cost_pool": "Suspense - unallocated (resolve before invoicing)", "effective_cost_usd": 3629.91, "share_pct": 2.6}], "views": [{"project": "Unallocated", "management_view_usd": 3629.91, "direct_cost_usd": 0.0, "indirect_share_usd": 3629.91, "reasonableness_exclusion_usd": 0.0, "pricing_type": "", "billing_treatment": "Resolve", "billable_odc_usd": 0.0}, {"project": "cms-ab2d", "management_view_usd": 21225.4, "direct_cost_usd": 12272.09, "indirect_share_usd": 8953.31, "reasonableness_exclusion_usd": 0.0, "pricing_type": "T&M", "billing_treatment": "Billable ODC (T&M)", "billable_odc_usd": 12272.09}, {"project": "cms-bfd", "management_view_usd": 26715.11, "direct_cost_usd": 15236.24, "indirect_share_usd": 11478.87, "reasonableness_exclusion_usd": 0.0, "pricing_type": "T&M", "billing_treatment": "Billable ODC (T&M)", "billable_odc_usd": 15236.24}, {"project": "cms-dmod", "management_view_usd": 16949.18, "direct_cost_usd": 7891.47, "indirect_share_usd": 9057.71, "reasonableness_exclusion_usd": 0.0, "pricing_type": "FFP", "billing_treatment": "Absorbed in fixed price (FFP)", "billable_odc_usd": 0.0}, {"project": "corporate", "management_view_usd": 2753.1, "direct_cost_usd": 0.0, "indirect_share_usd": 2753.1, "reasonableness_exclusion_usd": 0.0, "pricing_type": NaN, "billing_treatment": "Indirect", "billable_odc_usd": 0.0}, {"project": "hhs-grants", "management_view_usd": 9140.99, "direct_cost_usd": 4222.57, "indirect_share_usd": 4918.42, "reasonableness_exclusion_usd": 0.0, "pricing_type": "FFP", "billing_treatment": "Absorbed in fixed price (FFP)", "billable_odc_usd": 0.0}, {"project": "il-ui-portal", "management_view_usd": 20488.69, "direct_cost_usd": 13103.88, "indirect_share_usd": 7384.81, "reasonableness_exclusion_usd": -1458.24, "pricing_type": "Not public", "billing_treatment": "Billable status to confirm", "billable_odc_usd": 0.0}, {"project": "ma-pfml", "management_view_usd": 11036.56, "direct_cost_usd": 5484.58, "indirect_share_usd": 5551.98, "reasonableness_exclusion_usd": 0.0, "pricing_type": "Not public", "billing_treatment": "Billable status to confirm", "billable_odc_usd": 0.0}, {"project": "nava-labs", "management_view_usd": 6551.32, "direct_cost_usd": 0.0, "indirect_share_usd": 6551.32, "reasonableness_exclusion_usd": 0.0, "pricing_type": NaN, "billing_treatment": "Indirect", "billable_odc_usd": 0.0}, {"project": "shared-platform", "management_view_usd": 2728.06, "direct_cost_usd": 0.0, "indirect_share_usd": 2728.06, "reasonableness_exclusion_usd": 0.0, "pricing_type": NaN, "billing_treatment": "Indirect", "billable_odc_usd": 0.0}, {"project": "va-claims-ai", "management_view_usd": 17096.16, "direct_cost_usd": 11682.48, "indirect_share_usd": 5413.68, "reasonableness_exclusion_usd": -4086.0, "pricing_type": "Not public", "billing_treatment": "Billable status to confirm", "billable_odc_usd": 0.0}], "excl": [{"project": "va-claims-ai", "item": "g5.12xlarge GPU instance (Name=va-claims-finetune-test) running 24x7 since Nov 6", "amount_usd": -4086.0, "cite": "FAR 31.201-3 reasonableness", "treatment": "Remove from client billing / job cost; absorb in Nava unbillable charge code"}, {"project": "il-ui-portal", "item": "Log Analytics ingestion ~7x normal", "amount_usd": -1458.24, "cite": "FAR 31.201-3 reasonableness", "treatment": "Remove from client billing / job cost; absorb in Nava unbillable charge code"}], "olm": [{"project": "cms-bfd", "award_id": "75FCMC24F0041", "order_obligated_usd": 19643272, "odc_jun_to_nov_usd": 78322.16, "odc_annualized_usd": 156644.31, "annualized_pct_of_order": 0.8, "cap_pct": 33.33, "headroom_usd": 6390458.25, "over_sat_350k_per_year": false, "note": "Under SAT for a single year; track cumulative vendor spend across the period of performance"}, {"project": "cms-ab2d", "award_id": "75FCMC23F0009", "order_obligated_usd": 39692462, "odc_jun_to_nov_usd": 82863.54, "odc_annualized_usd": 165727.09, "annualized_pct_of_order": 0.42, "cap_pct": 33.33, "headroom_usd": 13063770.5, "over_sat_350k_per_year": false, "note": "Under SAT for a single year; track cumulative vendor spend across the period of performance"}], "recon": [{"vendor": "AWS", "usage_source": "CUR 2.0 (Data Exports)", "usage_total_usd": 61101.45, "invoice_id": "GOV2026110417", "invoice_total_usd": 61101.45, "gl_before_usd": 58978.28, "usage_vs_invoice_usd": 0.0, "gl_vs_invoice_before_usd": -2123.17, "adjustments_usd": 2123.18, "gl_after_usd": 61101.46, "gl_vs_invoice_after_usd": 0.01, "breaks": "R1", "status": "Tied after adjustments"}, {"vendor": "Anthropic", "usage_source": "Console usage & cost export", "usage_total_usd": 9144.66, "invoice_id": "ANT-INV-2611-0187", "invoice_total_usd": 9144.66, "gl_before_usd": 9144.66, "usage_vs_invoice_usd": 0.0, "gl_vs_invoice_before_usd": 0.0, "adjustments_usd": 0.0, "gl_after_usd": 9144.66, "gl_vs_invoice_after_usd": 0.0, "breaks": "R5", "status": "Tied after adjustments"}, {"vendor": "Atlassian", "usage_source": "IdP active users (Okta)", "usage_total_usd": 16922.82, "invoice_id": "AT-2026-11-5521", "invoice_total_usd": 16922.82, "gl_before_usd": 16922.82, "usage_vs_invoice_usd": 0.0, "gl_vs_invoice_before_usd": 0.0, "adjustments_usd": 0.0, "gl_after_usd": 16922.82, "gl_vs_invoice_after_usd": 0.0, "breaks": "R7", "status": "Dollars tie; quantity break open"}, {"vendor": "Datadog", "usage_source": "Usage attribution", "usage_total_usd": 7468.52, "invoice_id": "DD-2026-11-4410", "invoice_total_usd": 7468.52, "gl_before_usd": 10480.92, "usage_vs_invoice_usd": 0.0, "gl_vs_invoice_before_usd": 3012.4, "adjustments_usd": -3012.4, "gl_after_usd": 7468.52, "gl_vs_invoice_after_usd": 0.0, "breaks": "R8", "status": "Tied after adjustments"}, {"vendor": "GitHub", "usage_source": "Seat + Actions usage report", "usage_total_usd": 16970.0, "invoice_id": "GH-2026-11-88123", "invoice_total_usd": 16970.0, "gl_before_usd": 33940.0, "usage_vs_invoice_usd": 0.0, "gl_vs_invoice_before_usd": 16970.0, "adjustments_usd": -16970.0, "gl_after_usd": 16970.0, "gl_vs_invoice_after_usd": 0.0, "breaks": "R3", "status": "Tied after adjustments"}, {"vendor": "Google Cloud", "usage_source": "BigQuery billing export", "usage_total_usd": 3778.51, "invoice_id": "GCP-3301-2611", "invoice_total_usd": 3778.51, "gl_before_usd": 3851.34, "usage_vs_invoice_usd": 0.0, "gl_vs_invoice_before_usd": 72.83, "adjustments_usd": -72.83, "gl_after_usd": 3778.51, "gl_vs_invoice_after_usd": 0.0, "breaks": "R4", "status": "Tied after adjustments"}, {"vendor": "Microsoft", "usage_source": "Cost Management export (EA)", "usage_total_usd": 17350.63, "invoice_id": "E0700-2026-11-4471", "invoice_total_usd": 17350.63, "gl_before_usd": 17350.63, "usage_vs_invoice_usd": -0.0, "gl_vs_invoice_before_usd": 0.0, "adjustments_usd": 0.0, "gl_after_usd": 17350.63, "gl_vs_invoice_after_usd": 0.0, "breaks": "R2", "status": "Tied after adjustments"}, {"vendor": "OpenAI", "usage_source": "Organization costs export", "usage_total_usd": 417.35, "invoice_id": "OAI-2611-0042", "invoice_total_usd": 417.35, "gl_before_usd": 0.0, "usage_vs_invoice_usd": -0.0, "gl_vs_invoice_before_usd": -417.35, "adjustments_usd": 417.35, "gl_after_usd": 417.35, "gl_vs_invoice_after_usd": -0.0, "breaks": "R6", "status": "Tied after adjustments"}, {"vendor": "PagerDuty", "usage_source": "Seat report", "usage_total_usd": 3977.0, "invoice_id": "PD-2026-11-0091", "invoice_total_usd": 3977.0, "gl_before_usd": 3977.0, "usage_vs_invoice_usd": 0.0, "gl_vs_invoice_before_usd": 0.0, "adjustments_usd": 0.0, "gl_after_usd": 3977.0, "gl_vs_invoice_after_usd": 0.0, "breaks": "", "status": "Tied"}], "breaks": [{"id": "R1", "vendor": "AWS", "type": "Timing (accrual vs final invoice)", "amount_usd": 2123.16, "found_by": "GL vs invoice", "root_cause": "Nov 30 accrual used Cost Explorer, which lags ~24 h; final invoice GOV2026110417 includes Nov 30 usage.", "resolution": "True-up accrual to invoice in December; FinOps accrual now uses CUR through Nov 30 + 1-day run-rate.", "billing_impact": "T&M ODC must be invoiced from the final AWS invoice / CUR, not the accrual.", "owner": "Accounting (AP) with FinOps"}, {"id": "R2", "vendor": "Microsoft", "type": "Charge-code miscoding", "amount_usd": 1469.95, "found_by": "GL by charge code vs usage by subscription", "root_cause": "MA-PFML-NonProd subscription mapped to IL UI charge code in the distribution file after a subscription rename.", "resolution": "Reclass IL-UI-PORTAL.ODC to MA-PFML.ODC; lock the subscription-to-charge-code map in reference/account_map.csv with change approval.", "billing_impact": "Would have billed one state client for another state's cloud spend.", "owner": "FinOps"}, {"id": "R3", "vendor": "GitHub", "type": "Duplicate payable", "amount_usd": 16970.0, "found_by": "GL vs invoice (GL = 2x invoice)", "root_cause": "Invoice keyed twice: once from the emailed PDF, once from the vendor portal upload.", "resolution": "Void duplicate AP-GH-2026-11-88123-DUP before the payment run; turn on duplicate invoice-number check in AP.", "billing_impact": "None to clients (overhead), but overstated overhead pool and a duplicate payment risk.", "owner": "Accounting (AP)"}, {"id": "R4", "vendor": "Google Cloud", "type": "Credit not posted", "amount_usd": -72.83, "found_by": "Usage net of credits vs GL gross", "root_cause": "Sustained-use discount arrives as a credit line; AP posted gross charges only.", "resolution": "Post credit to IR&D (7400) against NAVA-LABS.IND.", "billing_impact": "None (IR&D), but credits on client accounts must be passed through (FAR 31.201-5).", "owner": "Accounting with FinOps"}, {"id": "R5", "vendor": "Anthropic", "type": "Cost-pool misclassification", "amount_usd": 1595.34, "found_by": "Usage by workspace vs GL account", "root_cause": "Whole invoice paid on corporate card and coded to overhead AI developer tools (6320).", "resolution": "Reclass va-claims-ai-eval workspace ($630.66) to 5210 VA-CLAIMS-AI.ODC and nava-labs-rnd ($964.68) to 7400 IR&D.", "billing_impact": "Client-specific evaluation tokens were sitting in overhead; IR&D was understated (affects the IR&D ceiling / disclosure).", "owner": "FinOps"}, {"id": "R6", "vendor": "OpenAI", "type": "Unrecorded liability", "amount_usd": 417.35, "found_by": "Usage export with no GL entry", "root_cause": "Usage-based invoice not received by close.", "resolution": "Accrue from the organization costs export; reverse on invoice receipt.", "billing_impact": "Includes MA PFML policy-search POC tokens: hold until state terms confirmed.", "owner": "Accounting with FinOps"}, {"id": "R7", "vendor": "Atlassian", "type": "Usage vs invoice (licence true-up)", "amount_usd": 431.46, "found_by": "Invoice seats vs IdP active users", "root_cause": "706 seats billed vs 688 active users; offboarded staff not deprovisioned.", "resolution": "Remove 18 seats before the next billing date; add IdP-driven deprovisioning. Monthly saving shown.", "billing_impact": "None this month (invoice is correct); recurring overhead waste.", "owner": "IT with FinOps"}, {"id": "R8", "vendor": "Datadog", "type": "Non-invoice spend in vendor account + unallowable", "amount_usd": 3012.4, "found_by": "GL vs invoice (GL > invoice)", "root_cause": "Corporate card charges for DASH conference posted to the Datadog software account.", "resolution": "Reclass $2,400.00 registrations to 6400 training & conferences (FAR 31.205-43/44); $612.40 vendor dinner to 7900 unallowable entertainment (FAR 31.205-14).", "billing_impact": "Unallowable cost must be excluded from indirect rates and any billing (FAR 31.201-6).", "owner": "Accounting"}], "gl_lines": 22, "aje_lines": 21, "raci": {"index": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], "columns": ["activity", "FinOps manager", "Engineering team lead", "Program / project manager", "Finance & Accounting", "Contracts", "Security / platform eng", "CFO"], "data": [["Define tagging and account standards", "A/R", "C", "I", "C", "I", "R", "I"], ["Enforce guardrails (tag policy; SCPs; Azure Policy)", "A", "I", "I", "I", "I", "R", "I"], ["Set monthly budgets per project and contract", "R", "C", "A", "C", "C", "I", "I"], ["Configure budgets; alerts and anomaly monitors", "A/R", "I", "I", "I", "I", "C", "I"], ["Triage anomaly alerts (first 24 h)", "A", "R", "I", "I", "I", "C", "I"], ["Resolve anomaly (stop; resize; fix code)", "C", "A/R", "I", "I", "I", "C", "I"], ["Approve new service (tier 1 <$1K/mo)", "R", "A", "I", "I", "I", "C", "I"], ["Approve new service (tier 2 $1K-$10K/mo or new vendor)", "A/R", "C", "C", "C", "C", "C", "I"], ["Approve new service (tier 3 >$10K/mo; AI on client data; new contract ODC)", "R", "C", "C", "C", "C", "C", "A"], ["Cost-allowability determination", "C", "I", "I", "A/R", "C", "I", "I"], ["Billing ODCs on T&M invoices", "R", "I", "C", "A", "C", "I", "I"], ["Monthly invoice-usage-GL reconciliation", "R", "I", "I", "A", "I", "I", "I"], ["Monthly spend review with variance explanations", "A/R", "C", "R", "C", "I", "I", "I"], ["Exception to guardrails (time-boxed)", "R", "R", "C", "I", "I", "A", "I"], ["Annual policy review", "R", "C", "C", "C", "C", "C", "A"]]}, "catalog": [{"provider": "AWS", "service": "EC2 (general purpose; t/m/c/r families)", "status": "Approved", "allowed_accounts": "All", "conditions": "Required tags; Graviton preferred; non-prod schedules", "approval_tier_for_new_use": 1}, {"provider": "AWS", "service": "EC2 GPU (g/p families)", "status": "Restricted", "allowed_accounts": "va-claims-ai-*; nava-labs approved sandboxes", "conditions": "Max 72 h runtime tag; owner + expiry tags; tier-2 approval", "approval_tier_for_new_use": 2}, {"provider": "AWS", "service": "Amazon Bedrock", "status": "Restricted", "allowed_accounts": "Accounts with an approved AI use case", "conditions": "Approved model list; inference profiles tagged per project; no client data in non-prod without ATO", "approval_tier_for_new_use": 2}, {"provider": "AWS", "service": "S3; RDS; Aurora; EKS; Lambda", "status": "Approved", "allowed_accounts": "All", "conditions": "Lifecycle policy on buckets; required tags", "approval_tier_for_new_use": 1}, {"provider": "AWS", "service": "SageMaker training", "status": "Restricted", "allowed_accounts": "va-claims-ai-*", "conditions": "Spot by default; max runtime set", "approval_tier_for_new_use": 2}, {"provider": "AWS", "service": "Marketplace subscriptions", "status": "Restricted", "allowed_accounts": "shared-services only", "conditions": "Contracts review; counts as new vendor", "approval_tier_for_new_use": 3}, {"provider": "Azure", "service": "App Service; AKS; SQL Database", "status": "Approved", "allowed_accounts": "State subscriptions", "conditions": "Required tags; inherit tags from resource group", "approval_tier_for_new_use": 1}, {"provider": "Azure", "service": "Azure OpenAI", "status": "Restricted", "allowed_accounts": "Approved state subscriptions", "conditions": "State agency written approval; content filtering on", "approval_tier_for_new_use": 3}, {"provider": "Azure", "service": "Log Analytics", "status": "Approved", "allowed_accounts": "All", "conditions": "Daily cap set on non-prod workspaces", "approval_tier_for_new_use": 1}, {"provider": "GCP", "service": "Vertex AI; Gemini API", "status": "Restricted", "allowed_accounts": "nava-labs-*", "conditions": "IR&D project number required", "approval_tier_for_new_use": 2}, {"provider": "SaaS", "service": "New per-seat tool", "status": "Requires intake", "allowed_accounts": "", "conditions": "Security review; SSO/SCIM; owner; renewal date", "approval_tier_for_new_use": 2}, {"provider": "SaaS", "service": "AI API keys (Anthropic; OpenAI)", "status": "Restricted", "allowed_accounts": "Org workspaces only", "conditions": "One workspace per project; spend limit set; no personal keys", "approval_tier_for_new_use": 2}], "allow": [{"cost_category": "Client-dedicated cloud usage (tagged or in client account)", "example_in_this_dataset": "cms-bfd-prod / cms-ab2d-prod AWS usage", "default_treatment": "Direct ODC to the order's charge code", "far_reference": "FAR 31.202; FAR 16.601(a) (materials include computer usage charges); FAR 52.232-7", "billable_on_tm_order": "Yes - at actual cost", "on_ffp_order": "Direct cost to the order; absorbed in price", "evidence_required": "CUR line items + resource tags + account map", "notes": "Bill EffectiveCost (amortized commitments and credits applied); never list price"}, {"cost_category": "Commitment purchases (Savings Plans / reservations)", "example_in_this_dataset": "AWS Compute Savings Plan; Azure SQL reservation", "default_treatment": "Amortize to covered usage; unused commitment to overhead", "far_reference": "FAR 31.201-4 allocability; FAR 31.205-36 (rental) by analogy", "billable_on_tm_order": "Amortized share only", "on_ffp_order": "Amortized share only", "evidence_required": "CUR savings_plan_* columns; amortization schedule", "notes": "Unused commitment is not allocable to one order"}, {"cost_category": "Credits and refunds", "example_in_this_dataset": "AWS promotional credit; GCP sustained-use discount; Azure SLA refund", "default_treatment": "Credit the same cost objective that bore the charge", "far_reference": "FAR 31.201-5", "billable_on_tm_order": "Must be passed through", "on_ffp_order": "Reduces job cost", "evidence_required": "Credit memo + CUR credit lines", "notes": "A credit on a client account cannot stay in overhead"}, {"cost_category": "Shared platform (Support plan; shared-services account; observability)", "example_in_this_dataset": "AWS Business Support; Datadog; shared-services", "default_treatment": "Overhead pool allocated on a disclosed base", "far_reference": "FAR 31.203; FAR 31.202(a) consistency", "billable_on_tm_order": "No - unless the order prices it as a direct ODC and practice is consistent", "on_ffp_order": "Recovered through indirect rate", "evidence_required": "Allocation base data (AWS spend share; Datadog usage attribution)", "notes": "Dashboard spreads it to projects for management view only"}, {"cost_category": "Engineering SaaS seats (GitHub; Atlassian; PagerDuty)", "example_in_this_dataset": "GHEC; Copilot; Jira; Confluence; PagerDuty", "default_treatment": "Overhead pool (or fringe/engineering overhead per disclosure)", "far_reference": "FAR 31.203; FAR 31.205-48 (R&D/tools) N/A", "billable_on_tm_order": "No", "on_ffp_order": "Recovered through indirect rate", "evidence_required": "Invoice + seat report", "notes": "Client-dedicated seats bought for one order may be direct if practice says so"}, {"cost_category": "Developer AI tools (Claude Code; Copilot)", "example_in_this_dataset": "eng-productivity workspace", "default_treatment": "Overhead pool", "far_reference": "FAR 31.203", "billable_on_tm_order": "No", "on_ffp_order": "Recovered through indirect rate", "evidence_required": "Usage export by workspace", "notes": "Same treatment for all staff regardless of project"}, {"cost_category": "Client-specific AI model usage", "example_in_this_dataset": "va-claims-ai-eval workspace; Bedrock in va-claims-ai-prod", "default_treatment": "Direct ODC", "far_reference": "FAR 31.202; FAR 16.601(a)", "billable_on_tm_order": "Yes if order allows ODCs", "on_ffp_order": "Direct; absorbed", "evidence_required": "Usage export by workspace/project + key ownership", "notes": "Untagged on-demand Bedrock goes to suspense until attributed"}, {"cost_category": "Internal R&D AI and cloud", "example_in_this_dataset": "Nava Labs (GCP; Anthropic; OpenAI)", "default_treatment": "IR&D", "far_reference": "FAR 31.205-18", "billable_on_tm_order": "No", "on_ffp_order": "No", "evidence_required": "Project charter + IR&D project number", "notes": "Grant-funded portions must be excluded from IR&D (FAR 31.205-18(e)) and credited"}, {"cost_category": "Corporate IT and security", "example_in_this_dataset": "corporate charge code", "default_treatment": "G&A", "far_reference": "FAR 31.203; CAS 410 concepts", "billable_on_tm_order": "No", "on_ffp_order": "Recovered through G&A rate", "evidence_required": "Invoice", "notes": ""}, {"cost_category": "Idle or wasted resources", "example_in_this_dataset": "va-claims-finetune-test GPU idle 24x7; IL debug logging", "default_treatment": "Exclude excess from client billing; absorb", "far_reference": "FAR 31.201-3 reasonableness", "billable_on_tm_order": "No - remove excess", "on_ffp_order": "Hits margin", "evidence_required": "Anomaly ticket + exclusion entry", "notes": "Prudent-business-person test"}, {"cost_category": "Entertainment and meals", "example_in_this_dataset": "Vendor dinner at DASH", "default_treatment": "Unallowable - segregate", "far_reference": "FAR 31.205-14; FAR 31.201-6", "billable_on_tm_order": "No", "on_ffp_order": "No", "evidence_required": "Receipt + account 7900", "notes": "Also excluded from indirect rate pools"}, {"cost_category": "Conferences and training", "example_in_this_dataset": "DASH registrations", "default_treatment": "Overhead (training)", "far_reference": "FAR 31.205-43; FAR 31.205-44", "billable_on_tm_order": "No", "on_ffp_order": "Recovered through indirect rate", "evidence_required": "Registration receipt + business purpose", "notes": ""}, {"cost_category": "Fines and penalties", "example_in_this_dataset": "Late payment fee on a vendor invoice", "default_treatment": "Unallowable", "far_reference": "FAR 31.205-15; FAR 31.205-20 (interest)", "billable_on_tm_order": "No", "on_ffp_order": "No", "evidence_required": "Invoice line", "notes": "Mark in AP so it never reaches a cost pool"}, {"cost_category": "Lobbying or advocacy tools", "example_in_this_dataset": "None in dataset", "default_treatment": "Unallowable", "far_reference": "FAR 31.205-22", "billable_on_tm_order": "No", "on_ffp_order": "No", "evidence_required": "", "notes": "Flag on new-service intake"}, {"cost_category": "Unallocated spend", "example_in_this_dataset": "nonprod-shared untagged; on-demand Bedrock without tags", "default_treatment": "Suspense account 1950 until attributed", "far_reference": "FAR 31.201-4 allocability", "billable_on_tm_order": "Hold - resolve before invoice", "on_ffp_order": "Hold", "evidence_required": "Allocation evidence", "notes": "Clear within 5 business days of close"}, {"cost_category": "GSA MAS order-level materials (OLM)", "example_in_this_dataset": "Cloud resold as ODC on MAS T&M orders", "default_treatment": "OLM at actual cost under the order", "far_reference": "GSAM 552.238-115; FAR 52.232-7", "billable_on_tm_order": "Yes - within 33.33% of order value", "on_ffp_order": "Included in price", "evidence_required": "Three quotes above SAT ($350K) unless approved purchasing system", "notes": "Travel is no longer an OLM"}]};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const usd=(v,dp=0)=>(v<0?'-':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const k=v=>(v<0?'-':'')+'$'+(Math.abs(v)/1000).toFixed(1)+'K';
+const md=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const table=(el,head,rows,right=[])=>{$(el).innerHTML='<thead><tr>'+head.map((h,i)=>`<th${right.includes(i)?' class="r"':''}>${esc(h)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>`<td${right.includes(i)?' class="r"':''}>${c}</td>`).join('')+'</tr>').join('')+'</tbody>'};
+
+const bt=D.backtest, gpu=bt.find(b=>b.service==='Amazon EC2');
+const tm=D.views.filter(v=>v.pricing_type==='T&M').reduce((a,v)=>a+v.billable_odc_usd,0);
+const over=D.budget.filter(b=>b.pct_of_budget>100);
+const avoid=bt.reduce((a,b)=>a+b.avoidable_if_actioned_same_day_usd,0);
+const brk=D.breaks.length, glFix=D.recon.reduce((a,r)=>a+Math.abs(r.gl_vs_invoice_before_usd),0);
+$('kpis').innerHTML=[
+ ['November technology spend',k(D.total),'cloud, tools, tokens, platform'],
+ ['Billable T&M ODCs',k(tm),'Blue Button and AB2D, direct cost only'],
+ ['Avoidable anomaly cost',k(avoid),'with next-day alerts on 3 incidents'],
+ ['Budgets over 100 %',over.length+' of '+D.budget.length,over.map(b=>b.project).join(', ')],
+ ['Reconciliation breaks',brk+' found',k(glFix)+' of ledger vs invoice gaps cleared']
+].map(([l,v,d])=>`<div class="kpi"><div class="l">${esc(l)}</div><div class="v num">${esc(v)}</div><div class="d note">${esc(d)}</div></div>`).join('');
+
+// hero incident chart
+const S=D.incident.series.map(([d,v])=>({d,v}));
+function drawInc(){const svg=$('inc'),W=svg.clientWidth||600,H=230,L=44,R=10,T=26,B=26;
+ const max=Math.max(...S.map(p=>p.v))*1.15,x=i=>L+i*(W-L-R)/(S.length-1),y=v=>T+(H-T-B)*(1-v/max);
+ const idx=d=>S.findIndex(p=>p.d===d);
+ let g='';[0,100,200].forEach(t=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">$${t}</text>`});
+ const pts=S.map((p,i)=>`${x(i)},${y(p.v)}`).join(' ');
+ const ia=idx(gpu.started),ib=idx(gpu.alert_with_controls);
+ const area=`${x(ia)},${y(S[ia].v)} `+S.slice(ia).map((p,i)=>`${x(ia+i)},${y(p.v)}`).join(' ')+` ${x(S.length-1)},${y(71)} ${x(ia)},${y(71)}`;
+ g+=`<polygon points="${area}" fill="var(--s8)" opacity=".18"/>`;
+ g+=`<polyline points="${pts}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+ const lab=(i,txt,anchor,dy)=>`<line x1="${x(i)}" x2="${x(i)}" y1="${T-6}" y2="${H-B}" stroke="var(--s1)" stroke-dasharray="3 3"/><text x="${x(i)+(anchor==='end'?-4:4)}" y="${T-10+dy}" text-anchor="${anchor}" style="fill:var(--ink);font-weight:600">${esc(txt)}</text>`;
+ g+=lab(ib,'Alert with controls, '+md(gpu.alert_with_controls),'start',0);
+ g+=`<text x="${W-R}" y="${y(S[S.length-1].v)-10}" text-anchor="end" style="fill:var(--bad);font-weight:600">Found at month-end review, ${md(gpu.found_without_controls)}</text>`;
+ [0,ia,S.length-1].forEach(i=>g+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i===0?'start':i===S.length-1?'end':'middle'}">${md(S[i].d)}</text>`);
+ svg.innerHTML=g}
+const ro=new ResizeObserver(drawInc);ro.observe($('inc'));
+$('incNote').textContent=`A g5.12xlarge left running added about $163 a day: ${usd(gpu.excess_cost_usd)} of excess in November, of which ${usd(gpu.avoidable_if_actioned_same_day_usd)} was avoidable with a next-day alert. Shaded area is the excess.`;
+
+// budgets
+const bmax=Math.max(...D.budget.map(b=>Math.max(b.actual_usd,b.budget_usd)));
+$('budRows').innerHTML=D.budget.slice().sort((a,b)=>b.pct_of_budget-a.pct_of_budget).map(b=>{const c=b.pct_of_budget>100?'var(--s8)':b.pct_of_budget>=90?'var(--s4)':'var(--s1)';
+ return `<div class="row"><span class="n" title="${esc(b.project)}">${esc(b.project)}</span><span class="t"><span class="f" style="width:${b.actual_usd/bmax*100}%;background:${c}"></span><span class="bud" style="left:${b.budget_usd/bmax*100}%"></span></span><span class="v">${b.pct_of_budget.toFixed(0)}% · ${k(b.actual_usd)}</span></div>`}).join('');
+const sig=D.alerts.filter(a=>a.alert_type==='FORECASTED'||a.threshold_pct>=100);
+table('alertTbl',['Date','Project','Alert','Value','Routed to'],sig.map(a=>[esc(md(a.alert_date)),esc(a.project),`<span class="pill ${a.alert_type==='FORECASTED'?'w':'a'}">${a.alert_type==='FORECASTED'?'Forecast':'Actual'} ${a.threshold_pct}%</span>`,esc(k(a.value_usd)),esc(a.routed_to)]),[3]);
+$('alertNote').textContent=`${D.alerts_total} alerts fired in November in all; the other ${D.alerts_total-sig.length} were 50 and 80 percent notices to project leads. Full log: controls/budget_alert_log.csv.`;
+
+// anomaly backtest
+table('btTbl',['Anomaly','Project','Started','Found without controls','Alert with controls','Excess cost','Avoidable'],bt.map(b=>[esc(b.anomaly),esc(b.project+' · '+b.environment),esc(md(b.started)),`${esc(md(b.found_without_controls))} <span class="pill a">${b.days_to_find_without} days</span>`,`${esc(md(b.alert_with_controls))} <span class="pill e">${b.days_to_alert_with} day</span>`,esc(usd(b.excess_cost_usd)),esc(usd(b.avoidable_if_actioned_same_day_usd))]),[5,6]);
+$('tl').innerHTML=[['Nov 6','g5.12xlarge launched for a one-day fine-tune test, with only a name tag, in shared non-prod'],['Nov 7','With controls: service and account anomaly monitors fire (+$163 a day, +230 %)'],['Nov 11','va-claims-ai forecast passes 100 % of budget'],['Nov 24','Actual passes 100 %, then 120 % on Nov 28'],['Dec 2','Month-end review finds it; owner traced from the CloudTrail launch event; snapshot taken and instance stopped'],['Dec 8','Billing exclusion posted; tag, GPU and instance-size guardrails merged; closed']].map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('');
+$('runbook').innerHTML=['Acknowledge in the alert thread and open a ticket','Size it: baseline, daily excess, start date (FOCUS query)','Find the resource: service, usage type, resource id, API key','Find the owner: tags, account map, CloudTrail or Activity Log caller','Classify: expected, waste, defect, pricing or security','Contain with the owner: stop, scale down, cap, revoke','Close the control gap with an IaC or policy change','Account for it: quantify excess, exclude from T&M billing, note in the FFP estimate at completion','Write up and add to the monthly spend review'].map(s=>`<li style="margin-bottom:4px;font-size:14px">${esc(s)}</li>`).join('');
+
+// governance
+$('tiers').innerHTML=[['Tier 1','Under $1K a month, catalog service, existing vendor','Engineering lead','Same day'],['Tier 2','$1K to $10K a month, restricted items (GPU, Bedrock, Azure OpenAI, AI keys) or a new SaaS vendor','FinOps manager, with Security and Contracts consulted','2 business days'],['Tier 3','Over $10K a month, any commitment purchase, AI on client data, or a new ODC line on a contract','CFO or delegate, after Contracts confirms allowability','5 business days']].map(([t,w,a,s])=>`<div class="card tier"><div class="v">${esc(t)}</div><p style="font-size:14px">${esc(w)}</p><div class="note">Approver: ${esc(a)} · ${esc(s)}</div></div>`).join('');
+table('grTbl',['Guardrail','Where','Stops'],[
+ ['Required project, env and team tags','AWS tag policy and SCP; Azure Policy deny and inherit','Unattributable spend'],
+ ['GPU and 12xlarge+ only for approved principals, never in dev','SCP; Azure allowed VM sizes','Idle GPU'],
+ ['Approved foundation models only','SCP on Bedrock invoke','Unbudgeted model use'],
+ ['Commitments bought only by the FinOps role','SCP','Uncoordinated Savings Plans'],
+ ['Daily cap on non-prod Log Analytics','Azure Policy deny','Debug-logging blow-ups'],
+ ['Approved GovCloud regions only','SCP','Shadow environments'],
+ ['Non-prod compute freeze at 120 % of budget','Budget action, manual approval','Runaway non-prod'],
+ ['One AI workspace per project with spend limits','Anthropic and OpenAI org settings','Untraceable token spend']].map(r=>r.map(esc)));
+table('catTbl',['Service','Status','Conditions'],D.catalog.map(c=>[esc(c.provider+' '+c.service),`<span class="pill ${c.status==='Approved'?'e':'w'}">${esc(c.status)}</span>`,esc(c.conditions)]));
+const rc=D.raci;table('raciTbl',rc.columns.map(c=>c.replace(/_/g,' ')),rc.data.map(r=>r.map((c,i)=>i===0?esc(c):(String(c).includes('A')?`<b>${esc(c)}</b>`:esc(c)))));
+
+// billing
+$('billH').textContent=`${k(tm)} of November spend is billable on T&M orders; ${k(D.pools.find(p=>p.cost_pool.startsWith('Direct - billing hold')).effective_cost_usd)} waits on contract terms`;
+const pc=['var(--s1)','var(--s3)','var(--s4)','var(--s7)','var(--s2)','var(--s5)','var(--s8)'];
+$('poolBar').innerHTML=D.pools.map((p,i)=>`<span title="${esc(p.cost_pool)}: ${esc(usd(p.effective_cost_usd))}" style="width:${p.share_pct}%;background:${pc[i]}"></span>`).join('');
+$('poolLeg').innerHTML=D.pools.map((p,i)=>`<span><i style="background:${pc[i]}"></i>${esc(p.cost_pool)} · ${esc(k(p.effective_cost_usd))} (${p.share_pct}%)</span>`).join('');
+const vv=D.views.filter(v=>v.direct_cost_usd>0);
+table('viewTbl',['Project','Pricing','Management view','Direct','Exclusion','Billable now'],vv.map(v=>[esc(v.project),esc(v.pricing_type),esc(k(v.management_view_usd)),esc(k(v.direct_cost_usd)),v.reasonableness_exclusion_usd?`<span class="up">${esc(k(v.reasonableness_exclusion_usd))}</span>`:'',v.billable_odc_usd?`<b>${esc(k(v.billable_odc_usd))}</b>`:'<span class="note">'+(v.pricing_type==='FFP'?'absorbed':'hold')+'</span>']),[2,3,4,5]);
+$('olm').innerHTML=D.olm.map(o=>`<div class="row"><span class="n">${esc(o.project)}</span><span class="t"><span class="f" style="width:${Math.max(o.annualized_pct_of_order/33.33*100,1)}%;background:var(--s1)"></span><span class="bud" style="left:calc(100% - 2px)"></span></span><span class="v">${o.annualized_pct_of_order}% of 33%</span></div>`).join('')+'<p class="note" style="margin-top:8px">Annualized ODCs against obligated order value. The cap is not binding; the three-quote rule is the open question for Contracts.</p>';
+table('allowTbl',['Cost','Example','Treatment','Reference','On T&M'],D.allow.map(a=>[esc(a.cost_category),esc(a.example_in_this_dataset),esc(a.default_treatment),esc(a.far_reference),esc(a.billable_on_tm_order)]));
+
+// reconciliation
+$('recH').textContent=`Eight breaks found, ${usd(glFix)} of ledger-to-invoice gaps cleared before close`;
+table('recTbl',['Vendor','Usage data','Invoice','Ledger before','Ledger after','Breaks','Status'],D.recon.map(r=>[esc(r.vendor),esc(usd(r.usage_total_usd)),esc(usd(r.invoice_total_usd)),Math.abs(r.gl_vs_invoice_before_usd)>0.05?`<span class="up">${esc(usd(r.gl_before_usd))}</span>`:esc(usd(r.gl_before_usd)),esc(usd(r.gl_after_usd)),esc(r.breaks||'none'),`<span class="pill ${r.status.startsWith('Tied')?'e':'w'}">${esc(r.status)}</span>`]),[1,2,3,4]);
+table('brTbl',['ID','Vendor','Break','Amount','Root cause','Fix','Billing impact'],D.breaks.map(b=>[esc(b.id),esc(b.vendor),esc(b.type),esc(usd(Math.abs(b.amount_usd),2)),esc(b.root_cause),esc(b.resolution),esc(b.billing_impact)]),[3]);
+
+// copy buttons
+document.querySelectorAll('button.cp').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1600)}));
+}
+</script>
+</body>
+</html>

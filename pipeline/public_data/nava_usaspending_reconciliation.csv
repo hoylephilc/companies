@@ -1,0 +1,21 @@
+item,mirror_value,usaspending_value,difference,finding
+Total federal prime obligations,$320.3M across 21 awards (AwardAtlas); $311.75M across 234 transactions Apr 2022-Dec 2025 (GovCon in a Box),"$362.4M across 23 awards and 299 transactions, FY2016 to FY2027 to date",+$42.1M vs AwardAtlas,"Mirror missed the 2016-2021 DUNS-era CMS awards (HHSM500201600086C $8.3M, 75FCMC19F0001 $8.2M, 75FCMC21F0001 $8.0M) and later FY2026 actions"
+Obligations by fiscal year,Not available; estimated ~$70-90M a year,FY2022 $29.7M; FY2023 $48.3M; FY2024 $74.1M; FY2025 $86.7M; FY2026 $28.0M; FY2027 to date $1.9M,New,FY2026 fell 68% on FY2025. The mirror's ~$70-90M/yr run rate held only for FY2024-25
+HHS share,84.6% ($270.8M) AwardAtlas; ~65% HigherGov,84.2% awarding ($305.0M); 89.5% funding ($324.3M); CMS alone 73.0% ($264.4M),+$34.2M,HigherGov's 65% does not match any USAspending cut; treat as outdated
+GSA obligations,$23.3M,$25.4M awarding; all funded by HHS (CDC ReportStream) and OPM (HIPDS),+$2.0M,"GSA is a buyer on behalf of others, not an end client"
+SEC obligations,$9.5M,$15.3M,+$5.8M,FY2026-27 funding added after mirror capture
+"OPM, DOL, DOJ","$7.9M, $4.7M, $4.0M","$7.9M, $4.7M, $4.1M",Match,DOL order deobligated $1.55M in FY2025; net matches
+GSA MAS 47QTCA18D008M total,$354.1M (HigherGov),$354.1M ($196.1M direct orders + $158.0M BPA calls),Match,
+75FCMC25FJ061 HQR order,$19.21M obligated,$370.5K obligated; $19.21M exercised value; ended 2026-03-05,-$18.8M,Mirror confused exercised value with obligations. Ending early matches reported termination for convenience
+75FCMC23F0001 DMOD 2.0,$24.3M,$33.2M; potential $60.2M to 2028-07,+$8.9M,Later option funding
+75FCMC24F0041,"$15.1M, no description",$19.6M; Blue Button 2.0 and beneficiary FHIR data APIs,+$4.5M,Description filled in
+75FCMC19F0104,"$80.3M, guessed Quality Payment Program","$80.3M; Cloud IT Operations and Maintenance (Cloud ITOPS), 2019-2023",Match on value,Description corrected
+75FCMC23F0009,"$39.7M, no description",$39.7M; AB2D and beneficiary claims data APIs,Match on value,Description filled in
+Aquia Nava II VA disability-benefits task 36C10B25N00020002,$42.75M,$24.0M obligated; $40.7M potential,-$18.7M,Mirror used the announced award value
+Aquia Nava II other orders,Not listed,"36C10B25N00020003 VA National AI task, $5.4M obligated ($8.8M potential); $10K minimum order",New,
+"'OPM Digital Services BPA' ($139.4M, 2026-09-04)",Listed as OPM BPA,"GSA-awarded BPA 47QACA26A0052 (EO 14240), OPM-funded; OPM's own BPA 24322623A0005 has the same ceiling",Re-labelled,
+USDA STRATUS BOA,Not listed,"12314424G0041 (Nava) and 12314424G0019 (JV), no orders",New,
+Nava as subcontractor,"5 FSRS records via HigherGov (Aquia Nava II $650K, Oddball ECOS $740K, CEDAR $667K, Fearless $908K, Archesys $141K)","4 distinct FSRS records: TISTA VA Caseflow $12.0M (2021), Oddball CMS BDAMAX $4.3M, Oddball ECOS $2.5M, GovCIO VA $183K",Mostly different,"USAspending shows larger amounts and different primes; the HigherGov records are not under Nava's UEI here. Kept both, labelled"
+Nava's subcontractors,"Focus $14.7M, ICF $6.4M, Verdance $5.4M, Aquia $4.0M, REI $0.83M","Focus $10.9M, ICF $4.1M, Verdance $3.0M, Aquia $2.8M, REI $0.83M; also Peraton $2.7M, Element $2.2M, RMCI $1.8M; $33.1M total",Lower,HigherGov may count modifications or older DUNS-era reports
+HQ address,"1 Thomas Cir NW, Fl 9","601 13th St NW, Fl 12",Differs,Check SAM.gov
+"SAM.gov entity data (CAGE, registration dates)",From HigherGov,Not checked,n/a,api.sam.gov is reachable but needs an API key

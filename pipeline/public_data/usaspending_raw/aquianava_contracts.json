@@ -1,0 +1,66 @@
+[
+ {
+  "internal_id": 112087999,
+  "Award ID": "36C10B25N00020002",
+  "Recipient Name": "AQUIA NAVA II LLC",
+  "Recipient UEI": "WFCXH3WKD4K7",
+  "Award Amount": 24039303.39,
+  "Total Outlays": 16594045.31,
+  "Description": "SPRUCE 0007 - DISABILITY BENEFITS CREW IS TO SUPPORT, MAINTAIN, AND IMPROVE ON THE DIGITIZED VA FORM 21-526EZ (DISABILITY FORM) AND ITS ASSOCIATED FEATURES",
+  "Start Date": "2025-03-21",
+  "End Date": "2027-04-07",
+  "Awarding Agency": "Department of Veterans Affairs",
+  "Awarding Sub Agency": "Department of Veterans Affairs",
+  "Funding Agency": "Department of Veterans Affairs",
+  "Contract Award Type": "DELIVERY ORDER",
+  "generated_internal_id": "CONT_AWD_36C10B25N00020002_3600_36C10B25D0002_3600",
+  "Last Modified Date": "2026-04-17 15:22:38",
+  "def_codes": [
+   "Q"
+  ],
+  "awarding_agency_id": 561,
+  "agency_slug": "department-of-veterans-affairs"
+ },
+ {
+  "internal_id": 112088000,
+  "Award ID": "36C10B25N00020003",
+  "Recipient Name": "AQUIA NAVA II LLC",
+  "Recipient UEI": "WFCXH3WKD4K7",
+  "Award Amount": 5366116.0,
+  "Total Outlays": null,
+  "Description": "THE OBJECTIVE OF THE SPRUCE TO 36C10B25N00020003 IS FOR THE NATIONAL ARTIFICIAL INTELLIGENCE INSTITUTE (NAII) ARTIFICIAL INTELLIGENCE (AI) SOLUTION TECHNICAL CONFIGURATION MANAGEMENT & SUPPORT",
+  "Start Date": "2025-09-30",
+  "End Date": "2027-09-29",
+  "Awarding Agency": "Department of Veterans Affairs",
+  "Awarding Sub Agency": "Department of Veterans Affairs",
+  "Funding Agency": "Department of Veterans Affairs",
+  "Contract Award Type": "DELIVERY ORDER",
+  "generated_internal_id": "CONT_AWD_36C10B25N00020003_3600_36C10B25D0002_3600",
+  "Last Modified Date": "2026-08-27 13:54:44",
+  "def_codes": null,
+  "awarding_agency_id": 561,
+  "agency_slug": "department-of-veterans-affairs"
+ },
+ {
+  "internal_id": 112087998,
+  "Award ID": "36C10B25N00020001",
+  "Recipient Name": "AQUIA NAVA II LLC",
+  "Recipient UEI": "WFCXH3WKD4K7",
+  "Award Amount": 10000.0,
+  "Total Outlays": 0.0,
+  "Description": "THE OBJECTIVE OF THE SPRUCE IDIQ IS TO PROVIDE VA WITH A STREAMLINED ENTERPRISE-WIDE METHOD TO OBTAIN SUCH AGILE PRODUCT DESIGN AND DELIVERY SERVICES THROUGH THE ESTABLISHMENT OF MULTIPLE AWARDS.",
+  "Start Date": "2024-10-01",
+  "End Date": "2029-09-30",
+  "Awarding Agency": "Department of Veterans Affairs",
+  "Awarding Sub Agency": "Department of Veterans Affairs",
+  "Funding Agency": "Department of Veterans Affairs",
+  "Contract Award Type": "DELIVERY ORDER",
+  "generated_internal_id": "CONT_AWD_36C10B25N00020001_3600_36C10B25D0002_3600",
+  "Last Modified Date": "2024-10-02 11:09:01",
+  "def_codes": [
+   "Q"
+  ],
+  "awarding_agency_id": 561,
+  "agency_slug": "department-of-veterans-affairs"
+ }
+]

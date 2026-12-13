@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinOps governance and billing controls</title>
+<meta name="claude:search" content="A FinOps governance and billing controls page for a government digital services firm, built on synthetic billing data. It shows project budgets and alerts, a worked cost anomaly incident, approval workflow and guardrails with a RACI, contract billing and FAR cost allowability, and an invoice to usage to general ledger reconciliation, with Terraform and policy files to copy. Black and white layout with a mint headline band, bar charts and tables, like a cloud cost management report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0e0f0f);--ink:light-dark(#111111,#efefef);--mute:light-dark(#5f6368,#a3a7ab);
+ --line:light-dark(#e4e6e8,#2a2d2f);--card:light-dark(#ffffff,#161818);--mint:light-dark(#b8f5d0,#123d29);--mintink:light-dark(#0b3a22,#b8f5d0);
+ --track:light-dark(#f1f3f4,#202324);
+ --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);
+ --s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263);
+ --bad:light-dark(#c62828,#ff7a7a);--good:light-dark(#1b7f3a,#5fd38a);--warn:light-dark(#9a6200,#f2b84b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:6px 0 14px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px}
+h3{font-size:16px;margin:0 0 10px;font-family:Inter,sans-serif;font-weight:600}
+p{margin:0 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hero{background:var(--mint);color:var(--mintink);padding:28px 0 26px}
+.hero .lede{max-width:66ch;font-size:17px}
+.heroGrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center}
+.note{font-size:13px;color:var(--mute)}
+.hero .note{color:var(--mintink);opacity:.85}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:20px}
+.kpi{background:var(--bg);color:var(--ink);border-radius:10px;padding:14px 16px}
+.kpi .l{font-size:13px;color:var(--mute)}
+.kpi .v{font-size:30px;font-weight:700;line-height:1.1;margin:4px 0}
+.kpi .d{font-size:13px}
+.chartBox{background:var(--bg);color:var(--ink);border-radius:12px;padding:16px}
+.up{color:var(--bad)}.down{color:var(--good)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.links{display:flex;gap:18px;overflow-x:auto;padding:14px 0;font-size:14px;white-space:nowrap}
+.links a{color:var(--mute);text-decoration:none;flex:none}.links a:hover{color:var(--ink)}
+section{padding:34px 0 14px;border-bottom:1px solid var(--line)}
+section>.wrap>p.sub{max-width:75ch;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.rows{display:flex;flex-direction:column;gap:9px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 7.6em;gap:10px;align-items:center;font-size:14px}
+.row .t{position:relative;height:18px;background:var(--track);border-radius:4px}
+.row .f{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0}
+.row .bud{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums}
+.row .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stackbar{display:flex;height:34px;border-radius:6px;overflow:hidden;gap:2px;margin:6px 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--mute);font-size:12px;font-family:Inter,sans-serif}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.a{background:light-dark(#fde2e2,#4a1d1d);color:var(--bad)}.pill.e{background:light-dark(#e6f4ea,#173a24);color:var(--good)}
+.pill.w{background:light-dark(#fff1d6,#3d2c0b);color:var(--warn)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;counter-reset:s;margin:14px 0}
+.steps div{border-top:3px solid var(--ink);padding:10px 2px 0;font-size:14px}
+.steps b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:16px;margin-bottom:2px}
+.tier .v{font-family:"Space Grotesk",Inter,sans-serif;font-size:22px;font-weight:700}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tl li b{font-variant-numeric:tabular-nums}
+.big{font-family:"Space Grotesk",Inter,sans-serif;font-size:40px;font-weight:700;line-height:1}
+pre,.scroll{overflow-x:auto}
+pre{background:var(--track);border-radius:8px;padding:12px;font-size:13px;line-height:1.45;margin:6px 0 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+details{margin:8px 0;border-bottom:1px solid var(--line);padding-bottom:8px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;font-size:15px}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:40px;padding:0 14px;cursor:pointer}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+footer{padding:26px 0 44px;font-size:13px;color:var(--mute)}
+footer code{font-size:12px}
+@media(max-width:820px){.heroGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 6.4em}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(min-width:900px){.bar{position:sticky}}@media(max-width:899px){.bar{position:static}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div class="note">FinOps governance, controls and billing · real Nava programs and contract types, synthetic spend, invoices and ledger · November 2026</div>
+  <div class="heroGrid">
+   <div>
+    <h1>Next-day alerts would have caught November's idle GPU 25 days sooner, and every billed dollar now ties to the ledger</h1>
+    <p class="lede">Budgets, anomaly monitors and guardrails as code. An approval path that scales with risk. Cost pools that keep T&amp;M billing and FAR allowability clean. A three-way match of usage, invoices and the general ledger that found eight breaks before close.</p>
+   </div>
+   <div class="chartBox">
+    <h3>Shared non-prod EC2, daily cost</h3>
+    <svg id="inc" height="230" role="img" aria-label="Daily EC2 cost in the shared non-prod account, jumping from about 71 dollars to 235 dollars a day on November 6"></svg>
+    <div class="note" id="incNote"></div>
+   </div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+<nav class="bar"><div class="wrap links scroll">
+ <a href="#budgets">Budgets and alerts</a><a href="#anomalies">Anomalies and incident</a><a href="#governance">Approvals and guardrails</a><a href="#billing">Contract billing</a><a href="#recon">Reconciliation</a><a href="#config">Config files</a>
+</div></nav>
+
+<section id="budgets"><div class="wrap">
+ <h2>Four of ten budgets ran over; forecast alerts warned 9 to 25 days before the overrun</h2>
+ <p class="sub">Each project has a monthly budget with alerts at 50, 80, 100 and 120 percent of actual cost and at 100 percent of forecast. Recurring SaaS fees accrue evenly across the month so they don't trip alerts on day one. The same thresholds are set in AWS Budgets, Azure and GCP budgets, and in a FOCUS-based check for SaaS and AI spend, which has no native budget service.</p>
+ <div class="grid2">
+  <div class="card"><h3>November actual vs budget (line marks 100 %)</h3><div class="rows" id="budRows"></div></div>
+  <div class="card"><h3>Alerts that needed action in November</h3><div class="scroll"><table class="stack" id="alertTbl"></table></div>
+   <p class="note" id="alertNote"></p></div>
+ </div>
+</div></section>
+
+<section id="anomalies"><div class="wrap">
+ <h2>Detection time is the cost driver: 26 days without monitors, 1 day with them</h2>
+ <p class="sub">The anomaly rule from the Terraform (impact at least $100 a day and at least 40 percent above the trailing 14-day median, delivered the day after usage) was replayed against the synthetic billing data.</p>
+ <div class="card scroll"><table class="stack" id="btTbl"></table></div>
+ <div class="grid2">
+  <div class="card"><h3>Worked incident: idle GPU in shared non-prod</h3>
+   <ul class="tl" id="tl"></ul>
+   <p class="note">Excess cost is excluded from client billing as unreasonable (FAR 31.201-3). Full write-up: <code>incidents/FINOPS-INC-2026-12-001_va_gpu_instance.md</code>. People and times are invented.</p></div>
+  <div class="card"><h3>Investigation runbook</h3>
+   <ol id="runbook" style="padding-left:20px;margin:0"></ol>
+   <p class="note">Sev 1: $1,000 a day or more, a T&amp;M ceiling at risk, or suspected compromise; acknowledge within 1 hour. Sev 2: the monitor rule; acknowledge within 4 business hours.</p></div>
+ </div>
+</div></section>
+
+<section id="governance"><div class="wrap">
+ <h2>Most requests are pre-approved; review effort grows with dollars and contract exposure</h2>
+ <div class="steps">
+  <div><b>Request</b>5-minute intake: service, charge code, cost driver, client data, owner, end date</div>
+  <div><b>Auto-check</b>Catalog status, open charge code, ODC allowed on the order, OLM headroom</div>
+  <div><b>Review by tier</b>Engineering lead, FinOps or CFO</div>
+  <div><b>Provision</b>Tags, budget and forecast line created in Terraform</div>
+  <div><b>30-day check</b>Actual vs estimate feeds forecast accuracy</div>
+ </div>
+ <div class="grid3" id="tiers"></div>
+ <div class="grid2">
+  <div class="card"><h3>Guardrails</h3><div class="scroll"><table class="stack" id="grTbl"></table></div></div>
+  <div class="card"><h3>Service catalog</h3><div class="scroll"><table class="stack" id="catTbl"></table></div></div>
+ </div>
+ <div class="card"><h3>RACI</h3><p class="note">R responsible · A accountable · C consulted · I informed</p><div class="scroll"><table id="raciTbl"></table></div></div>
+</div></section>
+
+<section id="billing"><div class="wrap">
+ <h2 id="billH"></h2>
+ <p class="sub">The dashboard spreads shared tools and platform across projects so program leads see their full footprint. Billing can't: under FAR 31.202(a), a cost recovered through the overhead rate cannot also be charged directly to an order. So invoices carry only direct cost, priced at effective cost (commitments amortized, credits applied), never list price.</p>
+ <div class="card"><h3>November technology spend by cost pool</h3><div class="stackbar" id="poolBar"></div><div class="legend" id="poolLeg"></div></div>
+ <div class="grid2">
+  <div class="card"><h3>Management view vs billing view</h3><div class="scroll"><table class="stack" id="viewTbl"></table></div>
+   <p class="note">Billing hold: state contract and VA joint-venture terms aren't public, so they wait on Contracts. Exclusions are open anomalies judged unreasonable.</p></div>
+  <div class="card"><h3>FFP vs T&amp;M</h3>
+   <table class="stack"><thead><tr><th></th><th>T&amp;M order</th><th>FFP order</th></tr></thead><tbody>
+    <tr><td>Cloud and AI</td><td>Reimbursed as materials at actual cost. FAR 16.601(a) names computer usage charges; paid under 52.232-7.</td><td>Inside the fixed price; overruns cut margin.</td></tr>
+    <tr><td>FinOps delivers</td><td>Monthly ODC backup by order, account, service and resource</td><td>Direct job cost and estimate at completion</td></tr>
+    <tr><td>Waste</td><td>Excluded from the invoice</td><td>Reported against margin</td></tr>
+   </tbody></table>
+   <h3 style="margin-top:16px">GSA MAS order-level materials</h3>
+   <p style="font-size:14px">Cloud on the Blue Button and AB2D orders is order-level material under GSAM 552.238-115: capped at 33.33 percent of order value, with three quotes above the $350,000 simplified acquisition threshold unless the purchasing system is approved.</p>
+   <div id="olm"></div></div>
+ </div>
+ <div class="card"><h3>Allowability matrix</h3><div class="scroll"><table class="stack" id="allowTbl"></table></div></div>
+</div></section>
+
+<section id="recon"><div class="wrap">
+ <h2 id="recH"></h2>
+ <p class="sub">Each month, usage from the provider exports is matched to the vendor invoice and to what Accounting posted. Invoices and the general ledger are synthetic, with breaks planted on purpose. Adjusting entries clear them before any ODC is invoiced.</p>
+ <div class="card scroll"><table class="stack" id="recTbl"></table></div>
+ <div class="card"><h3>Breaks and how they were resolved</h3><div class="scroll"><table class="stack" id="brTbl"></table></div></div>
+</div></section>
+
+<section id="config"><div class="wrap">
+ <h2>Config as code</h2>
+ <p class="sub">Terraform, CloudFormation and policy JSON behind the controls above. GovCloud usage is billed through its linked commercial account, so AWS Budgets and anomaly monitors are deployed there. Account ids, emails and amounts are placeholders. The Terraform is format-checked but has not been planned against live accounts.</p>
+ <!--CODE-->
+</div></section>
+
+<footer><div class="wrap">
+ <p>Programs, award ids, contract vehicles and pricing types are public USAspending data. Spend, budgets, invoices, ledger entries, incidents and people are synthetic, built for a FinOps portfolio. FAR and GSAM references are a practitioner's reading, not legal advice; confirm treatment with Contracts and Accounting.</p>
+ <p>Files: <code>finops/governance/</code> (iac, controls, runbooks, incidents, process, billing, reconciliation, governance_workbook.xlsx). Rebuild: <code>python3 governance/scripts/05_governance_controls.py . 2026-11</code> then <code>06_build_page.py .</code></p>
+</div></footer>
+
+<script>
+{
+const D=/*DATA*/null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const usd=(v,dp=0)=>(v<0?'-':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const k=v=>(v<0?'-':'')+'$'+(Math.abs(v)/1000).toFixed(1)+'K';
+const md=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const table=(el,head,rows,right=[])=>{$(el).innerHTML='<thead><tr>'+head.map((h,i)=>`<th${right.includes(i)?' class="r"':''}>${esc(h)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>`<td${right.includes(i)?' class="r"':''}>${c}</td>`).join('')+'</tr>').join('')+'</tbody>'};
+
+const bt=D.backtest, gpu=bt.find(b=>b.service==='Amazon EC2');
+const tm=D.views.filter(v=>v.pricing_type==='T&M').reduce((a,v)=>a+v.billable_odc_usd,0);
+const over=D.budget.filter(b=>b.pct_of_budget>100);
+const avoid=bt.reduce((a,b)=>a+b.avoidable_if_actioned_same_day_usd,0);
+const brk=D.breaks.length, glFix=D.recon.reduce((a,r)=>a+Math.abs(r.gl_vs_invoice_before_usd),0);
+$('kpis').innerHTML=[
+ ['November technology spend',k(D.total),'cloud, tools, tokens, platform'],
+ ['Billable T&M ODCs',k(tm),'Blue Button and AB2D, direct cost only'],
+ ['Avoidable anomaly cost',k(avoid),'with next-day alerts on 3 incidents'],
+ ['Budgets over 100 %',over.length+' of '+D.budget.length,over.map(b=>b.project).join(', ')],
+ ['Reconciliation breaks',brk+' found',k(glFix)+' of ledger vs invoice gaps cleared']
+].map(([l,v,d])=>`<div class="kpi"><div class="l">${esc(l)}</div><div class="v num">${esc(v)}</div><div class="d note">${esc(d)}</div></div>`).join('');
+
+// hero incident chart
+const S=D.incident.series.map(([d,v])=>({d,v}));
+function drawInc(){const svg=$('inc'),W=svg.clientWidth||600,H=230,L=44,R=10,T=26,B=26;
+ const max=Math.max(...S.map(p=>p.v))*1.15,x=i=>L+i*(W-L-R)/(S.length-1),y=v=>T+(H-T-B)*(1-v/max);
+ const idx=d=>S.findIndex(p=>p.d===d);
+ let g='';[0,100,200].forEach(t=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">$${t}</text>`});
+ const pts=S.map((p,i)=>`${x(i)},${y(p.v)}`).join(' ');
+ const ia=idx(gpu.started),ib=idx(gpu.alert_with_controls);
+ const area=`${x(ia)},${y(S[ia].v)} `+S.slice(ia).map((p,i)=>`${x(ia+i)},${y(p.v)}`).join(' ')+` ${x(S.length-1)},${y(71)} ${x(ia)},${y(71)}`;
+ g+=`<polygon points="${area}" fill="var(--s8)" opacity=".18"/>`;
+ g+=`<polyline points="${pts}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+ const lab=(i,txt,anchor,dy)=>`<line x1="${x(i)}" x2="${x(i)}" y1="${T-6}" y2="${H-B}" stroke="var(--s1)" stroke-dasharray="3 3"/><text x="${x(i)+(anchor==='end'?-4:4)}" y="${T-10+dy}" text-anchor="${anchor}" style="fill:var(--ink);font-weight:600">${esc(txt)}</text>`;
+ g+=lab(ib,'Alert with controls, '+md(gpu.alert_with_controls),'start',0);
+ g+=`<text x="${W-R}" y="${y(S[S.length-1].v)-10}" text-anchor="end" style="fill:var(--bad);font-weight:600">Found at month-end review, ${md(gpu.found_without_controls)}</text>`;
+ [0,ia,S.length-1].forEach(i=>g+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i===0?'start':i===S.length-1?'end':'middle'}">${md(S[i].d)}</text>`);
+ svg.innerHTML=g}
+const ro=new ResizeObserver(drawInc);ro.observe($('inc'));
+$('incNote').textContent=`A g5.12xlarge left running added about $163 a day: ${usd(gpu.excess_cost_usd)} of excess in November, of which ${usd(gpu.avoidable_if_actioned_same_day_usd)} was avoidable with a next-day alert. Shaded area is the excess.`;
+
+// budgets
+const bmax=Math.max(...D.budget.map(b=>Math.max(b.actual_usd,b.budget_usd)));
+$('budRows').innerHTML=D.budget.slice().sort((a,b)=>b.pct_of_budget-a.pct_of_budget).map(b=>{const c=b.pct_of_budget>100?'var(--s8)':b.pct_of_budget>=90?'var(--s4)':'var(--s1)';
+ return `<div class="row"><span class="n" title="${esc(b.project)}">${esc(b.project)}</span><span class="t"><span class="f" style="width:${b.actual_usd/bmax*100}%;background:${c}"></span><span class="bud" style="left:${b.budget_usd/bmax*100}%"></span></span><span class="v">${b.pct_of_budget.toFixed(0)}% · ${k(b.actual_usd)}</span></div>`}).join('');
+const sig=D.alerts.filter(a=>a.alert_type==='FORECASTED'||a.threshold_pct>=100);
+table('alertTbl',['Date','Project','Alert','Value','Routed to'],sig.map(a=>[esc(md(a.alert_date)),esc(a.project),`<span class="pill ${a.alert_type==='FORECASTED'?'w':'a'}">${a.alert_type==='FORECASTED'?'Forecast':'Actual'} ${a.threshold_pct}%</span>`,esc(k(a.value_usd)),esc(a.routed_to)]),[3]);
+$('alertNote').textContent=`${D.alerts_total} alerts fired in November in all; the other ${D.alerts_total-sig.length} were 50 and 80 percent notices to project leads. Full log: controls/budget_alert_log.csv.`;
+
+// anomaly backtest
+table('btTbl',['Anomaly','Project','Started','Found without controls','Alert with controls','Excess cost','Avoidable'],bt.map(b=>[esc(b.anomaly),esc(b.project+' · '+b.environment),esc(md(b.started)),`${esc(md(b.found_without_controls))} <span class="pill a">${b.days_to_find_without} days</span>`,`${esc(md(b.alert_with_controls))} <span class="pill e">${b.days_to_alert_with} day</span>`,esc(usd(b.excess_cost_usd)),esc(usd(b.avoidable_if_actioned_same_day_usd))]),[5,6]);
+$('tl').innerHTML=[['Nov 6','g5.12xlarge launched for a one-day fine-tune test, with only a name tag, in shared non-prod'],['Nov 7','With controls: service and account anomaly monitors fire (+$163 a day, +230 %)'],['Nov 11','va-claims-ai forecast passes 100 % of budget'],['Nov 24','Actual passes 100 %, then 120 % on Nov 28'],['Dec 2','Month-end review finds it; owner traced from the CloudTrail launch event; snapshot taken and instance stopped'],['Dec 8','Billing exclusion posted; tag, GPU and instance-size guardrails merged; closed']].map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('');
+$('runbook').innerHTML=['Acknowledge in the alert thread and open a ticket','Size it: baseline, daily excess, start date (FOCUS query)','Find the resource: service, usage type, resource id, API key','Find the owner: tags, account map, CloudTrail or Activity Log caller','Classify: expected, waste, defect, pricing or security','Contain with the owner: stop, scale down, cap, revoke','Close the control gap with an IaC or policy change','Account for it: quantify excess, exclude from T&M billing, note in the FFP estimate at completion','Write up and add to the monthly spend review'].map(s=>`<li style="margin-bottom:4px;font-size:14px">${esc(s)}</li>`).join('');
+
+// governance
+$('tiers').innerHTML=[['Tier 1','Under $1K a month, catalog service, existing vendor','Engineering lead','Same day'],['Tier 2','$1K to $10K a month, restricted items (GPU, Bedrock, Azure OpenAI, AI keys) or a new SaaS vendor','FinOps manager, with Security and Contracts consulted','2 business days'],['Tier 3','Over $10K a month, any commitment purchase, AI on client data, or a new ODC line on a contract','CFO or delegate, after Contracts confirms allowability','5 business days']].map(([t,w,a,s])=>`<div class="card tier"><div class="v">${esc(t)}</div><p style="font-size:14px">${esc(w)}</p><div class="note">Approver: ${esc(a)} · ${esc(s)}</div></div>`).join('');
+table('grTbl',['Guardrail','Where','Stops'],[
+ ['Required project, env and team tags','AWS tag policy and SCP; Azure Policy deny and inherit','Unattributable spend'],
+ ['GPU and 12xlarge+ only for approved principals, never in dev','SCP; Azure allowed VM sizes','Idle GPU'],
+ ['Approved foundation models only','SCP on Bedrock invoke','Unbudgeted model use'],
+ ['Commitments bought only by the FinOps role','SCP','Uncoordinated Savings Plans'],
+ ['Daily cap on non-prod Log Analytics','Azure Policy deny','Debug-logging blow-ups'],
+ ['Approved GovCloud regions only','SCP','Shadow environments'],
+ ['Non-prod compute freeze at 120 % of budget','Budget action, manual approval','Runaway non-prod'],
+ ['One AI workspace per project with spend limits','Anthropic and OpenAI org settings','Untraceable token spend']].map(r=>r.map(esc)));
+table('catTbl',['Service','Status','Conditions'],D.catalog.map(c=>[esc(c.provider+' '+c.service),`<span class="pill ${c.status==='Approved'?'e':'w'}">${esc(c.status)}</span>`,esc(c.conditions)]));
+const rc=D.raci;table('raciTbl',rc.columns.map(c=>c.replace(/_/g,' ')),rc.data.map(r=>r.map((c,i)=>i===0?esc(c):(String(c).includes('A')?`<b>${esc(c)}</b>`:esc(c)))));
+
+// billing
+$('billH').textContent=`${k(tm)} of November spend is billable on T&M orders; ${k(D.pools.find(p=>p.cost_pool.startsWith('Direct - billing hold')).effective_cost_usd)} waits on contract terms`;
+const pc=['var(--s1)','var(--s3)','var(--s4)','var(--s7)','var(--s2)','var(--s5)','var(--s8)'];
+$('poolBar').innerHTML=D.pools.map((p,i)=>`<span title="${esc(p.cost_pool)}: ${esc(usd(p.effective_cost_usd))}" style="width:${p.share_pct}%;background:${pc[i]}"></span>`).join('');
+$('poolLeg').innerHTML=D.pools.map((p,i)=>`<span><i style="background:${pc[i]}"></i>${esc(p.cost_pool)} · ${esc(k(p.effective_cost_usd))} (${p.share_pct}%)</span>`).join('');
+const vv=D.views.filter(v=>v.direct_cost_usd>0);
+table('viewTbl',['Project','Pricing','Management view','Direct','Exclusion','Billable now'],vv.map(v=>[esc(v.project),esc(v.pricing_type),esc(k(v.management_view_usd)),esc(k(v.direct_cost_usd)),v.reasonableness_exclusion_usd?`<span class="up">${esc(k(v.reasonableness_exclusion_usd))}</span>`:'',v.billable_odc_usd?`<b>${esc(k(v.billable_odc_usd))}</b>`:'<span class="note">'+(v.pricing_type==='FFP'?'absorbed':'hold')+'</span>']),[2,3,4,5]);
+$('olm').innerHTML=D.olm.map(o=>`<div class="row"><span class="n">${esc(o.project)}</span><span class="t"><span class="f" style="width:${Math.max(o.annualized_pct_of_order/33.33*100,1)}%;background:var(--s1)"></span><span class="bud" style="left:calc(100% - 2px)"></span></span><span class="v">${o.annualized_pct_of_order}% of 33%</span></div>`).join('')+'<p class="note" style="margin-top:8px">Annualized ODCs against obligated order value. The cap is not binding; the three-quote rule is the open question for Contracts.</p>';
+table('allowTbl',['Cost','Example','Treatment','Reference','On T&M'],D.allow.map(a=>[esc(a.cost_category),esc(a.example_in_this_dataset),esc(a.default_treatment),esc(a.far_reference),esc(a.billable_on_tm_order)]));
+
+// reconciliation
+$('recH').textContent=`Eight breaks found, ${usd(glFix)} of ledger-to-invoice gaps cleared before close`;
+table('recTbl',['Vendor','Usage data','Invoice','Ledger before','Ledger after','Breaks','Status'],D.recon.map(r=>[esc(r.vendor),esc(usd(r.usage_total_usd)),esc(usd(r.invoice_total_usd)),Math.abs(r.gl_vs_invoice_before_usd)>0.05?`<span class="up">${esc(usd(r.gl_before_usd))}</span>`:esc(usd(r.gl_before_usd)),esc(usd(r.gl_after_usd)),esc(r.breaks||'none'),`<span class="pill ${r.status.startsWith('Tied')?'e':'w'}">${esc(r.status)}</span>`]),[1,2,3,4]);
+table('brTbl',['ID','Vendor','Break','Amount','Root cause','Fix','Billing impact'],D.breaks.map(b=>[esc(b.id),esc(b.vendor),esc(b.type),esc(usd(Math.abs(b.amount_usd),2)),esc(b.root_cause),esc(b.resolution),esc(b.billing_impact)]),[3]);
+
+// copy buttons
+document.querySelectorAll('button.cp').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1600)}));
+}
+</script>
+</body>
+</html>

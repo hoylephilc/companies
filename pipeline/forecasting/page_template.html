@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinOps budget and forecast</title>
+<meta name="claude:search" content="A FinOps budgeting and forecasting page for a government digital services firm's technology spend, using real public contract data and synthetic billing data. Compare the fiscal-year budget with low, base, high and managed forecasts by contract, track ODC ceilings, adjust roadmap cost drivers, review a budget risk register and a prioritized cloud savings backlog. Black and white layout with a mint headline band, line and waterfall charts, a risk heat map and tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0e0f0f);--ink:light-dark(#111111,#efefef);--mute:light-dark(#5f6368,#a3a7ab);
+ --line:light-dark(#e4e6e8,#2a2d2f);--card:light-dark(#ffffff,#161818);--mint:light-dark(#b8f5d0,#123d29);--mintink:light-dark(#0b3a22,#b8f5d0);
+ --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);
+ --s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263);--track:light-dark(#f1f3f4,#202324);
+ --bad:light-dark(#c62828,#ff7a7a);--good:light-dark(#1b7f3a,#5fd38a);--warn:light-dark(#9a6200,#f2b84b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.05;margin:6px 0 14px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.15;margin:0 0 4px}
+h3{font-size:16px;margin:0 0 10px;font-family:Inter,sans-serif;font-weight:600}
+p{margin:0 0 10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hero{background:var(--mint);color:var(--mintink);padding:28px 0 22px}
+.hero .lede{max-width:72ch;font-size:17px}
+.note{font-size:13px;color:var(--mute)}
+.hero .note{color:var(--mintink);opacity:.85}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--bg);color:var(--ink);border-radius:10px;padding:14px 16px}
+.kpi .l{font-size:13px;color:var(--mute)}
+.kpi .v{font-size:30px;font-weight:700;line-height:1.1;margin:4px 0;font-family:"Space Grotesk",Inter,sans-serif}
+.kpi .d{font-size:13px}
+.up{color:var(--bad)}.down{color:var(--good)}.flat{color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;padding:12px 0;align-items:end}
+.filters label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:3px}
+select,button,textarea,input{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
+select{min-height:44px;padding:0 10px;max-width:260px}
+button{min-height:44px;padding:0 14px;cursor:pointer;font-weight:500}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.links{display:flex;gap:16px;overflow-x:auto;padding:0 0 10px;font-size:14px;white-space:nowrap}
+.links a{color:var(--mute);text-decoration:none;flex:none}.links a:hover{color:var(--ink)}
+section{padding:30px 0 10px;border-bottom:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-bottom:8px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 6.6em;gap:10px;align-items:center;font-size:14px}
+.row .t{position:relative;height:18px;background:var(--track);border-radius:4px}
+.row .f{position:absolute;top:0;bottom:0;border-radius:3px}
+.row .mk{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums}
+.row .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row.tot .n,.row.tot .v{font-weight:700}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--mute);font-size:12px;font-family:Inter,sans-serif}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 10px;border-radius:8px;opacity:0;transition:opacity .1s;z-index:20;max-width:280px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.Red{background:light-dark(#fde2e2,#4a1d1d);color:var(--bad)}.pill.Amber{background:light-dark(#fff1d6,#3d2e0d);color:var(--warn)}
+.pill.Green{background:light-dark(#e6f4ea,#173a24);color:var(--good)}.pill.Grey{background:var(--track);color:var(--mute)}
+.heat{display:grid;grid-template-columns:2.2em repeat(5,minmax(0,1fr));gap:4px;font-size:12px}
+.heat div{min-height:56px;border-radius:6px;padding:4px;display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start}
+.heat .ax{min-height:0;color:var(--mute);background:none;align-items:center;justify-content:center}
+.heat b{font-weight:600;background:var(--bg);color:var(--ink);border-radius:4px;padding:0 4px;height:20px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 8.5em 4em;gap:10px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.sl input{width:100%;accent-color:var(--s1);min-height:44px;border:0;background:none}
+.flags{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.flags div{display:grid;grid-template-columns:4.4em minmax(0,1fr) auto;gap:10px;align-items:baseline}
+pre,.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere;font-size:13px}
+details{margin:14px 0}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;min-height:140px;padding:10px;font-family:ui-monospace,monospace;font-size:13px}
+ul{padding-left:20px;margin:6px 0 12px}li{margin:3px 0}
+footer{padding:26px 0 40px;font-size:13px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 5.6em}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.sl{grid-template-columns:minmax(0,1fr) 7em 3.4em}}
+@media(min-width:900px){html{scroll-padding-top:140px}}
+@media(max-width:899px){.bar{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div class="note">FinOps · Budgeting, forecasting and cost optimization · Real Nava programs from public data, synthetic spend, budgets, roadmaps and risks</div>
+  <h1 id="headline">Budget and forecast</h1>
+  <p class="lede" id="lede"></p>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+
+<div class="bar"><div class="wrap">
+ <div class="filters">
+  <label>Program<select id="f-proj"></select></label>
+  <button id="reset" type="button">Reset drivers</button>
+  <button id="copy" type="button">Copy forecast as CSV</button>
+ </div>
+ <nav class="links"><a href="#forecast">Forecast</a><a href="#contracts">Contracts</a><a href="#ceilings">ODC ceilings</a><a href="#roadmap">Roadmap drivers</a><a href="#risks">Risk register</a><a href="#savings">Savings backlog</a><a href="#accuracy">Accuracy</a><a href="#method">Method</a></nav>
+</div></div>
+
+<main class="wrap">
+ <section id="forecast">
+  <h2 id="fc-h">FY27 forecast against budget</h2>
+  <p class="note">Federal fiscal year 2027 (Oct 2026 to Sep 2027) plus Oct to Dec 2027. Actuals through November 2026, fully allocated. Hover the chart for monthly values.</p>
+  <div class="grid2">
+   <div class="card"><div class="legend"><span><i style="background:var(--ink)"></i>Actual</span><span><i style="background:var(--s1)"></i>Base forecast</span><span><i style="background:var(--s3)"></i>Managed (after savings)</span><span><i style="background:var(--s1);opacity:.18"></i>Low to high scenario</span><span><i style="background:var(--s2)"></i>Budget</span></div><svg id="ch-fc" height="300" role="img" aria-label="Monthly spend: actual, forecast scenarios and budget"></svg></div>
+   <div class="card"><h3>Early warnings this month</h3><div class="flags" id="flags"></div><p class="note" style="margin-top:12px">Rules run on November close: month over budget by more than 5%, FY27 forecast over budget, ODC forecast above 95% of ceiling, period of performance ending within four months, unallocated share above 2%.</p></div>
+  </div>
+ </section>
+
+ <section id="contracts">
+  <h2>Contract-level budget to actual</h2>
+  <p class="note">Programs, award ids, pricing and period-of-performance dates are real public data from USAspending. Budgets, actuals and forecasts are synthetic. EAC is the estimate at completion for FY27: actuals to date plus the remaining forecast.</p>
+  <div class="card"><h3>FY27 estimate at completion against budget</h3><div class="legend"><span><i style="background:var(--s1)"></i>Base EAC</span><span><i style="background:var(--s3)"></i>Managed EAC</span><span><i style="background:var(--ink);width:3px"></i>FY27 budget</span></div><div class="rows" id="eac-rows"></div></div>
+  <div class="card scroll"><table id="tb-bva"></table></div>
+ </section>
+
+ <section id="ceilings">
+  <h2>T&amp;M ODC ceilings</h2>
+  <p class="note">On time-and-materials orders, cloud and AI usage is billed as other direct costs up to a ceiling. Only direct, tagged cloud and token spend counts; shared platform costs are recovered through indirect rates instead. Ceilings are synthetic.</p>
+  <div class="grid2" id="odc"></div>
+ </section>
+
+ <section id="roadmap">
+  <h2>From roadmap to cost</h2>
+  <p class="note">Each engineering roadmap item and usage driver is turned into a monthly cost delta (all synthetic). Drag a slider to scale a driver; the forecast, contract table and headline update.</p>
+  <div class="grid2">
+   <div class="card"><h3>Bridge from FY27 budget to forecast</h3><div class="legend"><span><i style="background:var(--s8)"></i>Adds cost</span><span><i style="background:var(--s3)"></i>Reduces cost</span><span><i style="background:var(--ink)"></i>Total</span></div><div class="rows" id="wf"></div></div>
+   <div class="card"><h3>Driver assumptions</h3><div id="sliders"></div></div>
+  </div>
+  <div class="card scroll"><table class="stack" id="tb-rm"></table></div>
+ </section>
+
+ <section id="risks">
+  <h2 id="risk-h">Budget risk register</h2>
+  <p class="note">Exposure is likelihood times FY27 dollar impact. Impacts come from the forecast model where possible. Red is exposure of $15K or more, amber $5K or more.</p>
+  <div class="grid2">
+   <div class="card"><h3>Likelihood and impact</h3><div class="heat" id="heat"></div><p class="note" style="margin-top:8px">Impact bands: under $5K, $5K to 15K, 15K to 30K, 30K to 60K, over 60K.</p></div>
+   <div class="card"><h3>Exposure by risk</h3><div class="rows" id="risk-rows"></div></div>
+  </div>
+  <div class="card"><table class="stack" id="tb-risk"></table></div>
+ </section>
+
+ <section id="savings">
+  <h2 id="sv-h">Savings backlog</h2>
+  <p class="note">Open items from the optimization tracker plus new opportunities found in the November billing data. Priority is risk-adjusted annual savings divided by effort. The seven optimizations already realized are shown separately and are already in the actuals.</p>
+  <div class="grid3">
+   <div class="card"><h3>Pipeline by status, monthly</h3><div class="rows" id="sv-status"></div></div>
+   <div class="card"><h3>By lever, monthly</h3><div class="rows" id="sv-lever"></div></div>
+   <div class="card"><h3>Who benefits</h3><div class="rows" id="sv-ben"></div><p class="note" style="margin-top:10px">Savings on T&amp;M orders lower what the client is billed; on fixed-price orders they go to Nava's margin; on shared costs they lower indirect rates.</p></div>
+  </div>
+  <div class="card scroll"><table id="tb-sv"></table></div>
+  <div class="grid2">
+   <div class="card"><h3>Realized savings by month</h3><svg id="ch-real" height="200" role="img" aria-label="Realized savings by month"></svg></div>
+   <div class="card scroll"><h3>Already realized</h3><table id="tb-real"></table></div>
+  </div>
+ </section>
+
+ <section id="accuracy">
+  <h2>Forecast accuracy</h2>
+  <p class="note">One-month-ahead backtest from the reporting pipeline. Portfolio accuracy is 1 minus the absolute error of the total; project-weighted accuracy sums each program's absolute error. Targets: 95% portfolio, 90% project-weighted.</p>
+  <div class="card"><div class="rows" id="acc"></div></div>
+ </section>
+
+ <section id="method">
+  <h2>Method and assumptions</h2>
+  <div class="grid2">
+   <div>
+    <h3>How the forecast is built</h3>
+    <ul>
+     <li><b>Run rate:</b> November allocated spend per program and category, with the excess cost of open anomalies taken out.</li>
+     <li><b>Organic AI growth:</b> token spend grows at its observed Aug to Nov rate, capped at 3% a month. VA and Nava Labs use their own drivers instead.</li>
+     <li><b>Roadmap drivers:</b> fifteen synthetic roadmap items, each a volume times a unit cost, or a dated price or capacity change.</li>
+     <li><b>Open anomalies:</b> the VA GPU instance and Illinois debug logging keep costing money until mid-December in the base case, and until February in the high case.</li>
+     <li><b>Scenarios:</b> low scales cost-adding drivers to 70% and AI growth to half; high scales drivers to 140% and AI growth to 150%.</li>
+     <li><b>Managed:</b> base minus every open backlog item, weighted by confidence, from its target month (half in the first month).</li>
+    </ul>
+   </div>
+   <div>
+    <h3>What's real and what's synthetic</h3>
+    <ul>
+     <li><b>Real:</b> program names, award ids, contract vehicles, pricing type and period-of-performance dates (USAspending, pulled 2026-12-12).</li>
+     <li><b>Synthetic:</b> every dollar of spend, the FY27 budget plan, roadmap items, ODC ceilings, utilization figures, seat counts, risks and savings estimates.</li>
+     <li><b>Files:</b> <code>finops/forecasting/</code> holds the script, inputs, outputs and the Excel workbook.</li>
+    </ul>
+    <details><summary>Use your own model output</summary>
+     <p class="note">Run <code>build_forecast.py</code> on real exports, then paste <code>output/forecast_data.json</code> here to redraw the page.</p>
+     <textarea id="paste" aria-label="Paste forecast_data.json"></textarea>
+     <p><button id="load" type="button">Load pasted data</button> <span class="note" id="load-msg"></span></p>
+    </details>
+   </div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">Synthetic spend data for a portfolio demonstration. Public contract facts from USAspending.gov. Not Nava's actual budget, costs or risks.</div></footer>
+<div class="tip" id="tip"></div>
+
+<script>
+{
+let D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd = v => (v < 0 ? '−$' : '$') + Math.abs(v).toLocaleString('en-US', {maximumFractionDigits: 0});
+const k = v => { const a = Math.abs(v), s = v < 0 ? '−' : ''; return a >= 1e6 ? `${s}$${(a/1e6).toFixed(2)}M` : a >= 1e3 ? `${s}$${(a/1e3).toFixed(a >= 1e5 ? 0 : 1)}K` : `${s}$${a.toFixed(0)}`; };
+const pct = (v, d = 1) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 100).toFixed(d) + '%';
+const MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mlab = m => MN[+m.slice(5) - 1] + ' ' + m.slice(2, 4);
+const tip = $('tip');
+const showTip = (e, h) => { tip.innerHTML = h; tip.style.opacity = 1; const x = Math.min(e.clientX + 14, innerWidth - 290); tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px'; };
+const hideTip = () => tip.style.opacity = 0;
+let scale = {}, P = 'all';
+
+function projMatch(field) { return P === 'all' || String(field || '').split(',').map(s => s.trim()).includes(P) || (field === 'Several' && P !== 'Unallocated'); }
+
+function rmDelta(p) {  // extra $ per forecast month from slider changes, for program p or all
+  const out = D.fc_months.map(() => 0);
+  for (const r of D.roadmap_raw) {
+    const f = (scale[r.g] ?? 1) - 1; if (!f) continue;
+    if (p !== 'all' && r.p !== p) continue;
+    r.s.forEach((v, i) => out[i] += v * f);
+  }
+  return out;
+}
+function seriesFor(p) {
+  const src = p === 'all' ? D.portfolio : D.by_project[p];
+  const dl = rmDelta(p);
+  return src.map(r => { const i = D.fc_months.indexOf(r.month); const d = i >= 0 ? dl[i] : 0;
+    const o = {...r}; if (i >= 0) for (const s of ['low','base','high','managed']) o[s] = r[s] + d; return o; });
+}
+function bvaRows() {
+  return D.bva.map(b => { const dl = rmDelta(b.project).slice(0, 10).reduce((a, c) => a + c, 0);
+    const o = {...b, eac_base: b.eac_base + dl, eac_managed: b.eac_managed + dl, eac_low: b.eac_low + dl, eac_high: b.eac_high + dl};
+    o.variance_at_completion = o.fy27_budget - o.eac_base;
+    o.eac_vs_budget_pct = o.fy27_budget ? o.eac_base / o.fy27_budget - 1 : null; return o; });
+}
+
+function hero() {
+  const B = bvaRows(), sel = P === 'all' ? B : B.filter(b => b.project === P);
+  const sum = key => sel.reduce((a, b) => a + (b[key] || 0), 0);
+  const bud = sum('fy27_budget'), base = sum('eac_base'), man = sum('eac_managed'), low = sum('eac_low'), high = sum('eac_high');
+  const ytdA = sum('ytd_actual'), ytdB = sum('ytd_budget');
+  const S = D.summary, nm = P === 'all' ? 'Technology spend' : D.names[P];
+  const rk = D.risks.filter(r => projMatch(r.project)), bl = D.backlog.filter(b => projMatch(b.project));
+  const exp = rk.reduce((a, r) => a + r.exposure_usd, 0), pipe = bl.reduce((a, b) => a + b.risk_adj_annual_usd, 0);
+  const over = base - bud;
+  $('headline').textContent = bud ? (over > 0
+    ? `${nm} is on track to finish FY27 ${k(over)} over budget; the savings backlog ${man <= bud ? 'brings it back under' : 'closes ' + k(base - man) + ' of the gap'}`
+    : `${nm} is forecast to finish FY27 ${k(-over)} under budget`) : `${nm} has no FY27 budget: ${k(base)} forecast`;
+  $('lede').textContent = `Base forecast ${k(base)} against a ${k(bud)} budget (${bud ? pct(base / bud - 1) : 'n/a'}), with a range of ${k(low)} to ${k(high)}. Acting on the ${bl.length} open savings items gives a managed forecast of ${k(man)}. ${rk.length} budget risks carry ${k(exp)} of expected exposure. Synthetic data, as of November 2026 close.`;
+  const acc = S.accuracy_last;
+  const kp = [
+    ['FY27 budget', k(bud), `YTD ${k(ytdA)} vs ${k(ytdB)} plan`, ytdA > ytdB ? 'up' : 'down'],
+    ['Base forecast (EAC)', k(base), bud ? `${pct(base / bud - 1)} vs budget` : 'no budget', base > bud ? 'up' : 'down'],
+    ['Managed forecast', k(man), bud ? `${pct(man / bud - 1)} vs budget` : '', man > bud ? 'up' : 'down'],
+    ['Risk exposure', k(exp), `${rk.filter(r => r.rag === 'Red').length} red of ${rk.length} risks`, 'flat'],
+    ['Savings pipeline', k(pipe) + '/yr', `risk-adjusted, ${bl.length} items`, 'flat'],
+    ['Realized savings', k(S.realized_last_month) + '/mo', `${k(S.realized_to_date)} to date, ${S.realized_count} items`, 'down'],
+    ['Forecast accuracy', (acc.portfolio_accuracy * 100).toFixed(1) + '%', `Nov portfolio; project-weighted ${(acc.project_weighted_accuracy * 100).toFixed(1)}%`, 'flat'],
+  ];
+  $('kpis').innerHTML = kp.map(([l, v, d, c]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d ${c}">${esc(d)}</div></div>`).join('');
+}
+
+function fcChart() {
+  const svg = $('ch-fc'), W = svg.clientWidth || 600, H = 300, m = {l: 54, r: 10, t: 10, b: 28};
+  const S = seriesFor(P);
+  $('fc-h').textContent = (P === 'all' ? 'FY27 forecast against budget' : `${D.names[P]}: forecast against budget`);
+  const vals = S.flatMap(r => [r.actual, r.low, r.high, r.budget, r.managed]).filter(v => v != null);
+  const mx = Math.max(...vals) * 1.04, mnv = Math.min(...vals) * 0.9;
+  const x = i => m.l + (W - m.l - m.r) * (i + .5) / S.length, y = v => m.t + (H - m.t - m.b) * (1 - (v - mnv) / (mx - mnv));
+  const ln = (key, f = () => true) => S.map((r, i) => r[key] != null && f(r) ? [x(i), y(r[key])] : null);
+  const path = pts => { let d = '', pen = false; for (const p of pts) { if (!p) { pen = false; continue; } d += (pen ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1); pen = true; } return d; };
+  const lastA = S.findLastIndex(r => r.actual != null);
+  const bridge = key => { const pts = ln(key); if (lastA >= 0 && pts[lastA + 1]) pts[lastA] = [x(lastA), y(S[lastA].actual)]; return pts; };
+  const band = S.map((r, i) => r.high != null ? [x(i), y(r.high), y(r.low)] : null).filter(Boolean);
+  let g = '';
+  const ticks = 4; for (let t = 0; t <= ticks; t++) { const v = mnv + (mx - mnv) * t / ticks; g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${k(v)}</text>`; }
+  const fyEnd = S.findIndex(r => r.month === '2027-09');
+  if (fyEnd > 0) g += `<line x1="${x(fyEnd) + (x(1) - x(0)) / 2}" x2="${x(fyEnd) + (x(1) - x(0)) / 2}" y1="${m.t}" y2="${H - m.b}" stroke="var(--mute)" stroke-dasharray="2 3"/><text x="${x(fyEnd) + (x(1) - x(0)) / 2 + 4}" y="${m.t + 10}">FY28</text>`;
+  if (band.length) g += `<path d="M${band.map(p => p[0] + ',' + p[1]).join('L')}L${band.slice().reverse().map(p => p[0] + ',' + p[2]).join('L')}Z" fill="var(--s1)" opacity=".15"/>`;
+  g += `<path d="${path(S.map((r, i) => r.budget != null ? [x(i), y(r.budget)] : null))}" fill="none" stroke="var(--s2)" stroke-width="2" stroke-dasharray="6 4"/>`;
+  g += `<path d="${path(bridge('base'))}" fill="none" stroke="var(--s1)" stroke-width="2.5"/>`;
+  g += `<path d="${path(bridge('managed'))}" fill="none" stroke="var(--s3)" stroke-width="2.5"/>`;
+  g += `<path d="${path(ln('actual'))}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+  S.forEach((r, i) => { if (r.actual != null) g += `<circle cx="${x(i)}" cy="${y(r.actual)}" r="3" fill="var(--ink)"/>`; });
+  const step = W < 520 ? 3 : 2;
+  S.forEach((r, i) => { if (i % step === 0) g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${mlab(r.month)}</text>`; });
+  S.forEach((r, i) => g += `<rect x="${x(i) - (x(1) - x(0)) / 2}" y="${m.t}" width="${x(1) - x(0)}" height="${H - m.t - m.b}" fill="transparent" data-i="${i}"/>`);
+  svg.innerHTML = g;
+  svg.querySelectorAll('rect[data-i]').forEach(el => { el.onmousemove = e => { const r = S[+el.dataset.i];
+    showTip(e, `<b>${mlab(r.month)}</b><br>` + (r.actual != null ? `Actual ${usd(r.actual)}<br>` : `Base ${usd(r.base)}<br>Managed ${usd(r.managed)}<br>Range ${usd(r.low)} to ${usd(r.high)}<br>`) + (r.budget != null ? `Budget ${usd(r.budget)}` : 'Budget not set')); };
+    el.onmouseleave = hideTip; });
+}
+
+function flags() {
+  const f = D.flags.filter(x => P === 'all' || x.project.startsWith(D.names[P]) || x.project === 'All');
+  $('flags').innerHTML = f.length ? f.map(x => `<div><span class="pill ${x.severity}">${x.severity}</span><span>${esc(x.rule)}: <b>${esc(x.project)}</b></span><span class="num">${esc(x.value)}</span></div>`).join('') : '<p class="note">No flags for this program.</p>';
+}
+
+function contracts() {
+  const B = bvaRows().filter(b => P === 'all' || b.project === P);
+  const mx = Math.max(...B.flatMap(b => [b.eac_base, b.fy27_budget]));
+  $('eac-rows').innerHTML = B.map(b => `<div class="row"><span class="n" title="${esc(b.program)}">${esc(b.short)}</span><span class="t">
+    <span class="f" style="left:0;width:${b.eac_base / mx * 100}%;background:var(--s1);opacity:.85;top:0;bottom:50%"></span>
+    <span class="f" style="left:0;width:${b.eac_managed / mx * 100}%;background:var(--s3);top:50%;bottom:0"></span>
+    ${b.fy27_budget ? `<span class="mk" style="left:${b.fy27_budget / mx * 100}%"></span>` : ''}</span>
+    <span class="v ${b.eac_vs_budget_pct > 0 ? 'up' : 'down'}">${b.eac_vs_budget_pct == null ? 'no budget' : pct(b.eac_vs_budget_pct)}</span></div>`).join('');
+  const st = b => b.fy27_budget ? (b.eac_vs_budget_pct > .05 || b.nov_vs_budget_pct > .15 ? 'Red' : b.eac_vs_budget_pct > 0 || b.nov_vs_budget_pct > .05 ? 'Amber' : 'Green') : 'Grey';
+  $('tb-bva').innerHTML = `<thead><tr><th>Program</th><th>Award</th><th>Pricing</th><th>PoP ends</th><th class="r">FY27 budget</th><th class="r">YTD actual</th><th class="r">YTD var</th><th class="r">Base EAC</th><th class="r">Managed EAC</th><th class="r">Variance at completion</th><th>Status</th><th>Overrun borne by</th></tr></thead><tbody>` +
+    B.map(b => `<tr><td>${esc(b.short)}</td><td><code>${esc(b.award_id)}</code></td><td>${esc(b.pricing)}</td><td>${esc(b.pop_current_end)}</td><td class="r">${usd(b.fy27_budget)}</td><td class="r">${usd(b.ytd_actual)}</td><td class="r ${b.ytd_variance > 0 ? 'up' : 'down'}">${usd(b.ytd_variance)}</td><td class="r">${usd(b.eac_base)}</td><td class="r">${usd(b.eac_managed)}</td><td class="r ${b.variance_at_completion < 0 ? 'up' : 'down'}">${usd(b.variance_at_completion)}</td><td><span class="pill ${st(b)}">${st(b) === 'Grey' ? 'No budget' : st(b)}</span></td><td>${esc(b.overrun_borne_by)}</td></tr>`).join('') + '</tbody>' +
+    (P === 'all' ? `<tfoot><tr><th>Total</th><th></th><th></th><th></th>${['fy27_budget','ytd_actual','ytd_variance','eac_base','eac_managed','variance_at_completion'].map(c => `<th class="r">${usd(B.reduce((a, b) => a + b[c], 0))}</th>`).join('')}<th></th><th></th></tr></tfoot>` : '');
+}
+
+function ceilings() {
+  const O = D.odc_series.filter(o => P === 'all' || o.project === P), meta = D.odc;
+  $('odc').innerHTML = O.length ? O.map(o => { const mt = meta.find(x => x.project === o.project && x.period === o.period);
+    const mx = Math.max(o.ceiling, o.runs.at(-1).cumulative) * 1.05;
+    const cls = mt.forecast_pct_of_ceiling > 1 ? 'Red' : mt.forecast_pct_of_ceiling > .95 ? 'Amber' : 'Green';
+    return `<div class="card"><h3>${esc(mt.program)}: ${esc(o.period)}</h3><p class="note">${esc(mt.start)} to ${esc(mt.end)} · ceiling ${usd(o.ceiling)} · <span class="pill ${cls}">${(mt.forecast_pct_of_ceiling * 100).toFixed(0)}% at period end</span>${mt.month_ceiling_exceeded !== 'Not exceeded' ? ` · exceeds in ${mlab(mt.month_ceiling_exceeded)}` : ''}</p>
+    <div class="rows">${o.runs.map(r => `<div class="row"><span class="n">${mlab(r.month)} <span class="note">${r.kind}</span></span><span class="t"><span class="f" style="left:0;width:${r.cumulative / mx * 100}%;background:${r.cumulative > o.ceiling ? 'var(--s8)' : r.kind === 'forecast' ? 'var(--s1)' : 'var(--ink)'};opacity:${r.kind === 'forecast' ? .55 : .85}"></span><span class="mk" style="left:${o.ceiling / mx * 100}%"></span></span><span class="v">${k(r.cumulative)}</span></div>`).join('')}</div>
+    <p class="note" style="margin-top:8px">${esc(mt.note)}. Bars are cumulative direct ODC; the black tick is the ceiling.</p></div>`; }).join('') : '<p class="note">No T&amp;M ODC ceiling for this program. Fixed-price and indirect programs absorb their cloud cost.</p>';
+}
+
+function roadmap(skipSl) {
+  const R = D.roadmap.filter(r => projMatch(r.project));
+  const fy = id => { const r = D.roadmap.find(x => x.id === id); return r.fy27_impact_usd * (scale[id] ?? 1); };
+  // waterfall (portfolio or program)
+  let items;
+  if (P === 'all') {
+    items = D.waterfall.map(w => ({...w}));
+    let extra = 0; items.forEach(w => { if (w.id) { const nv = fy(w.id); extra += nv - w.value; w.value = nv; } });
+    items.forEach(w => { if (w.kind === 'total' && w.label !== 'FY27 budget') w.value += extra; });
+  } else {
+    const b = bvaRows().find(x => x.project === P);
+    const rmv = R.filter(r => r.project === P).map(r => ({label: r.title, value: D.roadmap_raw.filter(z => z.g === r.id && z.p === P).reduce((a, z) => a + z.s.slice(0, 10).reduce((x, y) => x + y, 0), 0) * (scale[r.id] ?? 1), kind: 'delta'}));
+    const rmTot = rmv.reduce((a, r) => a + r.value, 0);
+    items = [{label: 'FY27 budget', value: b.fy27_budget, kind: 'total'}, {label: 'Run rate, growth and anomalies vs budget', value: b.eac_base - b.fy27_budget - rmTot, kind: 'delta'}, ...rmv,
+      {label: 'Base forecast', value: b.eac_base, kind: 'total'}, {label: 'Savings backlog (risk-adjusted)', value: b.eac_managed - b.eac_base, kind: 'delta'}, {label: 'Managed forecast', value: b.eac_managed, kind: 'total'}];
+  }
+  items = items.filter(w => w.kind === 'total' || Math.abs(w.value) >= 1);
+  let run = 0; const segs = items.map(w => { if (w.kind === 'total') { run = w.value; return {...w, a: 0, b: w.value}; } const a = run; run += w.value; return {...w, a: Math.min(a, run), b: Math.max(a, run)}; });
+  const lo = Math.min(...segs.filter(s => s.kind !== 'total').map(s => s.a), ...segs.map(s => s.b)) * .97, hi = Math.max(...segs.map(s => s.b)) * 1.01;
+  const sx = v => (v - lo) / (hi - lo) * 100;
+  $('wf').innerHTML = segs.map(s => `<div class="row ${s.kind === 'total' ? 'tot' : ''}"><span class="n" title="${esc(s.label)}">${esc(s.label)}</span><span class="t"><span class="f" style="left:${sx(s.kind === 'total' ? lo : s.a)}%;width:${Math.max(.6, sx(s.b) - sx(s.kind === 'total' ? lo : s.a))}%;background:${s.kind === 'total' ? 'var(--ink)' : s.value > 0 ? 'var(--s8)' : 'var(--s3)'}"></span></span><span class="v">${s.kind === 'total' ? k(s.value) : (s.value > 0 ? '+' : '') + k(s.value)}</span></div>`).join('') +
+    '<p class="note" style="margin-top:8px">Totals start at the left edge of a zoomed axis; deltas float. Remaining FY27 months only.</p>';
+  // sliders
+  if (!skipSl) {
+  $('sliders').innerHTML = R.map(r => `<div class="sl"><label for="s-${r.id}">${esc(r.title)} <span class="note">${esc(r.driver)}</span></label><input type="range" id="s-${r.id}" min="0" max="200" step="10" value="${Math.round((scale[r.id] ?? 1) * 100)}" aria-label="Scale ${esc(r.title)}"><span class="num" id="sv-${r.id}">${Math.round((scale[r.id] ?? 1) * 100)}%</span></div>`).join('');
+  R.forEach(r => { $('s-' + r.id).oninput = e => { scale[r.id] = e.target.value / 100; $('sv-' + r.id).textContent = e.target.value + '%'; clearTimeout(window._t); window._t = setTimeout(() => draw(true), 60); }; });
+  }
+  $('tb-rm').innerHTML = `<thead><tr><th>Driver</th><th>Program</th><th>Assumption</th><th>In FY27 budget?</th><th>Confidence</th><th class="r">FY27 impact</th><th class="r">CY2027 impact</th></tr></thead><tbody>` +
+    R.map(r => `<tr><td><b>${esc(r.title)}</b><br><span class="note">${esc(r.id)} · ${esc(r.driver)}</span></td><td>${esc(D.names[r.project] || r.project)}</td><td>${esc(r.assumption)}</td><td>${esc(r.in_fy27_budget)}</td><td>${esc(r.confidence)}</td><td class="r">${usd(fy(r.id))}</td><td class="r">${usd(r.cy2027_impact_usd * (scale[r.id] ?? 1))}</td></tr>`).join('') + '</tbody>';
+}
+
+function risks() {
+  const R = D.risks.filter(r => projMatch(r.project));
+  $('risk-h').textContent = `Budget risk register: ${R.length} risks, ${k(R.reduce((a, r) => a + r.exposure_usd, 0))} expected exposure`;
+  let h = '';
+  for (let L = 5; L >= 1; L--) { h += `<div class="ax">${L}</div>`; for (let I = 1; I <= 5; I++) { const sc = L * I, bg = sc >= 12 ? 'var(--s8)' : sc >= 6 ? 'var(--s4)' : 'var(--s3)';
+    h += `<div style="background:color-mix(in srgb,${bg} ${sc >= 12 ? 45 : 30}%,transparent)">${R.filter(r => r.likelihood_band === L && r.impact_band === I).map(r => `<b title="${esc(r.title)}">${esc(r.id)}</b>`).join('')}</div>`; } }
+  h += '<div class="ax"></div>' + [1, 2, 3, 4, 5].map(i => `<div class="ax">${i}</div>`).join('');
+  $('heat').innerHTML = h + '<div class="ax" style="grid-column:1/-1">Likelihood (rows) by impact (columns)</div>';
+  const mx = Math.max(...R.map(r => r.exposure_usd), 1);
+  $('risk-rows').innerHTML = R.map(r => `<div class="row"><span class="n" title="${esc(r.title)}">${esc(r.id)} ${esc(r.title)}</span><span class="t"><span class="f" style="left:0;width:${r.exposure_usd / mx * 100}%;background:${r.rag === 'Red' ? 'var(--s8)' : r.rag === 'Amber' ? 'var(--s4)' : 'var(--s3)'}"></span></span><span class="v">${k(r.exposure_usd)}</span></div>`).join('');
+  $('tb-risk').innerHTML = `<thead><tr><th>Risk</th><th>Cause</th><th class="r">Likelihood</th><th class="r">FY27 impact</th><th class="r">Exposure</th><th>Early warning</th><th>Current reading</th><th>Corrective action</th><th>Owner, due</th></tr></thead><tbody>` +
+    R.map(r => `<tr><td><span class="pill ${r.rag}">${r.rag}</span> <b>${esc(r.id)}</b> ${esc(r.title)}<br><span class="note">${esc(r.category)}</span></td><td>${esc(r.cause)}</td><td class="r">${Math.round(r.likelihood * 100)}%</td><td class="r">${usd(r.impact_usd)}</td><td class="r">${usd(r.exposure_usd)}</td><td>${esc(r.indicator)}<br><span class="note">Trigger: ${esc(r.threshold)}</span></td><td>${esc(r.reading)}</td><td>${esc(r.action)}</td><td>${esc(r.owner)}<br><span class="note">${esc(r.due)}</span></td></tr>`).join('') + '</tbody>';
+}
+
+function savings() {
+  const B = D.backlog.filter(b => projMatch(b.project));
+  $('sv-h').textContent = `Savings backlog: ${k(B.reduce((a, b) => a + b.est_monthly_usd, 0))} a month identified, ${k(B.reduce((a, b) => a + b.risk_adj_annual_usd, 0))} a year risk-adjusted`;
+  const grp = (key, el, col) => { const m = {}; B.forEach(b => m[b[key]] = (m[b[key]] || 0) + b.est_monthly_usd); const e = Object.entries(m).sort((a, b) => b[1] - a[1]), mx = Math.max(...e.map(x => x[1]), 1);
+    $(el).innerHTML = e.map(([n, v]) => `<div class="row"><span class="n" title="${esc(n)}">${esc(n)}</span><span class="t"><span class="f" style="left:0;width:${v / mx * 100}%;background:${col}"></span></span><span class="v">${k(v)}</span></div>`).join(''); };
+  grp('status', 'sv-status', 'var(--s1)'); grp('lever', 'sv-lever', 'var(--s7)'); grp('beneficiary', 'sv-ben', 'var(--s3)');
+  $('tb-sv').innerHTML = `<thead><tr><th class="r">#</th><th>Opportunity</th><th>Program</th><th>Lever</th><th>Status</th><th class="r">Monthly</th><th class="r">Confidence</th><th>Effort</th><th class="r">Risk-adj. annual</th><th class="r">Score</th><th>Wave</th><th>Starts</th><th>Evidence</th></tr></thead><tbody>` +
+    B.map(b => `<tr><td class="r">${b.rank}</td><td><b>${esc(b.id)}</b> ${esc(b.title)}<br><span class="note">${esc(b.source)} · ${esc(b.owner_team)}${b.in_forecast.startsWith('Anomaly') ? ' · already in base forecast' : ''}</span></td><td>${esc(b.project)}</td><td>${esc(b.lever)}</td><td>${esc(b.status)}</td><td class="r">${usd(b.est_monthly_usd)}</td><td class="r">${Math.round(b.confidence * 100)}%</td><td>${esc(b.effort_label)}</td><td class="r">${usd(b.risk_adj_annual_usd)}</td><td class="r">${b.priority_score.toFixed(1)}</td><td>${esc(b.wave)}</td><td>${mlab(b.target_start)}</td><td class="note">${esc(b.evidence)}</td></tr>`).join('') + '</tbody>';
+  // realized
+  const svg = $('ch-real'), W = svg.clientWidth || 500, H = 200, m = {l: 50, r: 6, t: 10, b: 26}, R = D.realized, mx = Math.max(...R.map(r => r.usd)) * 1.1;
+  const bw = (W - m.l - m.r) / R.length; let g = '';
+  for (let t = 0; t <= 3; t++) { const v = mx * t / 3, yy = m.t + (H - m.t - m.b) * (1 - t / 3); g += `<line x1="${m.l}" x2="${W - m.r}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${m.l - 6}" y="${yy + 4}" text-anchor="end">${k(v)}</text>`; }
+  R.forEach((r, i) => { const h = (H - m.t - m.b) * r.usd / mx; g += `<rect x="${m.l + i * bw + bw * .18}" y="${H - m.b - h}" width="${bw * .64}" height="${h}" rx="3" fill="var(--s3)" data-i="${i}"/><text x="${m.l + i * bw + bw / 2}" y="${H - 8}" text-anchor="middle">${mlab(r.month)}</text>`; });
+  svg.innerHTML = g; svg.querySelectorAll('rect[data-i]').forEach(el => { el.onmousemove = e => showTip(e, `<b>${mlab(R[+el.dataset.i].month)}</b><br>Realized ${usd(R[+el.dataset.i].usd)}`); el.onmouseleave = hideTip; });
+  $('tb-real').innerHTML = `<thead><tr><th>Optimization</th><th>Lever</th><th class="r">Estimate /mo</th><th class="r">Nov realized</th><th class="r">To date</th><th class="r">Realization</th></tr></thead><tbody>` +
+    D.realized_items.map(r => `<tr><td><b>${esc(r.id)}</b> ${esc(r.title)}</td><td>${esc(r.lever)}</td><td class="r">${usd(r.est)}</td><td class="r">${usd(r.last)}</td><td class="r">${usd(r.to_date)}</td><td class="r">${Math.round(r.rate * 100)}%</td></tr>`).join('') + '</tbody>';
+}
+
+function accuracy() {
+  $('acc').innerHTML = D.accuracy.map(a => `<div class="row"><span class="n">${mlab(a.month)} portfolio</span><span class="t"><span class="f" style="left:0;width:${a.portfolio_accuracy * 100}%;background:${a.portfolio_accuracy >= .95 ? 'var(--s3)' : 'var(--s4)'}"></span><span class="mk" style="left:95%"></span></span><span class="v">${(a.portfolio_accuracy * 100).toFixed(1)}%</span></div><div class="row"><span class="n note">${mlab(a.month)} project-weighted</span><span class="t"><span class="f" style="left:0;width:${a.project_weighted_accuracy * 100}%;background:${a.project_weighted_accuracy >= .9 ? 'var(--s3)' : 'var(--s4)'};opacity:.6"></span><span class="mk" style="left:90%"></span></span><span class="v">${(a.project_weighted_accuracy * 100).toFixed(1)}%</span></div>`).join('') +
+    '<p class="note" style="margin-top:8px">Misses trace to events the forecast could not know: the MA PFML reservation in August, Open Enrollment arriving early in October and the VA GPU instance in November. Ticks mark the targets.</p>';
+}
+
+function draw(fromSlider) { hero(); fcChart(); flags(); contracts(); ceilings(); roadmap(fromSlider); risks(); savings(); accuracy(); }
+
+function init() {
+  const opts = [['all', 'All programs'], ...Object.entries(D.names)];
+  $('f-proj').innerHTML = opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('');
+  try { const s = localStorage.getItem('fc-proj'); if (s && opts.some(o => o[0] === s)) P = s; } catch (e) {}
+  $('f-proj').value = P;
+  draw();
+}
+$('f-proj').onchange = e => { P = e.target.value; try { localStorage.setItem('fc-proj', P); } catch (er) {} draw(); };
+$('reset').onclick = () => { scale = {}; draw(); };
+$('copy').onclick = async () => { const S = seriesFor(P); const csv = 'month,actual,budget,low,base,high,managed\n' + S.map(r => [r.month, r.actual, r.budget, r.low, r.base, r.high, r.managed].map(v => v == null ? '' : (typeof v === 'number' ? v.toFixed(2) : v)).join(',')).join('\n');
+  try { await navigator.clipboard.writeText(csv); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Copy blocked'; } setTimeout(() => $('copy').textContent = 'Copy forecast as CSV', 1500); };
+$('load').onclick = () => { try { const d = JSON.parse($('paste').value); if (!d.portfolio || !d.bva) throw new Error('missing portfolio or bva'); D = d; scale = {}; P = 'all'; init(); $('load-msg').textContent = 'Loaded.'; } catch (e) { $('load-msg').textContent = 'Could not read that JSON: ' + e.message; } };
+const ro = new ResizeObserver(() => { fcChart(); savings(); }); ro.observe($('ch-fc'));
+init();
+}
+</script>
+</body>
+</html>

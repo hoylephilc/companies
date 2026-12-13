@@ -1,0 +1,3 @@
+project,award_id,order_obligated_usd,odc_jun_to_nov_usd,odc_annualized_usd,annualized_pct_of_order,cap_pct,headroom_usd,over_sat_350k_per_year,note
+cms-bfd,75FCMC24F0041,19643272,78322.16,156644.31,0.8,33.33,6390458.25,False,Under SAT for a single year; track cumulative vendor spend across the period of performance
+cms-ab2d,75FCMC23F0009,39692462,82863.54,165727.09,0.42,33.33,13063770.5,False,Under SAT for a single year; track cumulative vendor spend across the period of performance

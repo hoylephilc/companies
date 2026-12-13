@@ -1,0 +1,4 @@
+project,period,start,end,ceiling,note
+cms-ab2d,Option period 3,2026-01-01,2026-12-31,176000,Jan-May estimated at the June run rate (dataset starts June)
+cms-ab2d,Option period 4 (not yet exercised),2027-01-01,2027-12-31,150000,Ceiling in the draft option mod; sized before the Part D data growth driver
+cms-bfd,Option period 2,2026-08-17,2027-08-16,150000,August prorated from Aug 17

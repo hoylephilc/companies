@@ -1,0 +1,3 @@
+project,item,amount_usd,cite,treatment
+va-claims-ai,g5.12xlarge GPU instance (Name=va-claims-finetune-test) running 24x7 since Nov 6,-4086.0,FAR 31.201-3 reasonableness,Remove from client billing / job cost; absorb in Nava unbillable charge code
+il-ui-portal,Log Analytics ingestion ~7x normal,-1458.24,FAR 31.201-3 reasonableness,Remove from client billing / job cost; absorb in Nava unbillable charge code

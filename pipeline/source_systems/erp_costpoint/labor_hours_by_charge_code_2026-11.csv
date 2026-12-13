@@ -1,0 +1,43 @@
+period,team,charge_code,labor_category,employees,hours,timesheet_status,source
+2026-11,ai-platform,VA-CLAIMS-AI.LAB,ML Engineer III,22,2941.2,Approved,SYNTHETIC
+2026-11,ai-platform,VA-CLAIMS-AI.LAB,Software Engineer II,14,1764.7,Approved,SYNTHETIC
+2026-11,ai-platform,VA-CLAIMS-AI.LAB,Product Manager,9,1176.5,Approved,SYNTHETIC
+2026-11,ai-platform,OH.ADMIN,All,45,410.4,Approved,SYNTHETIC
+2026-11,ai-platform,PTO,All,45,342.0,Approved,SYNTHETIC
+2026-11,ai-platform,HOLIDAY,All,45,205.2,Approved,SYNTHETIC
+2026-11,cms-delivery,CMS-BFD.LAB,Software Engineer III,48,6238.9,Approved,SYNTHETIC
+2026-11,cms-delivery,CMS-BFD.LAB,Software Engineer II,29,3743.3,Approved,SYNTHETIC
+2026-11,cms-delivery,CMS-BFD.LAB,Product Manager,19,2495.6,Approved,SYNTHETIC
+2026-11,cms-delivery,CMS-BFD.LAB,Designer II,10,1247.8,Approved,SYNTHETIC
+2026-11,cms-delivery,CMS-AB2D.LAB,Software Engineer III,41,5347.6,Approved,SYNTHETIC
+2026-11,cms-delivery,CMS-AB2D.LAB,Software Engineer II,25,3208.6,Approved,SYNTHETIC
+2026-11,cms-delivery,CMS-AB2D.LAB,Product Manager,16,2139.1,Approved,SYNTHETIC
+2026-11,cms-delivery,CMS-AB2D.LAB,Designer II,8,1069.5,Approved,SYNTHETIC
+2026-11,cms-delivery,CMS-DMOD.LAB,Software Engineer III,48,6238.9,Approved,SYNTHETIC
+2026-11,cms-delivery,CMS-DMOD.LAB,Software Engineer II,29,3743.3,Approved,SYNTHETIC
+2026-11,cms-delivery,CMS-DMOD.LAB,Product Manager,19,2495.6,Approved,SYNTHETIC
+2026-11,cms-delivery,CMS-DMOD.LAB,Designer II,10,1247.8,Approved,SYNTHETIC
+2026-11,cms-delivery,OH.ADMIN,All,300,2736.0,Approved,SYNTHETIC
+2026-11,cms-delivery,PTO,All,300,2280.0,Approved,SYNTHETIC
+2026-11,cms-delivery,HOLIDAY,All,300,1368.0,Approved,SYNTHETIC
+2026-11,civic-grants,HHS-GRANTS.LAB,Software Engineer II,28,3594.8,Approved,SYNTHETIC
+2026-11,civic-grants,HHS-GRANTS.LAB,Designer II,16,2156.9,Approved,SYNTHETIC
+2026-11,civic-grants,HHS-GRANTS.LAB,Product Manager,11,1437.9,Approved,SYNTHETIC
+2026-11,civic-grants,OH.ADMIN,All,55,501.6,Approved,SYNTHETIC
+2026-11,civic-grants,PTO,All,55,418.0,Approved,SYNTHETIC
+2026-11,civic-grants,HOLIDAY,All,55,250.8,Approved,SYNTHETIC
+2026-11,states-delivery,IL-UI-PORTAL.LAB,Software Engineer II,47,6111.2,Approved,SYNTHETIC
+2026-11,states-delivery,IL-UI-PORTAL.LAB,Designer II,28,3666.7,Approved,SYNTHETIC
+2026-11,states-delivery,IL-UI-PORTAL.LAB,Program Manager,19,2444.5,Approved,SYNTHETIC
+2026-11,states-delivery,MA-PFML.LAB,Software Engineer II,38,5000.0,Approved,SYNTHETIC
+2026-11,states-delivery,MA-PFML.LAB,Designer II,23,3000.0,Approved,SYNTHETIC
+2026-11,states-delivery,MA-PFML.LAB,Program Manager,15,2000.0,Approved,SYNTHETIC
+2026-11,states-delivery,OH.ADMIN,All,170,1550.4,Approved,SYNTHETIC
+2026-11,states-delivery,PTO,All,170,1292.0,Approved,SYNTHETIC
+2026-11,states-delivery,HOLIDAY,All,170,775.2,Approved,SYNTHETIC
+2026-11,platform-eng,SHARED-PLATFORM.IND,Site Reliability Engineer III,25,3800.0,Approved,SYNTHETIC
+2026-11,nava-labs,NAVA-LABS.IND,Research Engineer,12,1900.0,Approved,SYNTHETIC
+2026-11,nava-labs,NAVA-LABS.IND,Designer II,7,1140.0,Approved,SYNTHETIC
+2026-11,corporate,CORPORATE.IND,Finance Analyst,42,6460.0,Approved,SYNTHETIC
+2026-11,corporate,CORPORATE.IND,IT Administrator,26,3876.0,Approved,SYNTHETIC
+2026-11,corporate,CORPORATE.IND,Recruiter,17,2584.0,Approved,SYNTHETIC

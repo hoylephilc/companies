@@ -1,0 +1,368 @@
+{
+ "CONT_IDV_80TECH26D1322_8000": {
+  "award_id": 188616536,
+  "generated_unique_award_id": "CONT_IDV_80TECH26D1322_8000",
+  "child_idv_count": 0,
+  "child_award_count": 0,
+  "child_award_total_obligation": 0.0,
+  "child_award_total_outlay": null,
+  "child_award_base_and_all_options_value": 0.0,
+  "child_award_base_exercised_options_val": 0.0,
+  "child_total_account_outlay": 0,
+  "child_total_account_obligation": 0,
+  "child_account_outlays_by_defc": [],
+  "child_account_obligations_by_defc": [],
+  "grandchild_award_count": 0,
+  "grandchild_award_total_obligation": 0.0,
+  "grandchild_award_total_outlay": null,
+  "grandchild_award_base_and_all_options_value": 0.0,
+  "grandchild_award_base_exercised_options_val": 0.0,
+  "grandchild_total_account_outlay": 0,
+  "grandchild_total_account_obligation": 0,
+  "grandchild_account_outlays_by_defc": [],
+  "grandchild_account_obligations_by_defc": []
+ },
+ "CONT_IDV_75P00124A00012_7570": {
+  "award_id": 188612736,
+  "generated_unique_award_id": "CONT_IDV_75P00124A00012_7570",
+  "child_idv_count": 0,
+  "child_award_count": 2,
+  "child_award_total_obligation": 40601305.46,
+  "child_award_total_outlay": 19921050.57,
+  "child_award_base_and_all_options_value": 77285653.14,
+  "child_award_base_exercised_options_val": 40601305.46,
+  "child_total_account_outlay": 19921050.57,
+  "child_total_account_obligation": 40601305.46,
+  "child_account_outlays_by_defc": [
+   {
+    "code": "Q",
+    "amount": 19921050.57
+   }
+  ],
+  "child_account_obligations_by_defc": [
+   {
+    "code": "Q",
+    "amount": 40601305.46
+   }
+  ],
+  "grandchild_award_count": 0,
+  "grandchild_award_total_obligation": 0.0,
+  "grandchild_award_total_outlay": null,
+  "grandchild_award_base_and_all_options_value": 0.0,
+  "grandchild_award_base_exercised_options_val": 0.0,
+  "grandchild_total_account_outlay": 0,
+  "grandchild_total_account_obligation": 0,
+  "grandchild_account_outlays_by_defc": [],
+  "grandchild_account_obligations_by_defc": []
+ },
+ "CONT_IDV_75FCMC23A0006_7530": {
+  "award_id": 188608008,
+  "generated_unique_award_id": "CONT_IDV_75FCMC23A0006_7530",
+  "child_idv_count": 0,
+  "child_award_count": 1,
+  "child_award_total_obligation": 370519.2,
+  "child_award_total_outlay": 370519.2,
+  "child_award_base_and_all_options_value": 79014585.36,
+  "child_award_base_exercised_options_val": 19214549.92,
+  "child_total_account_outlay": 370519.2,
+  "child_total_account_obligation": 370519.2,
+  "child_account_outlays_by_defc": [
+   {
+    "code": "Q",
+    "amount": 370519.2
+   }
+  ],
+  "child_account_obligations_by_defc": [
+   {
+    "code": "Q",
+    "amount": 370519.2
+   }
+  ],
+  "grandchild_award_count": 0,
+  "grandchild_award_total_obligation": 0.0,
+  "grandchild_award_total_outlay": null,
+  "grandchild_award_base_and_all_options_value": 0.0,
+  "grandchild_award_base_exercised_options_val": 0.0,
+  "grandchild_total_account_outlay": 0,
+  "grandchild_total_account_obligation": 0,
+  "grandchild_account_outlays_by_defc": [],
+  "grandchild_account_obligations_by_defc": []
+ },
+ "CONT_IDV_75FCMC19A0010_7530": {
+  "award_id": 188607858,
+  "generated_unique_award_id": "CONT_IDV_75FCMC19A0010_7530",
+  "child_idv_count": 0,
+  "child_award_count": 4,
+  "child_award_total_obligation": 70504600.62,
+  "child_award_total_outlay": 54872885.78,
+  "child_award_base_and_all_options_value": 99521192.63,
+  "child_award_base_exercised_options_val": 70504600.62,
+  "child_total_account_outlay": 54872885.78,
+  "child_total_account_obligation": 68224447.86,
+  "child_account_outlays_by_defc": [
+   {
+    "code": "Q",
+    "amount": 54872885.78
+   }
+  ],
+  "child_account_obligations_by_defc": [
+   {
+    "code": "Q",
+    "amount": 68224447.86
+   }
+  ],
+  "grandchild_award_count": 0,
+  "grandchild_award_total_obligation": 0.0,
+  "grandchild_award_total_outlay": null,
+  "grandchild_award_base_and_all_options_value": 0.0,
+  "grandchild_award_base_exercised_options_val": 0.0,
+  "grandchild_total_account_outlay": 0,
+  "grandchild_total_account_obligation": 0,
+  "grandchild_account_outlays_by_defc": [],
+  "grandchild_account_obligations_by_defc": []
+ },
+ "CONT_IDV_50310223A0004_5000": {
+  "award_id": 188588909,
+  "generated_unique_award_id": "CONT_IDV_50310223A0004_5000",
+  "child_idv_count": 0,
+  "child_award_count": 2,
+  "child_award_total_obligation": 15318479.22,
+  "child_award_total_outlay": 6243627.41,
+  "child_award_base_and_all_options_value": 18936633.05,
+  "child_award_base_exercised_options_val": 15318479.22,
+  "child_total_account_outlay": 6243627.41,
+  "child_total_account_obligation": 13411920.02,
+  "child_account_outlays_by_defc": [
+   {
+    "code": "Q",
+    "amount": 6243627.41
+   }
+  ],
+  "child_account_obligations_by_defc": [
+   {
+    "code": "Q",
+    "amount": 13411920.02
+   }
+  ],
+  "grandchild_award_count": 0,
+  "grandchild_award_total_obligation": 0.0,
+  "grandchild_award_total_outlay": null,
+  "grandchild_award_base_and_all_options_value": 0.0,
+  "grandchild_award_base_exercised_options_val": 0.0,
+  "grandchild_total_account_outlay": 0,
+  "grandchild_total_account_obligation": 0,
+  "grandchild_account_outlays_by_defc": [],
+  "grandchild_account_obligations_by_defc": []
+ },
+ "CONT_IDV_47QTCA18D008M_4732": {
+  "award_id": 188581771,
+  "generated_unique_award_id": "CONT_IDV_47QTCA18D008M_4732",
+  "child_idv_count": 7,
+  "child_award_count": 9,
+  "child_award_total_obligation": 196122913.21,
+  "child_award_total_outlay": 124677421.27,
+  "child_award_base_and_all_options_value": 217466626.4,
+  "child_award_base_exercised_options_val": 196227420.71,
+  "child_total_account_outlay": 124677421.27,
+  "child_total_account_obligation": 174350661.46,
+  "child_account_outlays_by_defc": [
+   {
+    "code": "Q",
+    "amount": 124677421.27
+   }
+  ],
+  "child_account_obligations_by_defc": [
+   {
+    "code": "Q",
+    "amount": 174350661.46
+   }
+  ],
+  "grandchild_award_count": 13,
+  "grandchild_award_total_obligation": 158019058.46,
+  "grandchild_award_total_outlay": 88956736.01,
+  "grandchild_award_base_and_all_options_value": 331442850.61,
+  "grandchild_award_base_exercised_options_val": 187150021.23,
+  "grandchild_total_account_outlay": 88956736.01,
+  "grandchild_total_account_obligation": 154474052.19,
+  "grandchild_account_outlays_by_defc": [
+   {
+    "code": "Q",
+    "amount": 88956736.01
+   }
+  ],
+  "grandchild_account_obligations_by_defc": [
+   {
+    "code": "Q",
+    "amount": 154474052.19
+   }
+  ]
+ },
+ "CONT_IDV_47QFSA22A0011_4732": {
+  "award_id": 188565911,
+  "generated_unique_award_id": "CONT_IDV_47QFSA22A0011_4732",
+  "child_idv_count": 0,
+  "child_award_count": 2,
+  "child_award_total_obligation": 23340318.76,
+  "child_award_total_outlay": 0.0,
+  "child_award_base_and_all_options_value": 43744004.03,
+  "child_award_base_exercised_options_val": 33627250.81,
+  "child_total_account_outlay": 0.0,
+  "child_total_account_obligation": 23982024.45,
+  "child_account_outlays_by_defc": [
+   {
+    "code": "Q",
+    "amount": 0.0
+   }
+  ],
+  "child_account_obligations_by_defc": [
+   {
+    "code": "Q",
+    "amount": 23982024.45
+   }
+  ],
+  "grandchild_award_count": 0,
+  "grandchild_award_total_obligation": 0.0,
+  "grandchild_award_total_outlay": null,
+  "grandchild_award_base_and_all_options_value": 0.0,
+  "grandchild_award_base_exercised_options_val": 0.0,
+  "grandchild_total_account_outlay": 0,
+  "grandchild_total_account_obligation": 0,
+  "grandchild_account_outlays_by_defc": [],
+  "grandchild_account_obligations_by_defc": []
+ },
+ "CONT_IDV_47QACA26A0052_4732": {
+  "award_id": 188565059,
+  "generated_unique_award_id": "CONT_IDV_47QACA26A0052_4732",
+  "child_idv_count": 0,
+  "child_award_count": 0,
+  "child_award_total_obligation": 0.0,
+  "child_award_total_outlay": null,
+  "child_award_base_and_all_options_value": 0.0,
+  "child_award_base_exercised_options_val": 0.0,
+  "child_total_account_outlay": 0,
+  "child_total_account_obligation": 0,
+  "child_account_outlays_by_defc": [],
+  "child_account_obligations_by_defc": [],
+  "grandchild_award_count": 0,
+  "grandchild_award_total_obligation": 0.0,
+  "grandchild_award_total_outlay": null,
+  "grandchild_award_base_and_all_options_value": 0.0,
+  "grandchild_award_base_exercised_options_val": 0.0,
+  "grandchild_total_account_outlay": 0,
+  "grandchild_total_account_obligation": 0,
+  "grandchild_account_outlays_by_defc": [],
+  "grandchild_account_obligations_by_defc": []
+ },
+ "CONT_IDV_24322623A0005_2400": {
+  "award_id": 188530321,
+  "generated_unique_award_id": "CONT_IDV_24322623A0005_2400",
+  "child_idv_count": 0,
+  "child_award_count": 2,
+  "child_award_total_obligation": 7883835.2,
+  "child_award_total_outlay": 7548653.05,
+  "child_award_base_and_all_options_value": 12940782.4,
+  "child_award_base_exercised_options_val": 7883835.2,
+  "child_total_account_outlay": 7548653.05,
+  "child_total_account_obligation": 7883835.2,
+  "child_account_outlays_by_defc": [
+   {
+    "code": "Q",
+    "amount": 7548653.05
+   }
+  ],
+  "child_account_obligations_by_defc": [
+   {
+    "code": "Q",
+    "amount": 7883835.2
+   }
+  ],
+  "grandchild_award_count": 0,
+  "grandchild_award_total_obligation": 0.0,
+  "grandchild_award_total_outlay": null,
+  "grandchild_award_base_and_all_options_value": 0.0,
+  "grandchild_award_base_exercised_options_val": 0.0,
+  "grandchild_total_account_outlay": 0,
+  "grandchild_total_account_obligation": 0,
+  "grandchild_account_outlays_by_defc": [],
+  "grandchild_account_obligations_by_defc": []
+ },
+ "CONT_IDV_12314424G0041_1205": {
+  "award_id": 188460706,
+  "generated_unique_award_id": "CONT_IDV_12314424G0041_1205",
+  "child_idv_count": 0,
+  "child_award_count": 0,
+  "child_award_total_obligation": 0.0,
+  "child_award_total_outlay": null,
+  "child_award_base_and_all_options_value": 0.0,
+  "child_award_base_exercised_options_val": 0.0,
+  "child_total_account_outlay": 0,
+  "child_total_account_obligation": 0,
+  "child_account_outlays_by_defc": [],
+  "child_account_obligations_by_defc": [],
+  "grandchild_award_count": 0,
+  "grandchild_award_total_obligation": 0.0,
+  "grandchild_award_total_outlay": null,
+  "grandchild_award_base_and_all_options_value": 0.0,
+  "grandchild_award_base_exercised_options_val": 0.0,
+  "grandchild_total_account_outlay": 0,
+  "grandchild_total_account_obligation": 0,
+  "grandchild_account_outlays_by_defc": [],
+  "grandchild_account_obligations_by_defc": []
+ },
+ "CONT_IDV_36C10B25D0002_3600": {
+  "award_id": 188536150,
+  "generated_unique_award_id": "CONT_IDV_36C10B25D0002_3600",
+  "child_idv_count": 0,
+  "child_award_count": 3,
+  "child_award_total_obligation": 29415419.39,
+  "child_award_total_outlay": 16594045.31,
+  "child_award_base_and_all_options_value": 49549040.14,
+  "child_award_base_exercised_options_val": 29415419.39,
+  "child_total_account_outlay": 16594045.31,
+  "child_total_account_obligation": 24049303.39,
+  "child_account_outlays_by_defc": [
+   {
+    "code": "Q",
+    "amount": 16594045.31
+   }
+  ],
+  "child_account_obligations_by_defc": [
+   {
+    "code": "Q",
+    "amount": 24049303.39
+   }
+  ],
+  "grandchild_award_count": 0,
+  "grandchild_award_total_obligation": 0.0,
+  "grandchild_award_total_outlay": null,
+  "grandchild_award_base_and_all_options_value": 0.0,
+  "grandchild_award_base_exercised_options_val": 0.0,
+  "grandchild_total_account_outlay": 0,
+  "grandchild_total_account_obligation": 0,
+  "grandchild_account_outlays_by_defc": [],
+  "grandchild_account_obligations_by_defc": []
+ },
+ "CONT_IDV_12314424G0019_1205": {
+  "award_id": 188460684,
+  "generated_unique_award_id": "CONT_IDV_12314424G0019_1205",
+  "child_idv_count": 0,
+  "child_award_count": 0,
+  "child_award_total_obligation": 0.0,
+  "child_award_total_outlay": null,
+  "child_award_base_and_all_options_value": 0.0,
+  "child_award_base_exercised_options_val": 0.0,
+  "child_total_account_outlay": 0,
+  "child_total_account_obligation": 0,
+  "child_account_outlays_by_defc": [],
+  "child_account_obligations_by_defc": [],
+  "grandchild_award_count": 0,
+  "grandchild_award_total_obligation": 0.0,
+  "grandchild_award_total_outlay": null,
+  "grandchild_award_base_and_all_options_value": 0.0,
+  "grandchild_award_base_exercised_options_val": 0.0,
+  "grandchild_total_account_outlay": 0,
+  "grandchild_total_account_obligation": 0,
+  "grandchild_account_outlays_by_defc": [],
+  "grandchild_account_obligations_by_defc": []
+ }
+}

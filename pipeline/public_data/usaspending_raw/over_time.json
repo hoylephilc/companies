@@ -1,0 +1,391 @@
+{
+ "group": "fiscal_year",
+ "results": [
+  {
+   "aggregated_amount": 0,
+   "time_period": {
+    "fiscal_year": "2008"
+   },
+   "Contract_Obligations": 0,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 0,
+   "time_period": {
+    "fiscal_year": "2009"
+   },
+   "Contract_Obligations": 0,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 0,
+   "time_period": {
+    "fiscal_year": "2010"
+   },
+   "Contract_Obligations": 0,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 0,
+   "time_period": {
+    "fiscal_year": "2011"
+   },
+   "Contract_Obligations": 0,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 0,
+   "time_period": {
+    "fiscal_year": "2012"
+   },
+   "Contract_Obligations": 0,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 0,
+   "time_period": {
+    "fiscal_year": "2013"
+   },
+   "Contract_Obligations": 0,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 0,
+   "time_period": {
+    "fiscal_year": "2014"
+   },
+   "Contract_Obligations": 0,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 0,
+   "time_period": {
+    "fiscal_year": "2015"
+   },
+   "Contract_Obligations": 0,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 2685045.0,
+   "time_period": {
+    "fiscal_year": "2016"
+   },
+   "Contract_Obligations": 2685045.0,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 5592500.0,
+   "time_period": {
+    "fiscal_year": "2017"
+   },
+   "Contract_Obligations": 5592500.0,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 0.0,
+   "time_period": {
+    "fiscal_year": "2018"
+   },
+   "Contract_Obligations": 0.0,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0.0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 21761607.76,
+   "time_period": {
+    "fiscal_year": "2019"
+   },
+   "Contract_Obligations": 21761607.76,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0.0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 35045331.4,
+   "time_period": {
+    "fiscal_year": "2020"
+   },
+   "Contract_Obligations": 35045331.4,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0.0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 28755519.92,
+   "time_period": {
+    "fiscal_year": "2021"
+   },
+   "Contract_Obligations": 28755519.92,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0.0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 29669956.92,
+   "time_period": {
+    "fiscal_year": "2022"
+   },
+   "Contract_Obligations": 29669956.92,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0.0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 48262159.69,
+   "time_period": {
+    "fiscal_year": "2023"
+   },
+   "Contract_Obligations": 48262159.69,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0.0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 74076274.38,
+   "time_period": {
+    "fiscal_year": "2024"
+   },
+   "Contract_Obligations": 74076274.38,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0.0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 86682505.11,
+   "time_period": {
+    "fiscal_year": "2025"
+   },
+   "Contract_Obligations": 86682505.11,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0.0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 27970655.45,
+   "time_period": {
+    "fiscal_year": "2026"
+   },
+   "Contract_Obligations": 27970655.45,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0.0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  },
+  {
+   "aggregated_amount": 1906559.2,
+   "time_period": {
+    "fiscal_year": "2027"
+   },
+   "Contract_Obligations": 1906559.2,
+   "Direct_Obligations": 0,
+   "Grant_Obligations": 0,
+   "Idv_Obligations": 0.0,
+   "Loan_Obligations": 0,
+   "Other_Obligations": 0,
+   "total_outlays": null,
+   "Contract_Outlays": null,
+   "Direct_Outlays": null,
+   "Grant_Outlays": null,
+   "Idv_Outlays": null,
+   "Loan_Outlays": null,
+   "Other_Outlays": null
+  }
+ ],
+ "spending_level": "transactions",
+ "messages": [
+  "For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01.  For data going back to 2000-10-01, use either the Custom Award Download feature on the website or one of our download or bulk_download API endpoints as listed on https://api.usaspending.gov/docs/endpoints. ",
+  "The 'subawards' field will be deprecated in the future. Set 'spending_level' to 'subawards' instead. See documentation for more information.",
+  "You may see additional month, quarter and year results when searching for Awards or Subawards. This is due to Awards or Subawards overlapping with the time period specified but having an 'action date' outside of that time period."
+ ]
+}

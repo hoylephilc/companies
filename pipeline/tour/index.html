@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinOps portfolio audio tour</title>
+<meta name="claude:search" content="A narrated audio tour of a FinOps interview portfolio: seven stops, each with a play button, a short spoken explanation, what to click and a talking point. Covers a spend dashboard, a monthly spend deck, a forecasting page, a governance page and two research decks, plus a five-minute demo plan. Looks like a transit route map on a deep blue ground.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0f2f52;--ink:#fff;--mute:#b9cbe0;--sky:#8fd3ff;--pink:#ff5c8a;--line:#24476e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(34px,5.4vw,56px);line-height:1.05;margin:0 0 14px;max-width:18ch}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 6px}
+.note{font-size:14px;color:var(--mute)}
+/* route map */
+.route{position:relative;margin:34px 0 6px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0}
+.route::before{content:"";position:absolute;left:7%;right:7%;top:27px;height:6px;border-radius:3px;background:var(--sky);opacity:.35}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:0 4px;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.dot{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:20px;background:var(--bg);border:5px solid var(--sky);color:var(--ink);transition:transform .15s}
+.st[data-t=must] .dot{border-color:var(--pink)}
+.st[data-t=ref] .dot{border-style:dashed;border-color:var(--mute)}
+.st.done .dot{background:var(--sky);color:var(--bg)}
+.st[data-t=must].done .dot{background:var(--pink)}
+.st.now .dot{transform:scale(1.15);box-shadow:0 0 0 6px rgba(143,211,255,.25)}
+.st span{font-size:14px;line-height:1.25;color:var(--mute)}
+.st:focus-visible{outline:3px solid var(--sky);outline-offset:4px;border-radius:12px}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:50%;border:3px solid var(--sky);vertical-align:-2px;margin-right:6px}
+.key .m{border-color:var(--pink)}.key .r{border:3px dashed var(--mute)}
+/* player */
+.player{position:sticky;top:0;z-index:5;background:var(--bg2);border-block:1px solid var(--line)}
+.pin{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;max-width:1180px;margin:0 auto;padding:12px max(5vw,16px)}
+button.big{min-height:48px;padding:0 22px;border-radius:24px;border:0;background:var(--pink);color:#fff;font:600 17px "Hanken Grotesk",sans-serif;cursor:pointer}
+button.sm{min-height:44px;min-width:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px "Hanken Grotesk",sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.np{flex:1 1 220px}
+.np b{display:block;font-weight:600}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar div{height:100%;width:0;background:var(--sky)}
+.ctl{display:flex;gap:8px;align-items:center}
+/* stops */
+.stops{display:grid;gap:18px}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;padding:22px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.card.now{border-color:var(--sky)}
+.num{grid-row:span 3;width:56px;height:56px;border-radius:50%;border:4px solid var(--sky);display:grid;place-items:center;font-weight:700;font-size:20px}
+.card[data-t=must] .num{border-color:var(--pink)}
+.card[data-t=ref] .num{border-style:dashed;border-color:var(--mute)}
+.card h2{font-size:clamp(22px,2.6vw,30px);font-weight:600;line-height:1.1;margin:4px 0 2px}
+.tag{font-size:14px;color:var(--mute)}
+.tag em{font-style:normal;color:var(--pink);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.grid{grid-column:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px 22px;margin-top:10px}
+.grid h3{font-size:14px;font-weight:600;color:var(--sky);margin:0 0 2px}
+.grid p{margin:0}
+.say{grid-column:2;margin-top:14px;padding:12px 16px;border-radius:10px;background:rgba(255,92,138,.12);border-left:4px solid var(--pink)}
+.say h3{font-size:14px;color:var(--pink);margin:0 0 2px}
+.say p{margin:0}
+details{grid-column:2;margin-top:12px;color:var(--mute)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.links{grid-column:2;display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--sky);text-decoration:none;font-weight:600}
+.plan{grid-column:2;display:grid;gap:8px;margin-top:14px}
+.plan div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:baseline}
+.plan b{color:var(--sky)}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:700px){
+ .route{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}
+ .route::before{left:27px;right:auto;top:20px;bottom:20px;width:6px;height:auto}
+ .st{flex-direction:row;text-align:left;gap:14px}
+ .st span{font-size:16px;color:var(--ink)}
+ .dot{width:48px;height:48px;font-size:17px;flex:none}
+ .card{grid-template-columns:minmax(0,1fr)}
+ .num{grid-row:auto;width:44px;height:44px;font-size:17px}
+ .grid,.say,details,.links,.plan{grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Start at the dashboard. Learn three pages. Skip the rest.</h1>
+<p class="lede">A seven-stop audio tour of everything built for your Nava FinOps Manager interview. About seven and a half minutes of listening, ten with clicking. Press play and follow the route.</p>
+<p class="note">Programs, award ids and contract data are real public USAspending data. All cloud, tool and AI spend is synthetic.</p>
+<nav class="route" id="route" aria-label="Tour stops"></nav>
+<div class="key"><span><i class="m"></i>Must-know</span><span><i></i>Good to know</span><span><i class="r"></i>Reference only</span><span>Filled circle: you've heard it</span></div>
+</div></header>
+
+<div class="player" role="region" aria-label="Audio player"><div class="pin">
+<button class="big" id="play" type="button">Play the tour</button>
+<div class="np"><b id="npt">Stop 1 of 7: The big picture</b><span class="note" id="npm">Plays every stop in order</span><div class="bar"><div id="prog"></div></div></div>
+<div class="ctl"><button class="sm" id="prev" type="button" aria-label="Previous stop">Back</button><button class="sm" id="next" type="button" aria-label="Next stop">Next</button><button class="sm" id="rate" type="button" aria-label="Playback speed">1x</button></div>
+</div></div>
+
+<main class="band"><div class="wrap"><div class="stops" id="stops"></div></div></main>
+
+<footer class="band"><div class="wrap">Narration voice: Kokoro text-to-speech (open-source, generated as MP3s). Source files: finops/tour/ in the project folder. Built 13 Dec 2026.</div></footer>
+
+<audio id="au" preload="none"></audio>
+<script>
+{
+const D=[{"id": "big-picture", "n": 1, "title": "The big picture", "text": "Welcome, Phil. Take a breath. There is a lot here, but it is really just five things, and they line up with the job posting. First, a dashboard and a monthly spend review deck. That is the posting's cost visibility and reporting section. Second, a forecasting page. That is budgeting, forecasting and cost optimization. Third, a governance page. That is governance, controls and billing. Fourth and fifth, two research decks about Nava itself: its likely financial state, and its technology spend. Those are your interview prep. One rule holds everything together. The programs and contract numbers are real, pulled from USAspending, the public federal spending database. Every dollar of cloud, tool and AI spend is synthetic. It is made up, but scaled to look like a seven hundred person firm. Always say that out loud when you show it. In this tour, three stops are must know: the dashboard, the monthly spend deck, and the financial state deck. Everything else is reference. You only need to know it exists.", "dur": 68, "tier": "must", "what": "A map of everything: five pieces that line up with the three duty sections of the job posting.", "why": "Shows you can organize work the way the role is organized.", "click": "Nothing yet. Just listen, then use the route above.", "say": "Real Nava programs and contract numbers from USAspending; every spend dollar is synthetic.", "links": [], "short": "Big picture", "file": "audio/1-big-picture.mp3"}, {"id": "dashboard", "n": 2, "title": "The dashboard: your home base", "text": "Stop two is the dashboard. Think of it as home base. If you only remember one link, remember this one, because it links to every other page in this tour. What it is: one screen showing November 2026 spend across AWS, Azure, Google Cloud, software tools and AI tokens, broken out by Nava program. Why a CFO cares: it answers the three questions a CFO actually asks. How much did we spend, are we on budget, and who pays for it. Total spend was about one hundred thirty eight thousand dollars, two percent over budget. The one thing to look at is the section called programs, contracts and billability. You can also use the billability filter at the top. It splits spend into time and materials work, where cloud costs can be billed to the client, and firm fixed price work, where every overrun comes out of Nava's margin. Your talking point: the same dollar of cloud spend means something different depending on the contract type, and FinOps has to report it that way.", "dur": 67, "tier": "must", "what": "One screen of November 2026 cloud, tool and AI token spend by Nava program. Links to every other page.", "why": "How much did we spend, are we on budget, and who pays for it. About $138.3K, 2% over budget.", "click": "Scroll to Programs, contracts and billability, or use the billability filter at the top.", "say": "The same dollar of cloud spend means something different on a T&M order than on a fixed-price order.", "links": [["Open the dashboard", "https://claude.ai/artifact/XtgpKMPpyQ5typTzFEE5dZ"]], "short": "Dashboard", "file": "audio/2-dashboard.mp3"}, {"id": "monthly-deck", "n": 3, "title": "Monthly spend review deck", "text": "Stop three is the monthly spend review deck. It is sixteen slides, the kind of pack you would hand Finance leadership every month. This is must know, because it shows you can turn raw billing data into a story a CFO can act on. Click to slide two, the summary, first. Its headline says spend rose about five percent, and the overrun is two leaks, not demand. That is exactly the kind of sentence a CFO wants. Then click to the anomalies slide. It tells a story you can retell from memory: an untagged GPU instance was left running in a VA development account, and it was costing about five thousand dollars a month until someone noticed. Your talking point: my job is to catch that in days, not at month end, and to explain variance in plain words, not just show a chart. Near the end there is a client appendix for two CMS programs and a method slide. Skip those unless you are asked.", "dur": 56, "tier": "must", "what": "A 16-slide monthly pack for Finance leadership, with variance commentary, savings and an outlook.", "why": "Turns raw billing data into a story a CFO can act on.", "click": "Slide 2 (summary), then the anomalies slide and its idle GPU story.", "say": "I catch a leak in days, not at month end, and explain variance in plain words.", "skip": "The CMS client appendix and method slide at the end.", "links": [["Open the monthly deck", "https://claude.ai/artifact/1AKrqJ6iCg7r9CCZQA4FE9"]], "short": "Monthly deck", "file": "audio/3-monthly-deck.mp3"}, {"id": "forecast", "n": 4, "title": "Forecasting page", "text": "Stop four is the forecasting page. Treat it as good to know. It covers fiscal year 2027, which runs from October 2026 to September 2027. The headline is simple. The budget is one point six three million dollars. The base forecast lands about five percent over. After the savings backlog is worked, the managed forecast comes in about two percent under. Why a CFO cares: a forecast tied to the roadmap, like VA claims volume nearly doubling, beats a straight line, and it flags risks early enough to act. The one thing to look at is the contract level budget to actual section. It shows, for each award, who absorbs an overrun: the client up to the cost ceiling on time and materials orders, or Nava's margin on fixed price orders. Your talking point: I do not just forecast spend, I forecast who pays for it, and what we can do before it becomes a problem.", "dur": 63, "tier": "good", "what": "FY27 budget, forecast scenarios, cost ceilings, a risk register and a savings backlog.", "why": "Budget $1.633M; base forecast about 5% over; managed forecast about 2% under after savings.", "click": "The Contract-level budget to actual section: who absorbs an overrun on each award.", "say": "I forecast who pays for the spend, not just how much it is.", "links": [["Open the forecasting page", "https://claude.ai/artifact/5Z9F3EHBYGRfEdEdYP4MRj"]], "short": "Forecast", "file": "audio/4-forecast.mp3"}, {"id": "governance", "n": 5, "title": "Governance page", "text": "Stop five is the governance page. This one is reference only. It is deep, and it is for proving depth if someone pushes, not for leading with. It has budget alerts written as code, a cost approval process, rules on which costs are allowable to bill under federal acquisition rules, and a reconciliation that matches vendor invoices against usage data and the general ledger. If you open it at all, click the worked incident: the same idle GPU from the monthly deck, written up the way an engineer would write up an outage, with the timeline, the cost, and the fix. Your talking point: governance should be guardrails, not gates. Teams move fast, and alerts and tagging rules catch mistakes automatically. One honest caveat to keep in your pocket: the code has been format checked, not run against real accounts.", "dur": 52, "tier": "ref", "what": "Budget alerts as code, an approval process, FAR allowability and billing rules, and an invoice-to-ledger reconciliation.", "why": "Proof of depth if someone pushes. Not something to lead with.", "click": "The worked incident: the same idle GPU, written up like an outage.", "say": "Guardrails, not gates. Caveat: the Terraform is format-checked, not run against real accounts.", "links": [["Open the governance page", "https://claude.ai/artifact/QGvCbCz6V2UNs5MVgdFFrM"]], "short": "Governance", "file": "audio/5-governance.mp3"}, {"id": "research", "n": 6, "title": "The two research decks", "text": "Stop six is the two research decks about Nava. These are your homework, and the financial state deck is must know. It is built from real public contract data. Nava has received about three hundred sixty two million dollars in federal prime obligations since 2016, and about seventy three percent comes from one client, the Centers for Medicare and Medicaid Services. Obligations peaked near eighty seven million dollars in fiscal 2025, then dropped sharply in fiscal 2026, partly from timing. The slide to click is the contract wall. Six CMS orders, worth about one hundred fifty nine million dollars, reach their end dates between now and September 2027. That is the CFO's real worry, and you should know it. Be careful here: Nava publishes no financials, so revenue and margin figures are estimates, and you should say so. The second deck, technology spend, is reference. Its one line: Nava's own tech bill is probably around eight million dollars a year, but the client cloud spend it influences is far bigger.", "dur": 73, "tier": "must", "what": "Two decks on Nava itself, from real public data. Financial state is must-know; tech spend is reference.", "why": "About $362M federal prime obligations since 2016, 73% CMS. FY2025 $86.7M, FY2026 $28.0M.", "click": "The wall slide: six CMS orders, $159M obligated, reach current end dates by Sept 2027.", "say": "Revenue and margins are estimates; Nava publishes no financials. Own tech bill is roughly $8M a year.", "links": [["Financial state deck", "https://claude.ai/artifact/3f9a7cPaxcpKLj5VJAXjbQ"], ["Tech spend deck (reference)", "https://claude.ai/artifact/Hx6ho9sxSjrM58nGsnt1XH"]], "short": "Research decks", "file": "audio/6-research.mp3"}, {"id": "cfo-demo", "n": 7, "title": "Your five minute CFO demo", "text": "Last stop: what to actually show the CFO if you get five minutes. Minute one, open the dashboard and say up front: real Nava programs, synthetic spend, built to show how I would work on day one. Minutes two and three, show the billability section, then the GPU anomaly. That shows you understand contract types, and that you catch problems early. Minute four, open the forecasting page's contract section and show who absorbs an overrun. Minute five, stop showing and start asking. Ask which cloud spend actually runs on Nava's paper, how finance treats AI tools, and how they are thinking about the CMS orders ending next year. Questions show judgment more than any chart does. What to skip: the governance code, the reconciliation details, the raw data files, and the tech spend deck, unless they ask. Your next step today: open the dashboard and click through it once, then say the five minute demo out loud twice. That is it. You have got this.", "dur": 64, "tier": "must", "what": "Your five-minute demo script, plus what to leave out.", "why": "Questions show judgment more than any chart does.", "click": "Dashboard, then billability and the GPU anomaly, then the forecast contract section, then ask questions.", "say": "Ask: which cloud spend runs on Nava's paper, how finance treats AI tools, and how they're thinking about the CMS orders ending in 2027.", "skip": "Governance code, reconciliation details, raw data files, and the tech spend deck unless asked.", "links": [], "short": "CFO demo", "file": "audio/7-cfo-demo.mp3"}];
+const tierName={must:'Must-know',good:'Good to know',ref:'Reference only'};
+const plan=[['Minute 1','Open the dashboard. Say: real Nava programs, synthetic spend, built to show how I would work on day one.'],['Minutes 2–3','Show the billability section, then the idle GPU anomaly.'],['Minute 4','Forecasting page: who absorbs an overrun on each award.'],['Minute 5','Stop showing, start asking.']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+let heard={};try{heard=JSON.parse(localStorage.getItem('tour-heard')||'{}')}catch(e){}
+const saveHeard=()=>{try{localStorage.setItem('tour-heard',JSON.stringify(heard))}catch(e){}};
+const route=document.getElementById('route'),stops=document.getElementById('stops');
+route.innerHTML=D.map((s,i)=>`<button class="st" type="button" data-i="${i}" data-t="${s.tier}"><div class="dot">${s.n}</div><span>${esc(s.short)}</span></button>`).join('');
+stops.innerHTML=D.map((s,i)=>`<article class="card" id="${s.id}" data-t="${s.tier}">
+<div class="num">${s.n}</div>
+<div><h2>${esc(s.title)}</h2><div class="tag"><em>${tierName[s.tier]}</em> · ${fmt(s.dur)} audio</div></div>
+<div class="row"><button class="sm pb" type="button" data-i="${i}">Play this stop</button></div>
+<div class="grid"><div><h3>What it is</h3><p>${esc(s.what)}</p></div><div><h3>Why a CFO cares</h3><p>${esc(s.why)}</p></div><div><h3>The one thing to click</h3><p>${esc(s.click)}</p></div>${s.skip?`<div><h3>Skip</h3><p>${esc(s.skip)}</p></div>`:''}</div>
+${s.id==='cfo-demo'?`<div class="plan">${plan.map(p=>`<div><b>${p[0]}</b><span>${esc(p[1])}</span></div>`).join('')}</div>`:''}
+<div class="say"><h3>Talking point</h3><p>${esc(s.say)}</p></div>
+${s.links.length?`<div class="links">${s.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('')}</div>`:''}
+<details><summary>Read the narration</summary><p>${esc(s.text)}</p></details>
+</article>`).join('');
+const au=document.getElementById('au'),play=document.getElementById('play'),npt=document.getElementById('npt'),npm=document.getElementById('npm'),prog=document.getElementById('prog'),rateB=document.getElementById('rate');
+let cur=0,rate=1;
+const paint=()=>{document.querySelectorAll('.st').forEach((b,i)=>{b.classList.toggle('done',!!heard[D[i].id]);b.classList.toggle('now',i===cur)});document.querySelectorAll('.card').forEach((c,i)=>c.classList.toggle('now',i===cur));npt.textContent=`Stop ${cur+1} of ${D.length}: ${D[cur].title}`;play.textContent=au.paused?(au.currentTime>0?'Resume':'Play the tour'):'Pause';document.querySelectorAll('.pb').forEach((b,i)=>b.textContent=(i===cur&&!au.paused)?'Playing…':'Play this stop')};
+const load=i=>{cur=i;au.src=D[i].file;au.playbackRate=rate;prog.style.width='0';npm.textContent=fmt(D[i].dur)};
+const start=i=>{if(i!==cur||!au.src)load(i);au.play().catch(()=>{npm.textContent='Tap play to start audio'});paint()};
+play.addEventListener('click',()=>{if(!au.src)load(cur);if(au.paused){au.play().catch(()=>{});}else au.pause();paint()});
+document.getElementById('prev').addEventListener('click',()=>{const i=Math.max(0,cur-1);load(i);start(i);document.getElementById(D[i].id).scrollIntoView({behavior:'smooth'})});
+document.getElementById('next').addEventListener('click',()=>{const i=Math.min(D.length-1,cur+1);load(i);start(i);document.getElementById(D[i].id).scrollIntoView({behavior:'smooth'})});
+rateB.addEventListener('click',()=>{rate=rate===1?1.25:rate===1.25?1.5:rate===1.5?0.85:1;au.playbackRate=rate;rateB.textContent=rate+'x'});
+route.addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;const i=+b.dataset.i;load(i);start(i);document.getElementById(D[i].id).scrollIntoView({behavior:'smooth'})});
+stops.addEventListener('click',e=>{const b=e.target.closest('.pb');if(!b)return;const i=+b.dataset.i;if(i===cur&&!au.paused){au.pause();paint();return}load(i);start(i)});
+au.addEventListener('timeupdate',()=>{if(au.duration){prog.style.width=(au.currentTime/au.duration*100)+'%';npm.textContent=fmt(au.currentTime)+' / '+fmt(au.duration)}});
+au.addEventListener('pause',paint);au.addEventListener('play',paint);
+au.addEventListener('ended',()=>{heard[D[cur].id]=1;saveHeard();if(cur<D.length-1){const i=cur+1;load(i);start(i);document.getElementById(D[i].id).scrollIntoView({behavior:'smooth'})}else{paint();npm.textContent='Tour complete'}});
+paint();
+}
+</script>
+</body>
+</html>

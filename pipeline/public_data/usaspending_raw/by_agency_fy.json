@@ -1,0 +1,1164 @@
+{
+ "2016": {
+  "awarding_agency": [
+   {
+    "id": 806,
+    "code": "HHS",
+    "name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "amount": 2685045.0,
+    "total_outlays": null
+   }
+  ],
+  "awarding_subagency": [
+   {
+    "id": 831,
+    "code": "CMS",
+    "name": "Centers for Medicare and Medicaid Services",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "centers-for-medicare-and-medicaid-services",
+    "amount": 2685045.0,
+    "total_outlays": null
+   }
+  ]
+ },
+ "2017": {
+  "awarding_agency": [
+   {
+    "id": 806,
+    "code": "HHS",
+    "name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "amount": 5592500.0,
+    "total_outlays": null
+   }
+  ],
+  "awarding_subagency": [
+   {
+    "id": 831,
+    "code": "CMS",
+    "name": "Centers for Medicare and Medicaid Services",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "centers-for-medicare-and-medicaid-services",
+    "amount": 5592500.0,
+    "total_outlays": null
+   }
+  ]
+ },
+ "2018": {
+  "awarding_agency": [
+   {
+    "id": 614,
+    "code": "GSA",
+    "name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "amount": 0.0,
+    "total_outlays": null
+   },
+   {
+    "id": 806,
+    "code": "HHS",
+    "name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "amount": 0.0,
+    "total_outlays": null
+   }
+  ],
+  "awarding_subagency": [
+   {
+    "id": 634,
+    "code": "FAS",
+    "name": "Federal Acquisition Service",
+    "agency_id": 40,
+    "agency_abbreviation": "GSA",
+    "agency_name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "subagency_slug": "federal-acquisition-service",
+    "amount": 0.0,
+    "total_outlays": null
+   },
+   {
+    "id": 831,
+    "code": "CMS",
+    "name": "Centers for Medicare and Medicaid Services",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "centers-for-medicare-and-medicaid-services",
+    "amount": 0.0,
+    "total_outlays": null
+   }
+  ]
+ },
+ "2019": {
+  "awarding_agency": [
+   {
+    "id": 806,
+    "code": "HHS",
+    "name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "amount": 21761607.76,
+    "total_outlays": null
+   },
+   {
+    "id": 614,
+    "code": "GSA",
+    "name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "amount": 0.0,
+    "total_outlays": null
+   }
+  ],
+  "awarding_subagency": [
+   {
+    "id": 831,
+    "code": "CMS",
+    "name": "Centers for Medicare and Medicaid Services",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "centers-for-medicare-and-medicaid-services",
+    "amount": 21761607.76,
+    "total_outlays": null
+   },
+   {
+    "id": 634,
+    "code": "FAS",
+    "name": "Federal Acquisition Service",
+    "agency_id": 40,
+    "agency_abbreviation": "GSA",
+    "agency_name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "subagency_slug": "federal-acquisition-service",
+    "amount": 0.0,
+    "total_outlays": null
+   }
+  ]
+ },
+ "2020": {
+  "awarding_agency": [
+   {
+    "id": 806,
+    "code": "HHS",
+    "name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "amount": 35045331.4,
+    "total_outlays": null
+   },
+   {
+    "id": 614,
+    "code": "GSA",
+    "name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "amount": 0.0,
+    "total_outlays": null
+   }
+  ],
+  "awarding_subagency": [
+   {
+    "id": 831,
+    "code": "CMS",
+    "name": "Centers for Medicare and Medicaid Services",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "centers-for-medicare-and-medicaid-services",
+    "amount": 35045331.4,
+    "total_outlays": null
+   },
+   {
+    "id": 634,
+    "code": "FAS",
+    "name": "Federal Acquisition Service",
+    "agency_id": 40,
+    "agency_abbreviation": "GSA",
+    "agency_name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "subagency_slug": "federal-acquisition-service",
+    "amount": 0.0,
+    "total_outlays": null
+   }
+  ]
+ },
+ "2021": {
+  "awarding_agency": [
+   {
+    "id": 806,
+    "code": "HHS",
+    "name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "amount": 28022023.52,
+    "total_outlays": null
+   },
+   {
+    "id": 252,
+    "code": "DOJ",
+    "name": "Department of Justice",
+    "agency_slug": "department-of-justice",
+    "amount": 733496.4,
+    "total_outlays": null
+   },
+   {
+    "id": 614,
+    "code": "GSA",
+    "name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "amount": 0.0,
+    "total_outlays": null
+   }
+  ],
+  "awarding_subagency": [
+   {
+    "id": 831,
+    "code": "CMS",
+    "name": "Centers for Medicare and Medicaid Services",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "centers-for-medicare-and-medicaid-services",
+    "amount": 28022023.52,
+    "total_outlays": null
+   },
+   {
+    "id": 253,
+    "code": null,
+    "name": "Offices, Boards and Divisions",
+    "agency_id": 17,
+    "agency_abbreviation": "DOJ",
+    "agency_name": "Department of Justice",
+    "agency_slug": "department-of-justice",
+    "subagency_slug": "offices-boards-and-divisions",
+    "amount": 733496.4,
+    "total_outlays": null
+   },
+   {
+    "id": 634,
+    "code": "FAS",
+    "name": "Federal Acquisition Service",
+    "agency_id": 40,
+    "agency_abbreviation": "GSA",
+    "agency_name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "subagency_slug": "federal-acquisition-service",
+    "amount": 0.0,
+    "total_outlays": null
+   }
+  ]
+ },
+ "2022": {
+  "awarding_agency": [
+   {
+    "id": 806,
+    "code": "HHS",
+    "name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "amount": 18292252.92,
+    "total_outlays": null
+   },
+   {
+    "id": 614,
+    "code": "GSA",
+    "name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "amount": 8818195.19,
+    "total_outlays": null
+   },
+   {
+    "id": 267,
+    "code": "DOL",
+    "name": "Department of Labor",
+    "agency_slug": "department-of-labor",
+    "amount": 1869000.0,
+    "total_outlays": null
+   },
+   {
+    "id": 252,
+    "code": "DOJ",
+    "name": "Department of Justice",
+    "agency_slug": "department-of-justice",
+    "amount": 690508.8,
+    "total_outlays": null
+   }
+  ],
+  "awarding_subagency": [
+   {
+    "id": 831,
+    "code": "CMS",
+    "name": "Centers for Medicare and Medicaid Services",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "centers-for-medicare-and-medicaid-services",
+    "amount": 18292252.92,
+    "total_outlays": null
+   },
+   {
+    "id": 634,
+    "code": "FAS",
+    "name": "Federal Acquisition Service",
+    "agency_id": 40,
+    "agency_abbreviation": "GSA",
+    "agency_name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "subagency_slug": "federal-acquisition-service",
+    "amount": 8818195.19,
+    "total_outlays": null
+   },
+   {
+    "id": 271,
+    "code": null,
+    "name": "Office of the Assistant Secretary for Administration and Management",
+    "agency_id": 18,
+    "agency_abbreviation": "DOL",
+    "agency_name": "Department of Labor",
+    "agency_slug": "department-of-labor",
+    "subagency_slug": "office-of-the-assistant-secretary-for-administration-and-management",
+    "amount": 1869000.0,
+    "total_outlays": null
+   },
+   {
+    "id": 253,
+    "code": null,
+    "name": "Offices, Boards and Divisions",
+    "agency_id": 17,
+    "agency_abbreviation": "DOJ",
+    "agency_name": "Department of Justice",
+    "agency_slug": "department-of-justice",
+    "subagency_slug": "offices-boards-and-divisions",
+    "amount": 690508.8,
+    "total_outlays": null
+   }
+  ]
+ },
+ "2023": {
+  "awarding_agency": [
+   {
+    "id": 806,
+    "code": "HHS",
+    "name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "amount": 31289114.19,
+    "total_outlays": null
+   },
+   {
+    "id": 614,
+    "code": "GSA",
+    "name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "amount": 9018195.19,
+    "total_outlays": null
+   },
+   {
+    "id": 267,
+    "code": "DOL",
+    "name": "Department of Labor",
+    "agency_slug": "department-of-labor",
+    "amount": 4404414.0,
+    "total_outlays": null
+   },
+   {
+    "id": 503,
+    "code": "OPM",
+    "name": "Office of Personnel Management",
+    "agency_slug": "office-of-personnel-management",
+    "amount": 2496864.8,
+    "total_outlays": null
+   },
+   {
+    "id": 252,
+    "code": "DOJ",
+    "name": "Department of Justice",
+    "agency_slug": "department-of-justice",
+    "amount": 1053571.5,
+    "total_outlays": null
+   },
+   {
+    "id": 680,
+    "code": "SEC",
+    "name": "Securities and Exchange Commission",
+    "agency_slug": "securities-and-exchange-commission",
+    "amount": 0.0,
+    "total_outlays": null
+   }
+  ],
+  "awarding_subagency": [
+   {
+    "id": 831,
+    "code": "CMS",
+    "name": "Centers for Medicare and Medicaid Services",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "centers-for-medicare-and-medicaid-services",
+    "amount": 31289114.19,
+    "total_outlays": null
+   },
+   {
+    "id": 634,
+    "code": "FAS",
+    "name": "Federal Acquisition Service",
+    "agency_id": 40,
+    "agency_abbreviation": "GSA",
+    "agency_name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "subagency_slug": "federal-acquisition-service",
+    "amount": 9018195.19,
+    "total_outlays": null
+   },
+   {
+    "id": 271,
+    "code": null,
+    "name": "Office of the Assistant Secretary for Administration and Management",
+    "agency_id": 18,
+    "agency_abbreviation": "DOL",
+    "agency_name": "Department of Labor",
+    "agency_slug": "department-of-labor",
+    "subagency_slug": "office-of-the-assistant-secretary-for-administration-and-management",
+    "amount": 4404414.0,
+    "total_outlays": null
+   },
+   {
+    "id": 503,
+    "code": "OPM",
+    "name": "Office of Personnel Management",
+    "agency_id": 24,
+    "agency_abbreviation": "OPM",
+    "agency_name": "Office of Personnel Management",
+    "agency_slug": "office-of-personnel-management",
+    "subagency_slug": "office-of-personnel-management",
+    "amount": 2496864.8,
+    "total_outlays": null
+   },
+   {
+    "id": 253,
+    "code": null,
+    "name": "Offices, Boards and Divisions",
+    "agency_id": 17,
+    "agency_abbreviation": "DOJ",
+    "agency_name": "Department of Justice",
+    "agency_slug": "department-of-justice",
+    "subagency_slug": "offices-boards-and-divisions",
+    "amount": 1053571.5,
+    "total_outlays": null
+   },
+   {
+    "id": 680,
+    "code": "SEC",
+    "name": "Securities and Exchange Commission",
+    "agency_id": 47,
+    "agency_abbreviation": "SEC",
+    "agency_name": "Securities and Exchange Commission",
+    "agency_slug": "securities-and-exchange-commission",
+    "subagency_slug": "securities-and-exchange-commission",
+    "amount": 0.0,
+    "total_outlays": null
+   }
+  ]
+ },
+ "2024": {
+  "awarding_agency": [
+   {
+    "id": 806,
+    "code": "HHS",
+    "name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "amount": 61988220.65,
+    "total_outlays": null
+   },
+   {
+    "id": 614,
+    "code": "GSA",
+    "name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "amount": 7780720.4,
+    "total_outlays": null
+   },
+   {
+    "id": 503,
+    "code": "OPM",
+    "name": "Office of Personnel Management",
+    "agency_slug": "office-of-personnel-management",
+    "amount": 3334599.2,
+    "total_outlays": null
+   },
+   {
+    "id": 252,
+    "code": "DOJ",
+    "name": "Department of Justice",
+    "agency_slug": "department-of-justice",
+    "amount": 972734.13,
+    "total_outlays": null
+   },
+   {
+    "id": 95,
+    "code": "USDA",
+    "name": "Department of Agriculture",
+    "agency_slug": "department-of-agriculture",
+    "amount": 0.0,
+    "total_outlays": null
+   }
+  ],
+  "awarding_subagency": [
+   {
+    "id": 831,
+    "code": "CMS",
+    "name": "Centers for Medicare and Medicaid Services",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "centers-for-medicare-and-medicaid-services",
+    "amount": 39168219.27,
+    "total_outlays": null
+   },
+   {
+    "id": 840,
+    "code": "ASA",
+    "name": "Office of the Assistant Secretary for Administration",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "office-of-the-assistant-secretary-for-administration",
+    "amount": 22820001.38,
+    "total_outlays": null
+   },
+   {
+    "id": 634,
+    "code": "FAS",
+    "name": "Federal Acquisition Service",
+    "agency_id": 40,
+    "agency_abbreviation": "GSA",
+    "agency_name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "subagency_slug": "federal-acquisition-service",
+    "amount": 7780720.4,
+    "total_outlays": null
+   },
+   {
+    "id": 503,
+    "code": "OPM",
+    "name": "Office of Personnel Management",
+    "agency_id": 24,
+    "agency_abbreviation": "OPM",
+    "agency_name": "Office of Personnel Management",
+    "agency_slug": "office-of-personnel-management",
+    "subagency_slug": "office-of-personnel-management",
+    "amount": 3334599.2,
+    "total_outlays": null
+   },
+   {
+    "id": 253,
+    "code": null,
+    "name": "Offices, Boards and Divisions",
+    "agency_id": 17,
+    "agency_abbreviation": "DOJ",
+    "agency_name": "Department of Justice",
+    "agency_slug": "department-of-justice",
+    "subagency_slug": "offices-boards-and-divisions",
+    "amount": 972734.13,
+    "total_outlays": null
+   },
+   {
+    "id": 100,
+    "code": "OCFO",
+    "name": "Office of the Chief Financial Officer",
+    "agency_id": 14,
+    "agency_abbreviation": "USDA",
+    "agency_name": "Department of Agriculture",
+    "agency_slug": "department-of-agriculture",
+    "subagency_slug": "office-of-the-chief-financial-officer",
+    "amount": 0.0,
+    "total_outlays": null
+   },
+   {
+    "id": 841,
+    "code": "ASFR",
+    "name": "Office of the Assistant Secretary for Financial Resources",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "office-of-the-assistant-secretary-for-financial-resources",
+    "amount": 0.0,
+    "total_outlays": null
+   }
+  ]
+ },
+ "2025": {
+  "awarding_agency": [
+   {
+    "id": 806,
+    "code": "HHS",
+    "name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "amount": 79753602.52,
+    "total_outlays": null
+   },
+   {
+    "id": 680,
+    "code": "SEC",
+    "name": "Securities and Exchange Commission",
+    "agency_slug": "securities-and-exchange-commission",
+    "amount": 5651326.21,
+    "total_outlays": null
+   },
+   {
+    "id": 503,
+    "code": "OPM",
+    "name": "Office of Personnel Management",
+    "agency_slug": "office-of-personnel-management",
+    "amount": 2052371.2,
+    "total_outlays": null
+   },
+   {
+    "id": 252,
+    "code": "DOJ",
+    "name": "Department of Justice",
+    "agency_slug": "department-of-justice",
+    "amount": 565787.86,
+    "total_outlays": null
+   },
+   {
+    "id": 614,
+    "code": "GSA",
+    "name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "amount": 212226.64,
+    "total_outlays": null
+   },
+   {
+    "id": 315,
+    "code": "DOS",
+    "name": "Department of State",
+    "agency_slug": "department-of-state",
+    "amount": 0.0,
+    "total_outlays": null
+   },
+   {
+    "id": 267,
+    "code": "DOL",
+    "name": "Department of Labor",
+    "agency_slug": "department-of-labor",
+    "amount": -1552809.32,
+    "total_outlays": null
+   }
+  ],
+  "awarding_subagency": [
+   {
+    "id": 831,
+    "code": "CMS",
+    "name": "Centers for Medicare and Medicaid Services",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "centers-for-medicare-and-medicaid-services",
+    "amount": 64179438.75,
+    "total_outlays": null
+   },
+   {
+    "id": 840,
+    "code": "ASA",
+    "name": "Office of the Assistant Secretary for Administration",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "office-of-the-assistant-secretary-for-administration",
+    "amount": 15574163.77,
+    "total_outlays": null
+   },
+   {
+    "id": 680,
+    "code": "SEC",
+    "name": "Securities and Exchange Commission",
+    "agency_id": 47,
+    "agency_abbreviation": "SEC",
+    "agency_name": "Securities and Exchange Commission",
+    "agency_slug": "securities-and-exchange-commission",
+    "subagency_slug": "securities-and-exchange-commission",
+    "amount": 5651326.21,
+    "total_outlays": null
+   },
+   {
+    "id": 503,
+    "code": "OPM",
+    "name": "Office of Personnel Management",
+    "agency_id": 24,
+    "agency_abbreviation": "OPM",
+    "agency_name": "Office of Personnel Management",
+    "agency_slug": "office-of-personnel-management",
+    "subagency_slug": "office-of-personnel-management",
+    "amount": 2052371.2,
+    "total_outlays": null
+   },
+   {
+    "id": 253,
+    "code": null,
+    "name": "Offices, Boards and Divisions",
+    "agency_id": 17,
+    "agency_abbreviation": "DOJ",
+    "agency_name": "Department of Justice",
+    "agency_slug": "department-of-justice",
+    "subagency_slug": "offices-boards-and-divisions",
+    "amount": 565787.86,
+    "total_outlays": null
+   },
+   {
+    "id": 634,
+    "code": "FAS",
+    "name": "Federal Acquisition Service",
+    "agency_id": 40,
+    "agency_abbreviation": "GSA",
+    "agency_name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "subagency_slug": "federal-acquisition-service",
+    "amount": 212226.64,
+    "total_outlays": null
+   },
+   {
+    "id": 315,
+    "code": "DOS",
+    "name": "Department of State",
+    "agency_id": 21,
+    "agency_abbreviation": "DOS",
+    "agency_name": "Department of State",
+    "agency_slug": "department-of-state",
+    "subagency_slug": "department-of-state",
+    "amount": 0.0,
+    "total_outlays": null
+   },
+   {
+    "id": 271,
+    "code": null,
+    "name": "Office of the Assistant Secretary for Administration and Management",
+    "agency_id": 18,
+    "agency_abbreviation": "DOL",
+    "agency_name": "Department of Labor",
+    "agency_slug": "department-of-labor",
+    "subagency_slug": "office-of-the-assistant-secretary-for-administration-and-management",
+    "amount": -1552809.32,
+    "total_outlays": null
+   }
+  ]
+ },
+ "2026": {
+  "awarding_agency": [
+   {
+    "id": 806,
+    "code": "HHS",
+    "name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "amount": 20605416.16,
+    "total_outlays": null
+   },
+   {
+    "id": 680,
+    "code": "SEC",
+    "name": "Securities and Exchange Commission",
+    "agency_slug": "securities-and-exchange-commission",
+    "amount": 7760593.81,
+    "total_outlays": null
+   },
+   {
+    "id": 252,
+    "code": "DOJ",
+    "name": "Department of Justice",
+    "agency_slug": "department-of-justice",
+    "amount": 60995.36,
+    "total_outlays": null
+   },
+   {
+    "id": 862,
+    "code": "NASA",
+    "name": "National Aeronautics and Space Administration",
+    "agency_slug": "national-aeronautics-and-space-administration",
+    "amount": 0.0,
+    "total_outlays": null
+   },
+   {
+    "id": 614,
+    "code": "GSA",
+    "name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "amount": -456349.88,
+    "total_outlays": null
+   }
+  ],
+  "awarding_subagency": [
+   {
+    "id": 831,
+    "code": "CMS",
+    "name": "Centers for Medicare and Medicaid Services",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "centers-for-medicare-and-medicaid-services",
+    "amount": 18398275.85,
+    "total_outlays": null
+   },
+   {
+    "id": 680,
+    "code": "SEC",
+    "name": "Securities and Exchange Commission",
+    "agency_id": 47,
+    "agency_abbreviation": "SEC",
+    "agency_name": "Securities and Exchange Commission",
+    "agency_slug": "securities-and-exchange-commission",
+    "subagency_slug": "securities-and-exchange-commission",
+    "amount": 7760593.81,
+    "total_outlays": null
+   },
+   {
+    "id": 840,
+    "code": "ASA",
+    "name": "Office of the Assistant Secretary for Administration",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "office-of-the-assistant-secretary-for-administration",
+    "amount": 2124501.11,
+    "total_outlays": null
+   },
+   {
+    "id": 841,
+    "code": "ASFR",
+    "name": "Office of the Assistant Secretary for Financial Resources",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "office-of-the-assistant-secretary-for-financial-resources",
+    "amount": 82639.2,
+    "total_outlays": null
+   },
+   {
+    "id": 253,
+    "code": null,
+    "name": "Offices, Boards and Divisions",
+    "agency_id": 17,
+    "agency_abbreviation": "DOJ",
+    "agency_name": "Department of Justice",
+    "agency_slug": "department-of-justice",
+    "subagency_slug": "offices-boards-and-divisions",
+    "amount": 60995.36,
+    "total_outlays": null
+   },
+   {
+    "id": 862,
+    "code": "NASA",
+    "name": "National Aeronautics and Space Administration",
+    "agency_id": 72,
+    "agency_abbreviation": "NASA",
+    "agency_name": "National Aeronautics and Space Administration",
+    "agency_slug": "national-aeronautics-and-space-administration",
+    "subagency_slug": "national-aeronautics-and-space-administration",
+    "amount": 0.0,
+    "total_outlays": null
+   },
+   {
+    "id": 634,
+    "code": "FAS",
+    "name": "Federal Acquisition Service",
+    "agency_id": 40,
+    "agency_abbreviation": "GSA",
+    "agency_name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "subagency_slug": "federal-acquisition-service",
+    "amount": -456349.88,
+    "total_outlays": null
+   }
+  ]
+ },
+ "2027": {
+  "awarding_agency": [
+   {
+    "id": 680,
+    "code": "SEC",
+    "name": "Securities and Exchange Commission",
+    "agency_slug": "securities-and-exchange-commission",
+    "amount": 1906559.2,
+    "total_outlays": null
+   },
+   {
+    "id": 614,
+    "code": "GSA",
+    "name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "amount": 0.0,
+    "total_outlays": null
+   },
+   {
+    "id": 95,
+    "code": "USDA",
+    "name": "Department of Agriculture",
+    "agency_slug": "department-of-agriculture",
+    "amount": 0.0,
+    "total_outlays": null
+   }
+  ],
+  "awarding_subagency": [
+   {
+    "id": 680,
+    "code": "SEC",
+    "name": "Securities and Exchange Commission",
+    "agency_id": 47,
+    "agency_abbreviation": "SEC",
+    "agency_name": "Securities and Exchange Commission",
+    "agency_slug": "securities-and-exchange-commission",
+    "subagency_slug": "securities-and-exchange-commission",
+    "amount": 1906559.2,
+    "total_outlays": null
+   },
+   {
+    "id": 634,
+    "code": "FAS",
+    "name": "Federal Acquisition Service",
+    "agency_id": 40,
+    "agency_abbreviation": "GSA",
+    "agency_name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "subagency_slug": "federal-acquisition-service",
+    "amount": 0.0,
+    "total_outlays": null
+   },
+   {
+    "id": 100,
+    "code": "OCFO",
+    "name": "Office of the Chief Financial Officer",
+    "agency_id": 14,
+    "agency_abbreviation": "USDA",
+    "agency_name": "Department of Agriculture",
+    "agency_slug": "department-of-agriculture",
+    "subagency_slug": "office-of-the-chief-financial-officer",
+    "amount": 0.0,
+    "total_outlays": null
+   }
+  ]
+ },
+ "all": {
+  "awarding_agency": [
+   {
+    "id": 806,
+    "code": "HHS",
+    "name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "amount": 305035114.12,
+    "total_outlays": null
+   },
+   {
+    "id": 614,
+    "code": "GSA",
+    "name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "amount": 25372987.56,
+    "total_outlays": null
+   },
+   {
+    "id": 680,
+    "code": "SEC",
+    "name": "Securities and Exchange Commission",
+    "agency_slug": "securities-and-exchange-commission",
+    "amount": 15318479.22,
+    "total_outlays": null
+   },
+   {
+    "id": 503,
+    "code": "OPM",
+    "name": "Office of Personnel Management",
+    "agency_slug": "office-of-personnel-management",
+    "amount": 7883835.2,
+    "total_outlays": null
+   },
+   {
+    "id": 267,
+    "code": "DOL",
+    "name": "Department of Labor",
+    "agency_slug": "department-of-labor",
+    "amount": 4720604.68,
+    "total_outlays": null
+   },
+   {
+    "id": 252,
+    "code": "DOJ",
+    "name": "Department of Justice",
+    "agency_slug": "department-of-justice",
+    "amount": 4077094.05,
+    "total_outlays": null
+   },
+   {
+    "id": 95,
+    "code": "USDA",
+    "name": "Department of Agriculture",
+    "agency_slug": "department-of-agriculture",
+    "amount": 0.0,
+    "total_outlays": null
+   },
+   {
+    "id": 315,
+    "code": "DOS",
+    "name": "Department of State",
+    "agency_slug": "department-of-state",
+    "amount": 0.0,
+    "total_outlays": null
+   },
+   {
+    "id": 862,
+    "code": "NASA",
+    "name": "National Aeronautics and Space Administration",
+    "agency_slug": "national-aeronautics-and-space-administration",
+    "amount": 0.0,
+    "total_outlays": null
+   }
+  ],
+  "awarding_subagency": [
+   {
+    "id": 831,
+    "code": "CMS",
+    "name": "Centers for Medicare and Medicaid Services",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "centers-for-medicare-and-medicaid-services",
+    "amount": 264433808.66,
+    "total_outlays": null
+   },
+   {
+    "id": 840,
+    "code": "ASA",
+    "name": "Office of the Assistant Secretary for Administration",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "office-of-the-assistant-secretary-for-administration",
+    "amount": 40518666.26,
+    "total_outlays": null
+   },
+   {
+    "id": 634,
+    "code": "FAS",
+    "name": "Federal Acquisition Service",
+    "agency_id": 40,
+    "agency_abbreviation": "GSA",
+    "agency_name": "General Services Administration",
+    "agency_slug": "general-services-administration",
+    "subagency_slug": "federal-acquisition-service",
+    "amount": 25372987.56,
+    "total_outlays": null
+   },
+   {
+    "id": 680,
+    "code": "SEC",
+    "name": "Securities and Exchange Commission",
+    "agency_id": 47,
+    "agency_abbreviation": "SEC",
+    "agency_name": "Securities and Exchange Commission",
+    "agency_slug": "securities-and-exchange-commission",
+    "subagency_slug": "securities-and-exchange-commission",
+    "amount": 15318479.22,
+    "total_outlays": null
+   },
+   {
+    "id": 503,
+    "code": "OPM",
+    "name": "Office of Personnel Management",
+    "agency_id": 24,
+    "agency_abbreviation": "OPM",
+    "agency_name": "Office of Personnel Management",
+    "agency_slug": "office-of-personnel-management",
+    "subagency_slug": "office-of-personnel-management",
+    "amount": 7883835.2,
+    "total_outlays": null
+   },
+   {
+    "id": 271,
+    "code": null,
+    "name": "Office of the Assistant Secretary for Administration and Management",
+    "agency_id": 18,
+    "agency_abbreviation": "DOL",
+    "agency_name": "Department of Labor",
+    "agency_slug": "department-of-labor",
+    "subagency_slug": "office-of-the-assistant-secretary-for-administration-and-management",
+    "amount": 4720604.68,
+    "total_outlays": null
+   },
+   {
+    "id": 253,
+    "code": null,
+    "name": "Offices, Boards and Divisions",
+    "agency_id": 17,
+    "agency_abbreviation": "DOJ",
+    "agency_name": "Department of Justice",
+    "agency_slug": "department-of-justice",
+    "subagency_slug": "offices-boards-and-divisions",
+    "amount": 4077094.05,
+    "total_outlays": null
+   },
+   {
+    "id": 841,
+    "code": "ASFR",
+    "name": "Office of the Assistant Secretary for Financial Resources",
+    "agency_id": 68,
+    "agency_abbreviation": "HHS",
+    "agency_name": "Department of Health and Human Services",
+    "agency_slug": "department-of-health-and-human-services",
+    "subagency_slug": "office-of-the-assistant-secretary-for-financial-resources",
+    "amount": 82639.2,
+    "total_outlays": null
+   },
+   {
+    "id": 100,
+    "code": "OCFO",
+    "name": "Office of the Chief Financial Officer",
+    "agency_id": 14,
+    "agency_abbreviation": "USDA",
+    "agency_name": "Department of Agriculture",
+    "agency_slug": "department-of-agriculture",
+    "subagency_slug": "office-of-the-chief-financial-officer",
+    "amount": 0.0,
+    "total_outlays": null
+   },
+   {
+    "id": 315,
+    "code": "DOS",
+    "name": "Department of State",
+    "agency_id": 21,
+    "agency_abbreviation": "DOS",
+    "agency_name": "Department of State",
+    "agency_slug": "department-of-state",
+    "subagency_slug": "department-of-state",
+    "amount": 0.0,
+    "total_outlays": null
+   },
+   {
+    "id": 862,
+    "code": "NASA",
+    "name": "National Aeronautics and Space Administration",
+    "agency_id": 72,
+    "agency_abbreviation": "NASA",
+    "agency_name": "National Aeronautics and Space Administration",
+    "agency_slug": "national-aeronautics-and-space-administration",
+    "subagency_slug": "national-aeronautics-and-space-administration",
+    "amount": 0.0,
+    "total_outlays": null
+   }
+  ]
+ }
+}

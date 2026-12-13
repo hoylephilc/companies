@@ -1,0 +1,22 @@
+journal_id,posting_date,account,account_name,charge_code,amount_usd,memo,resolves
+AJE-01,2026-12-08,1950,Suspense - unallocated technology spend,SUSP,38.15,AWS accrual true-up to final invoice,R1
+AJE-01,2026-12-08,1950,Suspense - unallocated technology spend,SUSP,131.25,AWS accrual true-up to final invoice,R1
+AJE-01,2026-12-08,5200,Direct ODC - cloud hosting,CMS-AB2D.ODC,427.66,AWS accrual true-up to final invoice,R1
+AJE-01,2026-12-08,5200,Direct ODC - cloud hosting,CMS-BFD.ODC,418.48,AWS accrual true-up to final invoice,R1
+AJE-01,2026-12-08,5200,Direct ODC - cloud hosting,CMS-DMOD.ODC,293.85,AWS accrual true-up to final invoice,R1
+AJE-01,2026-12-08,5200,Direct ODC - cloud hosting,HHS-GRANTS.ODC,149.48,AWS accrual true-up to final invoice,R1
+AJE-01,2026-12-08,6310,Overhead - shared cloud platform,SHARED-PLATFORM.IND,197.05,AWS accrual true-up to final invoice,R1
+AJE-01,2026-12-08,5200,Direct ODC - cloud hosting,VA-CLAIMS-AI.ODC,380.52,AWS accrual true-up to final invoice,R1
+AJE-01,2026-12-08,5210,Direct ODC - AI model usage,VA-CLAIMS-AI.ODC,86.74,AWS accrual true-up to final invoice,R1
+AJE-02,2026-12-08,5200,Direct ODC - cloud hosting,IL-UI-PORTAL.ODC,-1469.95,Reclass MA-PFML-NonProd out of IL UI,R2
+AJE-02,2026-12-08,5200,Direct ODC - cloud hosting,MA-PFML.ODC,1469.95,Reclass MA-PFML-NonProd to MA PFML,R2
+AJE-03,2026-12-08,6300,Overhead - software & SaaS tools,SHARED-PLATFORM.IND,-16970.0,Void duplicate GitHub invoice,R3
+AJE-04,2026-12-08,7400,IR&D - cloud & AI,NAVA-LABS.IND,-72.83,Post GCP sustained-use credit,R4
+AJE-05,2026-12-08,6320,Overhead - AI developer tools,SHARED-PLATFORM.IND,-1595.34,Reclass Anthropic workspaces out of overhead,R5
+AJE-05,2026-12-08,5210,Direct ODC - AI model usage,VA-CLAIMS-AI.ODC,630.66,va-claims-ai-eval workspace tokens,R5
+AJE-05,2026-12-08,7400,IR&D - cloud & AI,NAVA-LABS.IND,964.68,nava-labs-rnd workspace tokens,R5
+AJE-06,2026-12-08,5210,Direct ODC - AI model usage,MA-PFML.ODC,54.27,Accrue OpenAI usage (invoice not received),R6
+AJE-06,2026-12-08,7400,IR&D - cloud & AI,NAVA-LABS.IND,363.08,Accrue OpenAI usage (invoice not received),R6
+AJE-08,2026-12-08,6300,Overhead - software & SaaS tools,SHARED-PLATFORM.IND,-3012.4,Move DASH card charges out of software,R8
+AJE-08,2026-12-08,6400,Overhead - training & conferences,SHARED-PLATFORM.IND,2400.0,DASH registrations,R8
+AJE-08,2026-12-08,7900,Unallowable - segregated (FAR 31.201-6),UNALLOWABLE,612.4,"Vendor dinner, entertainment (FAR 31.205-14)",R8

@@ -1,0 +1,15 @@
+award_id,project,vehicle,clin,clin_type,odc_ceiling_usd,billing,source
+75FCMC24F0041,cms-bfd,GSA MAS 47QTCA18D008M,0001,Labor (T&M),,"Monthly invoice, hours x GSA MAS rates",Award id real (USAspending); CLIN layout SYNTHETIC
+75FCMC24F0041,cms-bfd,GSA MAS 47QTCA18D008M,0002,"ODC - cloud hosting, AI services, tools (cost reimbursable, no fee)",150000,Monthly invoice at actual cost with backup,Award id real (USAspending); CLIN layout and ceiling SYNTHETIC
+75FCMC23F0009,cms-ab2d,GSA MAS 47QTCA18D008M,0001,Labor (T&M),,"Monthly invoice, hours x GSA MAS rates",Award id real (USAspending); CLIN layout SYNTHETIC
+75FCMC23F0009,cms-ab2d,GSA MAS 47QTCA18D008M,0002,"ODC - cloud hosting, AI services, tools (cost reimbursable, no fee)",176000,Monthly invoice at actual cost with backup,Award id real (USAspending); CLIN layout and ceiling SYNTHETIC
+75FCMC23F0001,cms-dmod,CMS MPSM BPA 75FCMC19A0010,0001,Labor (FFP),,Fixed price by milestone / monthly,Award id real (USAspending); CLIN layout SYNTHETIC
+75FCMC23F0001,cms-dmod,CMS MPSM BPA 75FCMC19A0010,n/a,ODC inside fixed price (absorbed),,Not separately billed,Award id real (USAspending); CLIN layout and ceiling SYNTHETIC
+75P00124F37001,hhs-grants,HHS SWIFT BPA 75P00124A00012,0001,Labor (FFP),,Fixed price by milestone / monthly,Award id real (USAspending); CLIN layout SYNTHETIC
+75P00124F37001,hhs-grants,HHS SWIFT BPA 75P00124A00012,n/a,ODC inside fixed price (absorbed),,Not separately billed,Award id real (USAspending); CLIN layout and ceiling SYNTHETIC
+36C10B25N00020002 / 0003,va-claims-ai,VA SPRUCE IDIQ via Aquia Nava II JV,0001,Labor (Not public),,To confirm,Award id real (USAspending); CLIN layout SYNTHETIC
+36C10B25N00020002 / 0003,va-claims-ai,VA SPRUCE IDIQ via Aquia Nava II JV,n/a,ODC treatment to confirm,,Not separately billed,Award id real (USAspending); CLIN layout and ceiling SYNTHETIC
+not public,il-ui-portal,State contract (IDES),0001,Labor (Not public),,To confirm,Award id real (USAspending); CLIN layout SYNTHETIC
+not public,il-ui-portal,State contract (IDES),n/a,ODC treatment to confirm,,Not separately billed,Award id real (USAspending); CLIN layout and ceiling SYNTHETIC
+not public,ma-pfml,State contract (DFML),0001,Labor (Not public),,To confirm,Award id real (USAspending); CLIN layout SYNTHETIC
+not public,ma-pfml,State contract (DFML),n/a,ODC treatment to confirm,,Not separately billed,Award id real (USAspending); CLIN layout and ceiling SYNTHETIC

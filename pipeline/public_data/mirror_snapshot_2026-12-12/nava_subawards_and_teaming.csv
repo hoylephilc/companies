@@ -1,0 +1,15 @@
+relationship,counterparty,agency,program,value_usd,start,end,contract_type,source,source_url,confidence
+Nava as JV member (prime is JV),Aquia Nava II LLC,VA (TAC),VA Form 21-526EZ disability benefits crew (SPRUCE task 36C10B25N00020002),42752675,2025-03-21,2028-03-20,,OrangeSlices (FPDS),https://orangeslices.ai/aquia-and-nava-jv-beats-out-4-to-43m-va-disability-benefits-crew-support-task-on-spruce-idiq/,High
+Nava as subcontractor,Aquia Nava II (prime),VA (TAC NJ),SPRUCE,650200,2025-03-21,2027-04-07,Fixed price,HigherGov (FSRS),https://www.highergov.com/awardee/nava-pbc-10001451/,High
+Nava as subcontractor,Oddball (prime),CMS,ECOS,740100,2024-05-21,2027-05-20,T&M,HigherGov (FSRS),https://www.highergov.com/awardee/nava-pbc-10001451/,High
+Nava as subcontractor,Oddball (prime),VA (TAC NJ),CEDAR,667400,2024-09-23,2025-09-22,Fixed price,HigherGov (FSRS),https://www.highergov.com/awardee/nava-pbc-10001451/,High
+Nava as subcontractor,Fearless Solutions (prime),GSA TTS,Login.gov in-person proofing (LIPP),908400,2024-05-24,2025-05-23,T&M,HigherGov (FSRS),https://www.highergov.com/awardee/nava-pbc-10001451/,High
+Nava as subcontractor,Archesys (prime),IRS,HCTEP,140800,2024-09-19,2025-04-16,Fixed price,HigherGov (FSRS),https://www.highergov.com/awardee/nava-pbc-10001451/,High
+Nava as subcontractor (VA AI governance),Tribility (prime),VA,AI governance,n/a,2025,n/a,,ExecutiveBiz,https://www.executivebiz.com/articles/nava-tribility-va-ai-governance-subcontract,Medium
+Nava as teammate,Corbalt,CMS,SPOC (HealthCare.gov / Medicare.gov ops) CTA,43000000,2024-07,2029-07,,Nava press,https://www.navapbc.com/news/nava-corbalt-awarded-cms-spoc,High
+Nava as teammate,Corbalt (prime),CMS,MPSM Operations and System Reliability Engineering,n/a,2025,2030,,OrangeSlices,https://orangeslices.ai/nava-and-corbalt-win-cms-medicare-payment-system-modernization-contract/,Medium
+Nava's subcontractor,Focus Consulting (8(a); Nava mentor since Feb 2024),Various,Nava prime awards,14700000,,,,HigherGov (12 subawards),https://www.highergov.com/awardee/nava-pbc-10001451/,High
+Nava's subcontractor,ICF,Various,Nava prime awards,6400000,,,,HigherGov (4 subawards),https://www.highergov.com/awardee/nava-pbc-10001451/,High
+Nava's subcontractor,Verdance (small; Nava mentor since Jul 2022),Various,Nava prime awards,5400000,,,,HigherGov (15 subawards),https://www.highergov.com/awardee/nava-pbc-10001451/,High
+Nava's subcontractor,Aquia (SDVOSB; Nava mentor since Aug 2023),Various,Nava prime awards,4000000,,,,HigherGov (12 subawards),https://www.highergov.com/awardee/nava-pbc-10001451/,High
+Nava's subcontractor,REI Systems,Various,Nava prime awards,830200,,,,HigherGov,https://www.highergov.com/awardee/nava-pbc-10001451/,High

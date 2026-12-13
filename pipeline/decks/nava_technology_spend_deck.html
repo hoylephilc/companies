@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Nava PBC technology spend: a FinOps view</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Public+Sans:wght@400;600;700&display=swap">
+<style>:root{--ink:#14213D;--paper:#F7F6F2;--mist:#E6ECF2;--blue:#1D5FA0;--orange:#A84B16;--soft:#4A5568;--line:#C9D3DE;--card:#FDFDFB;}
+section{padding:128px 128px 160px;background:var(--paper);color:var(--ink);font-family:'Public Sans',Arial,sans-serif;font-size:28px;line-height:1.35;display:flex;flex-direction:column;gap:32px;}
+section.alt{background:var(--mist);}
+section.dark{background:var(--ink);color:#F7F6F2;}
+section.accent{background:var(--blue);color:#F7F6F2;}
+h1{font-family:'Space Grotesk',Arial,sans-serif;font-size:96px;line-height:1.05;font-weight:700;margin:0;}
+h2{font-family:'Space Grotesk',Arial,sans-serif;font-size:56px;line-height:1.1;font-weight:700;margin:0;}
+h3{font-family:'Space Grotesk',Arial,sans-serif;font-size:28px;line-height:1.2;font-weight:700;margin:0;}
+p{margin:0;font-size:28px;}
+ul{margin:0;padding-left:32px;}
+li{font-size:28px;margin:0 0 10px 0;}
+.head{display:flex;flex-direction:column;gap:12px;}
+.eyebrow{font-size:24px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--blue);}
+.dark .eyebrow,.accent .eyebrow{color:#BFD8F2;}
+.lede{color:var(--soft);}
+.dark .lede{color:#C6D3E0;}
+.accent .lede{color:#E4EEF8;}
+.source{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;line-height:1.3;color:var(--soft);}
+.dark .source,.accent .source{color:#C6D3E0;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:28px;}
+.card{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:28px 32px;display:flex;flex-direction:column;gap:12px;}
+.dark .card{background:#1E2D4F;border-color:#34466E;}
+.small{font-size:24px;line-height:1.35;color:var(--soft);}
+.dark .small{color:#C6D3E0;}
+.tag{font-size:24px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;}
+.fact{color:var(--blue);}
+.est{color:var(--orange);}
+.dark .fact{color:#9CC8F0;}
+.dark .est{color:#F2B27E;}
+.big{font-family:'Space Grotesk',Arial,sans-serif;font-size:56px;font-weight:700;line-height:1.05;}
+.mid{font-family:'Space Grotesk',Arial,sans-serif;font-size:36px;font-weight:700;line-height:1.15;}
+table{border-collapse:collapse;width:100%;font-size:24px;line-height:1.3;}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:10px 14px;font-size:24px;}
+td{border-bottom:1px solid var(--line);padding:10px 14px;vertical-align:top;font-size:24px;}
+.num{text-align:right;white-space:nowrap;}
+tr.total td{font-weight:700;border-top:2px solid var(--ink);border-bottom:none;}
+.dark th{border-bottom-color:#C6D3E0;}
+.dark td{border-bottom-color:#34466E;}
+.pill{display:inline-block;font-size:24px;font-weight:700;padding:4px 14px;border-radius:999px;}
+.pill.fact{background:#DCE8F5;color:#174E85;}
+.pill.est{background:#F6E1D3;color:#8A3C10;}
+.col{display:flex;flex-direction:column;gap:16px;}
+.rise{animation:rise 0.6s ease-out both;}
+.d1{animation-delay:0.15s;}
+.d2{animation-delay:0.3s;}
+.d3{animation-delay:0.45s;}
+@keyframes rise{from{opacity:0;transform:translateY(16px);}}
+.tight li{margin-bottom:4px;}
+body{margin:0;background:#888;} section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;margin:0 auto 40px;} aside{display:none;} x-icon{display:inline-block}</style></head><body>
+<section id="cover" class="dark" style="justify-content:space-between;padding:128px;">
+<div class="eyebrow">Interview prep · FinOps Manager · December 2026</div>
+<div class="col" style="gap:28px;">
+<h1 class="rise">Nava PBC technology spend:<br>a FinOps view</h1>
+<p class="lede rise d1" style="width:1300px;">What the public record shows about Nava’s cloud, SaaS and AI spend, a sized estimate of each, how those costs flow through federal contracts, and a 30/60/90-day plan.</p>
+</div>
+<div class="grid3 rise d2">
+<p class="small"><span class="tag fact">Fact</span> = public source, cited</p>
+<p class="small"><span class="tag est">Estimate</span> = benchmark math, not Nava data</p>
+<p class="small">Prepared by Phil · public data as of 12 Dec 2026</p>
+</div>
+<aside>Open by framing: I can’t see Nava’s books, so I built this from public sources and labelled every number as fact or estimate. The goal is to show how I’d think about the job, not to claim I know their numbers.</aside>
+</section>
+<section id="bottomline" style="gap:20px;">
+<div class="head">
+<div class="eyebrow">The short version</div>
+<h2>Nava’s own tech bill is small; its reach is large</h2>
+</div>
+<div class="grid2" style="flex:1;">
+<div class="card rise">
+<span class="tag est">Estimate</span>
+<p class="mid">~$8M a year</p>
+<p class="small">Nava-paid cloud, SaaS, AI and devices, mid case (range $4M–$16M). About 5% of an estimated $120M–$170M revenue, or roughly $11K per employee.</p>
+</div>
+<div class="card rise d1">
+<span class="tag fact">Fact</span>
+<p class="mid">58% T&amp;M, 40% FFP</p>
+<p class="small">Mix of Nava’s $362M in federal prime obligations. Cloud on a T&amp;M order can be billed as materials; on FFP it is Nava’s margin risk.</p>
+</div>
+<div class="card rise d2">
+<span class="tag fact">Fact</span>
+<p class="mid">AI is a real cost line now</p>
+<p class="small">Nava runs Claude Code on Amazon Bedrock with per-developer cost tracking, and ships open-source AI tools for caseworkers.</p>
+</div>
+<div class="card rise d3">
+<span class="tag est">Estimate</span>
+<p class="mid">$0.6M–$1.2M a year to save</p>
+<p class="small">10% to 20% of Nava-paid cloud, SaaS and AI, from commitments, non-prod schedules, token routing and seat clean-up.</p>
+</div>
+</div>
+<p class="source">Sources: USAspending API (pulled 12 Dec 2026); github.com/navapbc; estimates explained on slides 8–9 and 13.</p>
+<aside>If I only get two minutes: Nava’s own tech spend is probably single-digit millions, but the cloud and AI spend it influences on client programs is far larger. The FinOps job is mostly about making that spend visible, attributable to a contract, and defensible under FAR.</aside>
+</section>
+<section id="legend" class="alt">
+<div class="head">
+<div class="eyebrow">How to read this deck</div>
+<h2>Every number is either a cited fact or a labelled estimate</h2>
+</div>
+<div class="grid3">
+<div class="card">
+<span class="pill fact">Fact</span>
+<h3>Public record</h3>
+<p class="small">Federal obligations from the USAspending API, Nava’s own press and case studies, and code in Nava’s public GitHub repositories. Cited on the slide.</p>
+</div>
+<div class="card">
+<span class="pill est">Estimate</span>
+<h3>Benchmark math</h3>
+<p class="small">Industry ratios (IT as % of revenue, SaaS per employee, cloud waste) applied to Nava’s estimated size. Ranges, not point values. Nava does not publish financials.</p>
+</div>
+<div class="card">
+<span class="pill est">Synthetic</span>
+<h3>Demo data</h3>
+<p class="small">The FinOps dashboard prototype uses made-up billing exports shaped like real AWS, Azure, GCP, SaaS and AI invoices. It is not Nava data.</p>
+</div>
+</div>
+<div class="card" style="background:transparent;">
+<h3>What I could not see</h3>
+<p class="small">Revenue, indirect rates, which cloud accounts Nava pays for versus its clients, AI contract terms, and state contract values. These are the first questions I would ask (slide 15).</p>
+</div>
+<p class="source">Revenue estimate ($120M–$170M) = ~600–700 staff × $180K–$240K revenue per employee, cross-checked with $74M–$87M federal prime obligations in FY2024–25.</p>
+<aside>This slide is about credibility. A CFO will test whether I know the difference between obligations and revenue, and between a benchmark and a fact.</aside>
+</section>
+<section id="business">
+<div class="head">
+<div class="eyebrow">What the public record shows · the business</div>
+<h2>Contract type decides who carries the cloud bill</h2>
+</div>
+<div class="grid4">
+<div class="card"><span class="tag fact">Fact</span><p class="big">$362M</p><p class="small">Federal prime obligations, FY2016 to date (23 awards)</p></div>
+<div class="card"><span class="tag fact">Fact</span><p class="big">73%</p><p class="small">From CMS alone; HHS overall is 84%</p></div>
+<div class="card"><span class="tag fact">Fact</span><p class="big">98%</p><p class="small">Ordered through Nava’s GSA MAS schedule or BPAs on it</p></div>
+<div class="card"><span class="tag fact">Fact</span><p class="big">~700</p><p class="small">Staff (Feb 2026), about half in engineering</p></div>
+</div>
+<table>
+<tr><th>Pricing type</th><th class="num">Obligated</th><th class="num">Share</th><th>What it means for tech costs</th></tr>
+<tr><td>Time and materials</td><td class="num">$208.6M</td><td class="num">58%</td><td>Cloud and tools can be billed as materials or ODCs, at cost</td></tr>
+<tr><td>Firm fixed price</td><td class="num">$145.0M</td><td class="num">40%</td><td>Tech costs come out of Nava’s margin unless priced in</td></tr>
+<tr><td>Labor hours</td><td class="num">$8.8M</td><td class="num">2%</td><td>Labor only; tech costs sit in indirect rates</td></tr>
+</table>
+<p class="source">Sources: USAspending API by UEI E9T7F9N2ERR4, pulled 12 Dec 2026; Nava Beam release (Feb 2026); Revelio Labs. Obligations are commitments, not revenue.</p>
+<aside>FY2025 obligations were $86.7M, FY2026 fell to $28.0M, partly timing. The biggest single order was CMS Cloud IT Operations at $80.3M, T&amp;M, 2019–2023, which shows Nava has run cloud operations for CMS at scale.</aside>
+</section>
+<section id="stack">
+<div class="head">
+<div class="eyebrow">What the public record shows · the stack</div>
+<h2>Open-source templates show the cloud bill</h2>
+</div>
+<div class="grid2">
+<div class="col">
+<p class="lede">Nava Strata is its open-source tool suite. Its AWS template, used across Nava projects, provisions:</p>
+<table>
+<tr><th>Component</th><th>Cost driver to watch</th></tr>
+<tr><td>Amazon ECS services</td><td>Always-on containers per environment</td></tr>
+<tr><td>Aurora Serverless v2 (Postgres)</td><td>Minimum capacity left high in non-prod</td></tr>
+<tr><td>NAT Gateway</td><td>Hourly fee plus per-GB data processing</td></tr>
+<tr><td>GuardDuty, CloudTrail, S3 logs</td><td>Log volume grows quietly</td></tr>
+<tr><td>Cognito, SES, Lambda, ECR</td><td>Small, usage-based</td></tr>
+</table>
+</div>
+<div class="col">
+<p class="tag fact">All facts, from public code and press</p>
+<div class="card"><h3>Two clouds, one pattern</h3><p class="small">Matching AWS and Azure Terraform templates, plus Rails, Next.js and Flask app templates. Azure Bicep for Alaska Health.</p></div>
+<div class="card"><h3>Tooling seen in code</h3><p class="small">GitHub and Actions (CI/CD), Jira (synced by Nava’s rebar), Renovate, Lucid, Greenhouse.</p></div>
+<div class="card"><h3>Cloud partner status</h3><p class="small">AWS Advanced Tier Services Partner. No public statement found on its own GovCloud or FedRAMP use.</p></div>
+</div>
+</div>
+<p class="source">Sources: github.com/navapbc/strata, /template-infra (docs/system-architecture.md), /template-infra-azure, /akhealth-ies-bicep, /rebar; navapbc.com/tags/cloud-infrastructure.</p>
+<aside>Point to show I read the code: the template is a good standard, but the same defaults (a NAT Gateway and always-on ECS per environment) repeat in every dev and test environment of every project. Tagging and a non-prod schedule built into the template would pay off across the whole portfolio.</aside>
+</section>
+<section id="ai" class="alt">
+<div class="head">
+<div class="eyebrow">What the public record shows · AI</div>
+<h2>AI spend comes from tools and products</h2>
+</div>
+<div class="grid2">
+<div class="card">
+<span class="tag fact">Fact · internal engineering</span>
+<h3>Agentic coding at company scale</h3>
+<ul class="small" style="padding-left:28px;">
+<li class="small">A Terraform project runs Claude Code on Amazon Bedrock with per-developer inference profiles, Athena cost queries and AWS Budgets alerts at 50/80/100%.</li>
+<li class="small">A shared skills registry, an AI academy, sandboxing guides for Claude Code and Codex, and an agentic platform that takes Jira tickets to tested code.</li>
+</ul>
+</div>
+<div class="card">
+<span class="tag fact">Fact · products and Labs</span>
+<h3>AI in client-facing tools</h3>
+<ul class="small" style="padding-left:28px;">
+<li class="small">Nava Labs’ Caseworker Empowerment Toolkit: a cited-answer chatbot, referral generator, DocumentAI and form-filling assistant, piloted in CA, TX, PA and MD.</li>
+<li class="small">Funded partly by philanthropy: Gates Foundation grants of $2.0M (2023) and $3.6M (2024), and a $1.5M Google.org grant (2025).</li>
+</ul>
+</div>
+</div>
+<div class="card" style="background:transparent;">
+<span class="tag est">Why it matters</span>
+<p class="small">Token costs move with usage, not headcount, and the chatbot code supports several model providers. Without per-project attribution, AI spend lands in overhead, where it is hard to bill and hard to defend.</p>
+</div>
+<p class="source">Sources: github.com/navapbc/terraform-aws-claude-code-bedrock, /skills-registry, /ai-academy, /agentic-development-platform, /labs-assistive-chatbot; navapbc.com/labs; Gates Foundation committed grants.</p>
+<aside>Nava has already built per-developer cost attribution for Claude Code. That is a FinOps asset. My pitch: extend the same pattern from developers to contracts, so AI cost can follow the work it supports.</aside>
+</section>
+<section id="pools">
+<div class="head">
+<div class="eyebrow">Estimated spend · who pays</div>
+<h2>Three pools of cloud money, three different jobs</h2>
+</div>
+<div class="grid3" style="flex:1;">
+<div class="card">
+<span class="tag fact">Pool 1 · client-owned</span>
+<p class="mid">Client pays the provider</p>
+<p class="small">Agency accounts such as CMS Cloud, where Nava builds and operates but CMS holds the bill. Likely the largest pool by far.</p>
+<p class="small"><b>FinOps job:</b> advise and report. Savings help the client and Nava’s reputation, not Nava’s P&amp;L.</p>
+</div>
+<div class="card">
+<span class="tag est">Pool 2 · passed through</span>
+<p class="mid">Nava pays, then bills</p>
+<p class="small">Cloud, licenses or AI tokens bought on Nava’s paper for a client and billed as materials, typically on T&amp;M or state work.</p>
+<p class="small"><b>FinOps job:</b> exact allocation to contract and CLIN, ceiling tracking, audit trail.</p>
+</div>
+<div class="card">
+<span class="tag est">Pool 3 · Nava’s own</span>
+<p class="mid">Nava pays, keeps</p>
+<p class="small">Labs prototypes, Strata development, internal AI tools, sandboxes, and now Beam, a SaaS payments platform Nava runs.</p>
+<p class="small"><b>FinOps job:</b> budgets, optimization, indirect-rate impact, product unit costs.</p>
+</div>
+</div>
+<p class="source">Pool 1 is a fact for CMS Cloud (Nava press: helping CMS move systems to the cloud). The size of pools 2 and 3 is not public; slide 8 estimates them.</p>
+<aside>First question in the interview: for the engagement this role supports, which pool is it? The answer changes whether my job is cost reduction, accurate billing, or client advisory.</aside>
+</section>
+<section id="sizing">
+<div class="head">
+<div class="eyebrow">Estimated spend · bottom-up</div>
+<h2>Roughly $8M a year, with a wide range</h2>
+</div>
+<table>
+<tr><th>Category <span class="est">(all estimates)</span></th><th>Basis</th><th class="num">Low</th><th class="num">Mid</th><th class="num">High</th></tr>
+<tr><td>SaaS and collaboration</td><td>~700 staff × $3.0K / $4.8K / $6.5K per employee (Zylo 2025 average: $4,830)</td><td class="num">$2.1M</td><td class="num">$3.4M</td><td class="num">$4.6M</td></tr>
+<tr><td>AI tools and tokens</td><td>Chat seats for all staff, plus coding agents for ~350 engineers at $100–$500 a month</td><td class="num">$0.6M</td><td class="num">$1.3M</td><td class="num">$2.4M</td></tr>
+<tr><td>Nava-paid cloud (own)</td><td>Labs pilots, Strata development, Beam hosting, sandboxes</td><td class="num">$0.5M</td><td class="num">$1.2M</td><td class="num">$2.5M</td></tr>
+<tr><td>Cloud passed through</td><td>Bought on Nava’s paper and billed to clients; share unknown</td><td class="num">$0.0M</td><td class="num">$1.5M</td><td class="num">$5.0M</td></tr>
+<tr><td>Devices and security</td><td>Laptops on a 3-year refresh, endpoint and identity tools</td><td class="num">$0.6M</td><td class="num">$0.9M</td><td class="num">$1.3M</td></tr>
+<tr class="total"><td>Total Nava-paid</td><td>≈ 3%–9% of estimated revenue; ~$11K per employee at mid</td><td class="num">$3.8M</td><td class="num">$8.3M</td><td class="num">$15.8M</td></tr>
+</table>
+<p class="small"><b>Top-down check:</b> IT at 3.5% / 5.2% / 7.8% of revenue (professional services quartiles, secondary source) × $120M / $145M / $170M = $4.2M / $7.5M / $13.3M, which also includes IT staff.</p>
+<p class="source">Sources: Zylo 2025 SaaS Management Index; Gartner and Avasant benchmarks as summarized in an open enterprise-IT primer (low confidence); Revelio Labs for engineering share. Headcount fact: ~700 (Nava, Feb 2026).</p>
+<aside>Treat these as a sizing frame, not a forecast. The two biggest unknowns are how much client cloud runs on Nava’s paper and how fast AI usage is growing. Both are questions for the CFO.</aside>
+</section>
+<section id="mix" class="alt">
+<div class="head">
+<div class="eyebrow">Estimated spend · mix</div>
+<h2>SaaS leads; pass-through is the wild card</h2>
+</div>
+<svg width="1664" height="540" viewBox="0 0 1664 540" aria-label="Range chart of estimated annual Nava-paid technology spend by category, in millions of dollars. SaaS and collaboration: 2.1 to 4.6, mid 3.4. Cloud passed through: 0 to 5.0, mid 1.5. AI tools and tokens: 0.6 to 2.4, mid 1.3. Nava-paid cloud: 0.5 to 2.5, mid 1.2. Devices and security: 0.6 to 1.3, mid 0.9.">
+<g stroke="#C9D3DE" stroke-width="1">
+<line x1="460" y1="20" x2="460" y2="470"/><line x1="690" y1="20" x2="690" y2="470"/><line x1="920" y1="20" x2="920" y2="470"/><line x1="1150" y1="20" x2="1150" y2="470"/><line x1="1380" y1="20" x2="1380" y2="470"/><line x1="1610" y1="20" x2="1610" y2="470"/>
+</g>
+<g font-family="Public Sans, Arial, sans-serif" font-size="24" fill="#4A5568" text-anchor="middle">
+<text x="460" y="505">$0</text><text x="690" y="505">$1M</text><text x="920" y="505">$2M</text><text x="1150" y="505">$3M</text><text x="1380" y="505">$4M</text><text x="1610" y="505">$5M</text>
+</g>
+<g font-family="Public Sans, Arial, sans-serif" fill="#14213D">
+<text x="0" y="58" font-size="26" font-weight="700">SaaS and collaboration</text><text x="0" y="88" font-size="24" fill="#4A5568">mid $3.4M</text>
+<text x="0" y="148" font-size="26" font-weight="700">Cloud passed through</text><text x="0" y="178" font-size="24" fill="#4A5568">mid $1.5M · least certain</text>
+<text x="0" y="238" font-size="26" font-weight="700">AI tools and tokens</text><text x="0" y="268" font-size="24" fill="#4A5568">mid $1.3M</text>
+<text x="0" y="328" font-size="26" font-weight="700">Nava-paid cloud (own)</text><text x="0" y="358" font-size="24" fill="#4A5568">mid $1.2M</text>
+<text x="0" y="418" font-size="26" font-weight="700">Devices and security</text><text x="0" y="448" font-size="24" fill="#4A5568">mid $0.9M</text>
+</g>
+<g fill="#A9C6E6">
+<rect x="943" y="56" width="575" height="28" rx="4"/>
+<rect x="598" y="236" width="414" height="28" rx="4"/>
+<rect x="575" y="326" width="460" height="28" rx="4"/>
+<rect x="598" y="416" width="161" height="28" rx="4"/>
+</g>
+<rect x="461" y="146" width="1148" height="28" rx="4" fill="none" stroke="#1D5FA0" stroke-width="2" stroke-dasharray="8 6"/>
+<g fill="#1D5FA0" stroke="#F7F6F2" stroke-width="2">
+<circle cx="1242" cy="70" r="11"/><circle cx="805" cy="160" r="11"/><circle cx="759" cy="250" r="11"/><circle cx="736" cy="340" r="11"/><circle cx="667" cy="430" r="11"/>
+</g>
+</svg>
+<p class="small">Bar = low-to-high estimate. Dot = mid case. Dashed outline = range driven by an unknown (how much client cloud Nava buys).</p>
+<p class="source">All values are estimates from slide 8. Annual, US dollars. Not Nava data.</p>
+<aside>The point of the chart: the uncertainty is not evenly spread. SaaS is fairly predictable from headcount; pass-through cloud could be zero or the largest line. That is why the first 30 days are an inventory.</aside>
+</section>
+<section id="passthrough">
+<div class="head">
+<div class="eyebrow">Contracts · how cloud costs flow</div>
+<h2>FFP puts cloud risk on Nava; T&amp;M passes it through</h2>
+</div>
+<table>
+<tr><th style="width:360px;">Setup</th><th>Who carries the cloud cost, and how it is billed</th><th style="width:500px;">FinOps focus</th></tr>
+<tr><td><b>Firm fixed price</b><br><span class="fact">40% of obligations</span></td><td>Nava. Cloud is priced into the fixed price; overruns cut margin, savings add to it.</td><td>Forecast against the bid basis; cost per deliverable</td></tr>
+<tr><td><b>T&amp;M on GSA MAS</b><br><span class="fact">58% of obligations</span></td><td>Client, at actual cost, as order-level materials on a T&amp;M line. GSA guidance caps them at 33.33% of order value, with the 0.75% fee built in.</td><td>Tag to contract line; track against materials ceiling; keep invoices</td></tr>
+<tr><td><b>Client-owned accounts</b></td><td>Client pays the provider directly (for example CMS Cloud). Not on Nava’s invoice.</td><td>Showback and recommendations to the client</td></tr>
+<tr><td><b>State contracts</b></td><td>Depends on each state vehicle (MA ITS81, NY OGS, PA ITQ). Terms not public.</td><td>Read each contract’s ODC terms</td></tr>
+<tr><td><b>Beam SaaS and Labs grants</b></td><td>Nava; recovered through subscription prices or charged to grant budgets.</td><td>Unit economics; grant budget tracking</td></tr>
+</table>
+<p class="small">GSA MAS does not allow cost-reimbursement orders, so on Nava’s main vehicle cloud is either priced in (FFP) or billed as materials (T&amp;M).</p>
+<p class="source">Sources: FAR 16.601 (materials include ODCs such as computer usage, at actual cost); GSA order-level materials guidance and FAQs (one GSA FAQ says the 33.33% cap no longer applies: check GSAR 552.238-115). Shares from USAspending.</p>
+<aside>Be careful here: I’m giving the rule as GSA publishes it, and GSA’s own pages disagree on the 33.33% cap. The right answer in the interview is: I’d confirm the current clause and each order’s terms with contracts before setting up billing.</aside>
+</section>
+<section id="allowability" class="alt">
+<div class="head">
+<div class="eyebrow">Contracts · FAR cost allowability</div>
+<h2>Every tech dollar needs to pass four tests</h2>
+</div>
+<div class="grid2">
+<div class="card">
+<span class="tag fact">FAR 31.201-2</span>
+<h3>The overall test</h3>
+<p class="small">Allowable only if reasonable, allocable, consistent with CAS (where it applies) or GAAP, within contract terms, and not barred by FAR 31.2.</p>
+</div>
+<div class="card">
+<span class="tag fact">FAR 31.201-3</span>
+<h3>Reasonable</h3>
+<p class="small">What a prudent business would pay. Idle reserved capacity, unused seats and oversized instances invite questions.</p>
+</div>
+<div class="card">
+<span class="tag fact">FAR 31.201-4</span>
+<h3>Allocable</h3>
+<p class="small">Charged to the contract that benefits. Needs accounts or tags per contract, and AI usage tracked per project.</p>
+</div>
+<div class="card">
+<span class="tag est">Practice</span>
+<h3>Direct or indirect, consistently</h3>
+<p class="small">Shared tools (GitHub, Slack, AI seats) usually sit in overhead or G&amp;A, which feeds Nava’s GSA labor rates. Treat alike costs alike.</p>
+</div>
+</div>
+<p class="small"><b>The evidence an auditor asks for:</b> provider invoices, usage exports, the allocation rule, and who approved it. A FOCUS-format cost dataset with contract tags covers most of it.</p>
+<p class="source">Source: FAR Part 31 (acquisition.gov, FAC 2026-01 text). Whether CAS applies to Nava is not public. Confirm treatment with Nava’s contracts and accounting teams.</p>
+<aside>I am not a contracts attorney, and I would say so. The value I bring is the data trail that makes the accounting team’s job easy: every cloud, SaaS and token dollar tied to a contract or a cost pool, with the rule that put it there.</aside>
+</section>
+<section id="leaks">
+<div class="head">
+<div class="eyebrow">Savings · where money usually leaks</div>
+<h2>Six places to look first</h2>
+</div>
+<div class="grid3" style="flex:1;">
+<div class="card"><span class="tag fact">Benchmark</span><h3>Idle and oversized cloud</h3><p class="small">Flexera estimates 27% (2025) to 29% (2026) of IaaS and PaaS spend is wasted.</p></div>
+<div class="card"><span class="tag est">Benchmark</span><h3>GovCloud premium</h3><p class="small">Consultant estimates put AWS GovCloud 15%–30% above commercial regions, with data egress far higher. AWS publishes no single figure.</p></div>
+<div class="card"><span class="tag fact">Arithmetic</span><h3>Always-on dev and test</h3><p class="small">Running non-prod 12 hours a day, 5 days a week, removes 64% of its hours (60 of 168 kept).</p></div>
+<div class="card"><span class="tag fact">From Nava’s code</span><h3>Template defaults</h3><p class="small">A NAT Gateway, logs and an Aurora database in every environment of every project add up quietly.</p></div>
+<div class="card"><span class="tag est">Pattern</span><h3>AI tokens</h3><p class="small">Usage grows with adoption. Top models get used for simple tasks, and repeated context is resent without caching.</p></div>
+<div class="card"><span class="tag fact">Benchmark</span><h3>SaaS price creep</h3><p class="small">Zylo: average SaaS spend per employee rose 21.9% in its 2025 index, driven by price increases and AI add-ons.</p></div>
+</div>
+<p class="source">Sources: Flexera State of the Cloud 2025 and 2026 (via Flexera blog and press); GovCloud premium from consultant research notes (secondary); Zylo 2025 SaaS Management Index; github.com/navapbc/template-infra.</p>
+<aside>None of these are accusations about Nava. They are the usual suspects, and I’d check each in the first 30 days.</aside>
+</section>
+<section id="levers" class="alt">
+<div class="head">
+<div class="eyebrow">Savings · levers</div>
+<h2>Six levers worth about $0.6M–$1.2M a year</h2>
+</div>
+<table>
+<tr><th style="width:440px;">Lever</th><th style="width:460px;">Where it applies</th><th>Likely saving <span class="est">(estimate)</span></th><th style="width:150px;">Effort</th></tr>
+<tr><td>Savings Plans and reserved capacity</td><td>Steady compute in pools 2 and 3</td><td>20%–35% of covered compute (AWS lists up to 72%)</td><td>Low</td></tr>
+<tr><td>Non-prod schedules</td><td>Dev and test environments</td><td>Up to 64% of those hours</td><td>Low</td></tr>
+<tr><td>Template tune-up</td><td>VPC endpoints vs NAT, log retention, Aurora minimum capacity</td><td>5%–15% of environment cost</td><td>Medium</td></tr>
+<tr><td>AI model routing and prompt caching</td><td>Bedrock, Labs apps, coding agents</td><td>20%–50% of token cost; cached input on Claude costs 10% of normal</td><td>Medium</td></tr>
+<tr><td>SaaS seat reclaim and renewal calendar</td><td>All staff tools</td><td>10%–20% at renewal</td><td>Low</td></tr>
+<tr><td>Cost tags built into Strata templates</td><td>Every new project</td><td>Makes allocation automatic; shared as open source</td><td>Medium</td></tr>
+</table>
+<p class="small"><b>Total:</b> 10%–20% of an estimated $5.9M mid-case Nava-paid cloud, SaaS and AI ≈ <b>$0.6M–$1.2M a year</b> <span class="est">(estimate)</span>. Savings in client-owned accounts go to the client.</p>
+<p class="source">Sources: AWS Savings Plans pricing page (“up to 72%”); Anthropic prompt caching pricing (cache reads at 0.1× base input); savings ranges are estimates.</p>
+<aside>The Strata lever is the one I’d lead with: Nava already publishes the template that most projects start from. Adding cost tags and a non-prod schedule there fixes allocation for every future project, and it is a public-benefit contribution too.</aside>
+</section>
+<section id="plan" style="padding:128px;">
+<div class="head">
+<div class="eyebrow">The first 90 days</div>
+<h2>See it, govern it, plan with it</h2>
+</div>
+<div class="grid3" style="flex:1;">
+<div class="card rise">
+<p class="tag fact">Days 1–30</p>
+<p class="mid">See it</p>
+<ul class="small tight">
+<li class="small">Inventory every cloud account, SaaS contract and AI key, and who pays</li>
+<li class="small">Map each to a contract, line item or cost pool</li>
+<li class="small">Agree one tag standard: contract, CLIN, environment, team</li>
+<li class="small">First monthly report in FOCUS format</li>
+<li class="small">Quick wins: idle resources, non-prod schedules</li>
+</ul>
+<p class="small"><b>Deliverable:</b> baseline and tag standard</p>
+</div>
+<div class="card rise d1">
+<p class="tag fact">Days 31–60</p>
+<p class="mid">Govern it</p>
+<ul class="small tight">
+<li class="small">Showback by contract and team</li>
+<li class="small">Budgets and alerts at 50/80/100%, like Nava’s Bedrock setup</li>
+<li class="small">AI rules: model routing, caching, per-project attribution</li>
+<li class="small">SaaS renewal calendar and seat review</li>
+<li class="small">Check ODC billing and allowability with contracts and accounting</li>
+</ul>
+<p class="small"><b>Deliverable:</b> monthly cost review with the CFO</p>
+</div>
+<div class="card rise d2">
+<p class="tag fact">Days 61–90</p>
+<p class="mid">Plan with it</p>
+<ul class="small tight">
+<li class="small">Forecasts tied to burn rate, ceilings and materials caps</li>
+<li class="small">Commitment plan for steady compute</li>
+<li class="small">Unit costs: per claim, per user, per AI-assisted task</li>
+<li class="small">Cost tags merged into Strata templates</li>
+<li class="small">First savings report against the baseline</li>
+</ul>
+<p class="small"><b>Deliverable:</b> forecast and savings report</p>
+</div>
+</div>
+<aside>The plan follows the FinOps Foundation’s Inform, Optimize, Operate phases, adapted to federal contract billing. Emphasize sequence: no optimization before visibility. In a services firm, the first win is usually allocation accuracy, which protects revenue and audit posture before it saves a dollar.</aside>
+</section>
+<section id="questions" class="dark">
+<div class="head">
+<div class="eyebrow">Questions for the CFO</div>
+<h2>Six answers that would sharpen every number here</h2>
+</div>
+<div class="grid2" style="gap:28px 64px;">
+<div class="col" style="gap:8px;"><p class="mid">1</p><p>For this engagement, does the client own the cloud accounts, or does Nava buy and bill them?</p></div>
+<div class="col" style="gap:8px;"><p class="mid">2</p><p>On MAS orders, is cloud priced into fixed prices or billed as order-level materials?</p></div>
+<div class="col" style="gap:8px;"><p class="mid">3</p><p>Where do SaaS and AI tools sit in the indirect rates, and who owns that budget?</p></div>
+<div class="col" style="gap:8px;"><p class="mid">4</p><p>How fast is AI usage growing, and is it tracked per project yet?</p></div>
+<div class="col" style="gap:8px;"><p class="mid">5</p><p>How will Beam’s hosting costs be recovered as it moves to open source?</p></div>
+<div class="col" style="gap:8px;"><p class="mid">6</p><p>What would make this role a clear success at 90 days?</p></div>
+</div>
+<p class="source">Questions 1–3 decide which pool (slide 7) the role manages and how savings reach Nava’s margin.</p>
+<aside>Ask question 1 early. If the answer is client-owned accounts, lean on reporting and advisory. If Nava buys and bills, lean on allocation, ceilings and allowability.</aside>
+</section>
+<section id="demo" class="accent">
+<div class="head">
+<div class="eyebrow">The prototype</div>
+<h2>I built the first month of this job as a working demo</h2>
+</div>
+<div class="grid2">
+<div class="col">
+<p>A FinOps dashboard and month-end report on six months of <b>synthetic</b> billing data, shaped like real exports:</p>
+<ul>
+<li>AWS CUR 2.0 (GovCloud), Azure Government, GCP</li>
+<li>GitHub, Datadog, Atlassian and PagerDuty invoices</li>
+<li>Anthropic and OpenAI token usage</li>
+</ul>
+</div>
+<div class="col">
+<p>Normalized to the FOCUS standard and allocated to programs modeled on Nava’s public work, with FFP and T&amp;M treatment, budgets, and planted anomalies such as a Bedrock reprocessing loop.</p>
+<p><a href="https://claude.ai/artifact/XtgpKMPpyQ5typTzFEE5dZ" style="color:#F7F6F2;"><b>Open the dashboard →</b></a></p>
+</div>
+</div>
+<p class="source">All spend in the demo is synthetic and labelled so. Program names, vehicles and pricing types are from public USAspending data.</p>
+<aside>Show the dashboard live if there is time: filter to one program, show FFP vs T&amp;M treatment, then the anomaly list. The point is that I can turn messy exports into a report a CFO can use on day 30.</aside>
+</section>
+<section id="sources" class="alt">
+<div class="head">
+<div class="eyebrow">Sources</div>
+<h2>Where each fact comes from</h2>
+</div>
+<div class="grid2" style="gap:0 64px;">
+<ul class="small">
+<li class="small">USAspending API, Nava PBC (UEI E9T7F9N2ERR4) and Aquia Nava II, pulled 12 Dec 2026: usaspending.gov/recipient</li>
+<li class="small">Nava GitHub: github.com/navapbc (strata, template-infra, template-infra-azure, terraform-aws-claude-code-bedrock, rebar, skills-registry, labs-assistive-chatbot)</li>
+<li class="small">Nava press: Beam acquisition (Feb 2026), CMS cloud work, Labs Caseworker Empowerment Toolkit (navapbc.com)</li>
+<li class="small">Gates Foundation committed grants INV-063942, INV-079363; Google.org grant via CB Insights</li>
+<li class="small">Headcount: Nava timeline and releases; Revelio Labs</li>
+</ul>
+<ul class="small">
+<li class="small">FAR 16.601, 31.201-2, -3, -4 (acquisition.gov)</li>
+<li class="small">GSA order-level materials guidance and FAQs (gsa.gov)</li>
+<li class="small">Zylo 2025 SaaS Management Index</li>
+<li class="small">Flexera State of the Cloud 2025 and 2026</li>
+<li class="small">IT spend as % of revenue: Gartner and Avasant figures via an open enterprise-IT primer (unverified against originals)</li>
+<li class="small">GovCloud premium: consultant research notes (secondary)</li>
+<li class="small">AWS Savings Plans and Anthropic prompt-caching pricing pages</li>
+</ul>
+</div>
+<p class="source">Data files: finops/public_data/ in the project folder. Not checked: SAM.gov (no API key) and Nava’s careers pages (not reachable from this session).</p>
+<aside>If asked about a number, point to the slide’s source line first, then here.</aside>
+</section>
+</body></html>

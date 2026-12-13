@@ -1,0 +1,13 @@
+provider,service,status,allowed_accounts,conditions,approval_tier_for_new_use
+AWS,EC2 (general purpose; t/m/c/r families),Approved,All,Required tags; Graviton preferred; non-prod schedules,1
+AWS,EC2 GPU (g/p families),Restricted,va-claims-ai-*; nava-labs approved sandboxes,Max 72 h runtime tag; owner + expiry tags; tier-2 approval,2
+AWS,Amazon Bedrock,Restricted,Accounts with an approved AI use case,Approved model list; inference profiles tagged per project; no client data in non-prod without ATO,2
+AWS,S3; RDS; Aurora; EKS; Lambda,Approved,All,Lifecycle policy on buckets; required tags,1
+AWS,SageMaker training,Restricted,va-claims-ai-*,Spot by default; max runtime set,2
+AWS,Marketplace subscriptions,Restricted,shared-services only,Contracts review; counts as new vendor,3
+Azure,App Service; AKS; SQL Database,Approved,State subscriptions,Required tags; inherit tags from resource group,1
+Azure,Azure OpenAI,Restricted,Approved state subscriptions,State agency written approval; content filtering on,3
+Azure,Log Analytics,Approved,All,Daily cap set on non-prod workspaces,1
+GCP,Vertex AI; Gemini API,Restricted,nava-labs-*,IR&D project number required,2
+SaaS,New per-seat tool,Requires intake,n/a,Security review; SSO/SCIM; owner; renewal date,2
+SaaS,AI API keys (Anthropic; OpenAI),Restricted,Org workspaces only,One workspace per project; spend limit set; no personal keys,2

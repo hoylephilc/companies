@@ -1,0 +1,8 @@
+team,headcount,engineering_seats,oncall_users,project_split
+ai-platform,45,36,10,"{""va-claims-ai"": 1.0}"
+cms-delivery,300,210,40,"{""cms-bfd"": 0.35, ""cms-ab2d"": 0.3, ""cms-dmod"": 0.35}"
+civic-grants,55,40,8,"{""hhs-grants"": 1.0}"
+states-delivery,170,120,25,"{""il-ui-portal"": 0.55, ""ma-pfml"": 0.45}"
+platform-eng,25,25,10,"{""shared-platform"": 1.0}"
+nava-labs,20,18,0,"{""nava-labs"": 1.0}"
+corporate,85,10,4,"{""corporate"": 1.0}"

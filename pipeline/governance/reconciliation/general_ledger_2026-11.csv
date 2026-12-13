@@ -1,0 +1,23 @@
+journal_id,posting_date,period,vendor,invoice_id,account,account_name,charge_code,amount_usd,memo,source,source_flag
+ACC-1130-AWS,2026-11-30,2026-11,AWS,GOV2026110417,1950,Suspense - unallocated technology spend,SUSP,1072.87,AWS 2026-11 cloud,Month-end accrual (Cost Explorer estimate),SYNTHETIC
+ACC-1130-AWS,2026-11-30,2026-11,AWS,GOV2026110417,1950,Suspense - unallocated technology spend,SUSP,2282.05,AWS 2026-11 token,Month-end accrual (Cost Explorer estimate),SYNTHETIC
+ACC-1130-AWS,2026-11-30,2026-11,AWS,GOV2026110417,5200,Direct ODC - cloud hosting,CMS-AB2D.ODC,11844.43,AWS 2026-11 cloud,Month-end accrual (Cost Explorer estimate),SYNTHETIC
+ACC-1130-AWS,2026-11-30,2026-11,AWS,GOV2026110417,5200,Direct ODC - cloud hosting,CMS-BFD.ODC,11780.81,AWS 2026-11 cloud,Month-end accrual (Cost Explorer estimate),SYNTHETIC
+ACC-1130-AWS,2026-11-30,2026-11,AWS,GOV2026110417,5200,Direct ODC - cloud hosting,CMS-DMOD.ODC,7597.62,AWS 2026-11 cloud,Month-end accrual (Cost Explorer estimate),SYNTHETIC
+ACC-1130-AWS,2026-11-30,2026-11,AWS,GOV2026110417,5200,Direct ODC - cloud hosting,HHS-GRANTS.ODC,4073.09,AWS 2026-11 cloud,Month-end accrual (Cost Explorer estimate),SYNTHETIC
+ACC-1130-AWS,2026-11-30,2026-11,AWS,GOV2026110417,6310,Overhead - shared cloud platform,SHARED-PLATFORM.IND,9742.85,AWS 2026-11 platform,Month-end accrual (Cost Explorer estimate),SYNTHETIC
+ACC-1130-AWS,2026-11-30,2026-11,AWS,GOV2026110417,5200,Direct ODC - cloud hosting,VA-CLAIMS-AI.ODC,9859.39,AWS 2026-11 cloud,Month-end accrual (Cost Explorer estimate),SYNTHETIC
+ACC-1130-AWS,2026-11-30,2026-11,AWS,GOV2026110417,5210,Direct ODC - AI model usage,VA-CLAIMS-AI.ODC,725.17,AWS 2026-11 token,Month-end accrual (Cost Explorer estimate),SYNTHETIC
+AP-ANT-INV-2611-0187,2026-12-03,2026-11,Anthropic,ANT-INV-2611-0187,6320,Overhead - AI developer tools,SHARED-PLATFORM.IND,9144.66,Anthropic 2026-11 token,AP invoice + FinOps distribution file,SYNTHETIC
+AP-AT-2026-11-5521,2026-12-03,2026-11,Atlassian,AT-2026-11-5521,6300,Overhead - software & SaaS tools,SHARED-PLATFORM.IND,16922.82,Atlassian 2026-11 tool,AP invoice + FinOps distribution file,SYNTHETIC
+AP-DD-2026-11-4410,2026-12-03,2026-11,Datadog,DD-2026-11-4410,6310,Overhead - shared cloud platform,SHARED-PLATFORM.IND,7468.52,Datadog 2026-11 platform,AP invoice + FinOps distribution file,SYNTHETIC
+AP-GH-2026-11-88123,2026-12-03,2026-11,GitHub,GH-2026-11-88123,6300,Overhead - software & SaaS tools,SHARED-PLATFORM.IND,16970.0,GitHub 2026-11 tool,AP invoice + FinOps distribution file,SYNTHETIC
+AP-GH-2026-11-88123-DUP,2026-12-04,2026-11,GitHub,GH-2026-11-88123,6300,Overhead - software & SaaS tools,SHARED-PLATFORM.IND,16970.0,GitHub 2026-11 tool (duplicate entry),AP invoice (vendor portal upload),SYNTHETIC
+AP-GCP-3301-2611,2026-12-03,2026-11,Google Cloud,GCP-3301-2611,7400,IR&D - cloud & AI,NAVA-LABS.IND,782.55,Google Cloud 2026-11 cloud,AP invoice + FinOps distribution file,SYNTHETIC
+AP-GCP-3301-2611,2026-12-03,2026-11,Google Cloud,GCP-3301-2611,7400,IR&D - cloud & AI,NAVA-LABS.IND,3068.79,Google Cloud 2026-11 token,AP invoice + FinOps distribution file,SYNTHETIC
+AP-E0700-2026-11-4471,2026-12-03,2026-11,Microsoft,E0700-2026-11-4471,5200,Direct ODC - cloud hosting,IL-UI-PORTAL.ODC,14232.94,Microsoft 2026-11 cloud,AP invoice + FinOps distribution file,SYNTHETIC
+AP-E0700-2026-11-4471,2026-12-03,2026-11,Microsoft,E0700-2026-11-4471,5210,Direct ODC - AI model usage,IL-UI-PORTAL.ODC,340.89,Microsoft 2026-11 token,AP invoice + FinOps distribution file,SYNTHETIC
+AP-E0700-2026-11-4471,2026-12-03,2026-11,Microsoft,E0700-2026-11-4471,5200,Direct ODC - cloud hosting,MA-PFML.ODC,2776.8,Microsoft 2026-11 cloud,AP invoice + FinOps distribution file,SYNTHETIC
+AP-PD-2026-11-0091,2026-12-03,2026-11,PagerDuty,PD-2026-11-0091,6300,Overhead - software & SaaS tools,SHARED-PLATFORM.IND,3977.0,PagerDuty 2026-11 tool,AP invoice + FinOps distribution file,SYNTHETIC
+CC-2611-0419,2026-11-21,2026-11,Datadog,,6300,Overhead - software & SaaS tools,SHARED-PLATFORM.IND,2400.0,Datadog DASH 2026 registrations x2,Corporate card feed,SYNTHETIC
+CC-2611-0419,2026-11-21,2026-11,Datadog,,6300,Overhead - software & SaaS tools,SHARED-PLATFORM.IND,612.4,"Vendor dinner during DASH, 6 attendees",Corporate card feed,SYNTHETIC

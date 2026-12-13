@@ -1,0 +1,10 @@
+vendor,usage_source,usage_total_usd,invoice_id,invoice_total_usd,gl_before_usd,usage_vs_invoice_usd,gl_vs_invoice_before_usd,adjustments_usd,gl_after_usd,gl_vs_invoice_after_usd,breaks,status
+AWS,CUR 2.0 (Data Exports),61101.45,GOV2026110417,61101.45,58978.28,0.0,-2123.17,2123.18,61101.46,0.01,R1,Tied after adjustments
+Anthropic,Console usage & cost export,9144.66,ANT-INV-2611-0187,9144.66,9144.66,0.0,0.0,0.0,9144.66,0.0,R5,Tied after adjustments
+Atlassian,IdP active users (Okta),16922.82,AT-2026-11-5521,16922.82,16922.82,0.0,0.0,0.0,16922.82,0.0,R7,Dollars tie; quantity break open
+Datadog,Usage attribution,7468.52,DD-2026-11-4410,7468.52,10480.92,0.0,3012.4,-3012.4,7468.52,0.0,R8,Tied after adjustments
+GitHub,Seat + Actions usage report,16970.0,GH-2026-11-88123,16970.0,33940.0,0.0,16970.0,-16970.0,16970.0,0.0,R3,Tied after adjustments
+Google Cloud,BigQuery billing export,3778.51,GCP-3301-2611,3778.51,3851.34,0.0,72.83,-72.83,3778.51,0.0,R4,Tied after adjustments
+Microsoft,Cost Management export (EA),17350.63,E0700-2026-11-4471,17350.63,17350.63,-0.0,0.0,0.0,17350.63,0.0,R2,Tied after adjustments
+OpenAI,Organization costs export,417.35,OAI-2611-0042,417.35,0.0,-0.0,-417.35,417.35,417.35,-0.0,R6,Tied after adjustments
+PagerDuty,Seat report,3977.0,PD-2026-11-0091,3977.0,3977.0,0.0,0.0,0.0,3977.0,0.0,,Tied

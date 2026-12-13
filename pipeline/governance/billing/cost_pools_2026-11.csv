@@ -1,0 +1,8 @@
+cost_pool,effective_cost_usd,share_pct
+Direct - billable ODC (T&M),27508.33,19.9
+Direct - absorbed in fixed price (FFP),12114.04,8.8
+Direct - billing hold (terms to confirm),30270.95,21.9
+IR&D (FAR 31.205-18),5106.27,3.7
+"Overhead pool (shared platform, tools, dev AI)",56931.89,41.2
+G&A pool,2753.1,2.0
+Suspense - unallocated (resolve before invoicing),3629.91,2.6

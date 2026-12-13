@@ -1,0 +1,4 @@
+provider,project,environment,service,start,end,days,baseline_per_day,peak_per_day,excess_cost,status,explanation
+AWS,va-claims-ai,dev,Amazon EC2,2026-11-06,2026-11-30,25,11.62,175.06,4086.0,Needs action,g5.12xlarge GPU instance (Name=va-claims-finetune-test) running 24x7 since Nov 6; no project/env/team tags
+Microsoft,il-ui-portal,dev,Log Analytics,2026-11-18,2026-11-30,13,17.07,160.3,1458.24,Needs action,Log Analytics ingestion ~7x normal; verbose debug logging left on in IL dev
+AWS,va-claims-ai,prod,Amazon Bedrock,2026-10-14,2026-10-16,3,71.62,280.37,607.97,Needs action,Claude Sonnet token volume 4-5x normal; backlog reprocessing job retried in a loop

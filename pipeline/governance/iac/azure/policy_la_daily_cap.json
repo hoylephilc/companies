@@ -1,0 +1,14 @@
+{
+  "if": {
+    "allOf": [
+      { "field": "type", "equals": "Microsoft.OperationalInsights/workspaces" },
+      { "field": "tags['Env']", "in": ["dev", "staging", "nonprod"] },
+      { "anyOf": [
+        { "field": "Microsoft.OperationalInsights/workspaces/workspaceCapping.dailyQuotaGb", "exists": "false" },
+        { "field": "Microsoft.OperationalInsights/workspaces/workspaceCapping.dailyQuotaGb", "equals": -1 },
+        { "field": "Microsoft.OperationalInsights/workspaces/workspaceCapping.dailyQuotaGb", "greater": 5 }
+      ] }
+    ]
+  },
+  "then": { "effect": "deny" }
+}

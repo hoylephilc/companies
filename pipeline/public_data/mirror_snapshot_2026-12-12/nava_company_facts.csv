@@ -1,0 +1,27 @@
+category,date,metric,value,unit,source,source_url,confidence,notes
+Headcount,2015,staff,0,people,Nava timeline,https://www.navapbc.com/nava-timeline,Medium,Nava's own timeline figures; may count only some staff
+Headcount,2016,staff,10,people,Nava timeline,https://www.navapbc.com/nava-timeline,Medium,
+Headcount,2017,staff,22,people,Nava timeline,https://www.navapbc.com/nava-timeline,Medium,
+Headcount,2018,staff,56,people,Nava timeline,https://www.navapbc.com/nava-timeline,Medium,
+Headcount,2019,staff,49,people,Nava timeline,https://www.navapbc.com/nava-timeline,Medium,
+Headcount,2020-04,jobs reported on PPP loan,123,people,SBA PPP data via pppreport.org,https://pppreport.org/latest/company/nava+pbc,High,
+Headcount,2020,staff,92,people,Nava timeline,https://www.navapbc.com/nava-timeline,Medium,Lower than PPP figure; timeline basis unclear
+Headcount,2021,staff,190,people,Nava timeline,https://www.navapbc.com/nava-timeline,Medium,
+Headcount,2022,staff,243,people,Nava timeline,https://www.navapbc.com/nava-timeline,Medium,
+Headcount,2023,staff,251,people,Nava timeline,https://www.navapbc.com/nava-timeline,Medium,
+Headcount,2023-Q3,employees (LinkedIn-derived),407,people,Revelio Labs,https://www.reveliolabs.com/companies/nava-pbc/employees/,Medium,Third-party model; runs higher than Nava's timeline
+Headcount,2024,staff,351,people,Nava timeline,https://www.navapbc.com/nava-timeline,Medium,
+Headcount,2024-Q4,employees (LinkedIn-derived),529,people,Revelio Labs,https://www.reveliolabs.com/companies/nava-pbc/employees/,Medium,
+Headcount,2025,staff,463 (and passed 500 during the year),people,Nava timeline,https://www.navapbc.com/nava-timeline,Medium,
+Headcount,2025-10,staff,more than 600,people,2025 Public Benefit Report press release,https://www.finanzen.net/nachricht/aktien/nava-releases-2025-public-benefit-report-building-long-term-momentum-for-effective-government-services-15112794,High,
+Headcount,2025-Q4,employees (LinkedIn-derived),658,people,Revelio Labs,https://www.reveliolabs.com/companies/nava-pbc/employees/,Medium,
+Headcount,2026-02,employees,nearly 700,people,Nava Beam acquisition release,https://www.navapbc.com/news/nava-acquires-beam,High,
+Headcount,2026-Q2,employees (LinkedIn-derived),704,people,Revelio Labs,https://www.reveliolabs.com/companies/nava-pbc/employees/,Medium,"~50% engineering, ~93% North America"
+Funding,2020-04,PPP loan (forgiven 2021),2086800,USD,SBA PPP data via pppreport.org,https://pppreport.org/latest/company/nava+pbc,High,Lender Truist; forgiven $2.11M Jul 2021
+Funding,2023-11,Gates Foundation grant INV-063942,1991595,USD,Gates Foundation committed grants,https://www.gatesfoundation.org/about/committed-grants/2023/11/inv-063942,High,AI tools for caseworkers; 12 months
+Funding,2024-10,Gates Foundation grant INV-079363,3632912,USD,Gates Foundation committed grants,https://gatesfoundation.org/about/committed-grants/2024/10/inv-079363,High,Pilot AI benefits-navigation tools; 18 months
+Funding,2025-06,Google.org Accelerator: Generative AI grant,1500000,USD,CB Insights,https://www.cbinsights.com/company/nava-pbc/financials,Medium,
+Funding,n/a,Venture equity raised,none found,n/a,CB Insights; press search,https://www.cbinsights.com/company/nava-pbc/financials,Medium,Appears bootstrapped and services-funded
+M&A,2026-02-03,Acquired Beam (cash-assistance payments platform),undisclosed,n/a,Nava press release,https://www.navapbc.com/news/nava-acquires-beam,High,Beam had raised ~$18.7M (CB Insights); paid $400M+ to 300K recipients in 39 states
+Revenue,n/a,Reported revenue,not disclosed,n/a,Public Benefit Reports; press,https://navapbc.com/public-benefit-reports/2025,High,
+Revenue,2025,Estimated annual revenue (analyst estimate),~$120M-$170M,USD,"Claude estimate: ~600-700 staff x $180K-$240K revenue per employee (typical for gov IT services firms), cross-checked against ~$70-90M/yr federal prime obligations plus state and subcontract work",n/a,Low,Estimate only; do not quote as fact

@@ -1,0 +1,17 @@
+rule,project,value,severity
+FY27 forecast over budget,CMS Blue Button / BFD,+0.4%,Amber
+FY27 forecast over budget,CMS DMOD 2.0,+6.5%,Red
+FY27 forecast over budget,Simpler Grants.gov,+2.0%,Amber
+Month over budget >5%,VA Claims AI (JV),+31.5%,Red
+FY27 forecast over budget,VA Claims AI (JV),+17.7%,Red
+Month over budget >5%,Illinois UI,+5.1%,Amber
+FY27 forecast over budget,Illinois UI,+2.2%,Amber
+FY27 forecast over budget,Shared platform,+4.2%,Amber
+Month over budget >5%,Nava Labs,+9.2%,Amber
+FY27 forecast over budget,Nava Labs,+31.2%,Red
+FY27 forecast over budget,Corporate IT,+5.2%,Red
+ODC forecast >95% of ceiling,CMS AB2D: Option period 3,96%,Amber
+ODC forecast >95% of ceiling,CMS AB2D: Option period 4 (not yet exercised),107%,Red
+ODC forecast >95% of ceiling,CMS Blue Button / BFD: Option period 2,107%,Red
+Period of performance ends within 4 months,CMS AB2D,2026-12-31,Amber
+Unallocated share >2%,All,2.6%,Amber
