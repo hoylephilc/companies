@@ -6,7 +6,7 @@ Independent research and work samples for companies I'm talking with. Each compa
 
 | Company | Folder | What's there |
 |---|---|---|
-| Nava PBC | `docs/nava/` | FinOps work samples: spend dashboard, monthly spend review deck, FY27 forecast, governance and billing controls, two public-data research decks |
+| Nava PBC | `docs/nava/` | FinOps work samples: spend dashboard, monthly spend review deck, FY27 forecast, governance and billing controls, data-flow map. The two Nava research decks are kept in `private/nava-research/` (not deployed) |
 
 ## Show or hide a company
 

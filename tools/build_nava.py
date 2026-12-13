@@ -185,9 +185,15 @@ def deck_from_single(src: Path, slug: str, root: str = "../../"):
     write_deck(slug, title, css, fonts, slides, root)
 
 
+# The two Nava research decks are kept for private prep, not published (Phil, 2026-12-13).
+# They are built into private/nava-research/, which is outside docs/ and so never deployed.
+PRIVATE_DECKS = {"nava-financial-state", "nava-technology-spend"}
+PRIVATE_DIR = Path(__file__).resolve().parent.parent / "private" / "nava-research"
+
+
 def write_deck(slug, title, css, fonts, slides, root):
     slides = rewrite_links(soften(slug, slides), root)
-    out = SITE / "decks" / slug / "index.html"
+    out = (PRIVATE_DIR / slug if slug in PRIVATE_DECKS else SITE / "decks" / slug) / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(VIEWER.format(title=title, fonts=fonts, css=css, slides=slides, bar_css=BAR_CSS,
                                  bar=bar(root), theme=theme_links(root), pdf=f"{slug}.pdf"), encoding="utf-8")
@@ -217,7 +223,8 @@ def patch_dashboard():
     html = html.replace("/^https:\\/\\//.test(l.url)", "/^(https:\\/\\/|\\.\\.\\/)/.test(l.url)")
     start = html.index('"links":[') + len('"links":')
     links, end = json.JSONDecoder().raw_decode(html, start)
-    html = html[:start] + json.dumps(links + EXTRA_DASHBOARD_LINKS) + html[end:]
+    extra = [l for l in EXTRA_DASHBOARD_LINKS if l["url"].strip("./").split("/")[-1] not in PRIVATE_DECKS]
+    html = html[:start] + json.dumps(links + extra) + html[end:]
     out.write_text(html, encoding="utf-8")
 
 
