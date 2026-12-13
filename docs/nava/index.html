@@ -10,10 +10,10 @@
 <style>
 :root{--ink:#14213D;--paper:#F7F6F2;--card:#FFFFFF;--line:#E1DED5;--soft:#4A5568;--blue:#1D5FA0;--amber:#F0A95B;--amber-ink:#7A4510}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Manrope,Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
 a{color:var(--blue)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:'Space Grotesk',Inter,Arial,sans-serif;line-height:1.15;margin:0}
+h1,h2,h3{font-family:Manrope,Inter,Arial,sans-serif;line-height:1.15;margin:0}
 header.hero{background:var(--ink);color:#F7F6F2;padding:72px 0 56px}
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin:0 0 14px}
 .hero h1{font-size:clamp(34px,5vw,56px);font-weight:700;max-width:900px}
@@ -28,7 +28,7 @@ header.hero{background:var(--ink);color:#F7F6F2;padding:72px 0 56px}
 .data-note p{margin:6px 0;color:#3B3324}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:40px 0 8px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
-.stat .v{font-family:'Space Grotesk',Arial,sans-serif;font-size:30px;font-weight:600}
+.stat .v{font-family:Manrope,Arial,sans-serif;font-size:30px;font-weight:600}
 .stat .l{font-size:14px;color:var(--soft)}
 .stat .t{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;border-radius:4px;padding:1px 6px;margin-top:6px}
 .t.syn{background:#FCE6C8;color:var(--amber-ink)}.t.real{background:#DDEBF8;color:#0F3D6B}
@@ -50,11 +50,13 @@ a.card:hover{border-color:var(--blue);box-shadow:0 6px 20px rgba(20,33,61,.08);t
 footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 48px;color:var(--soft);font-size:14px}
 footer p{margin:6px 0;max-width:860px}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/theme.css">
 </head>
-<body>
+<body class="pf-landing">
 <header class="hero">
   <div class="wrap">
-    <p style="margin:0 0 28px"><a href="../" style="color:#C9D3E2;text-decoration:none;font-size:14px;font-weight:600">&larr; All companies</a></p>
+    <p style="margin:0 0 28px"><a href="../" style="text-decoration:none;font-size:14px;font-weight:600">&larr; All companies</a></p>
     <p class="eyebrow">FinOps portfolio · December 2026</p>
     <h1>FinOps for a government digital services firm, built end to end</h1>
     <p class="lede">A working sample of what a FinOps Manager would deliver in the first weeks: a multi-cloud spend dashboard, a monthly review for Finance leadership, an FY27 forecast and savings backlog, and cost governance with contract billing controls. Plus two research decks on Nava PBC built only from public sources.</p>

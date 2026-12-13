@@ -1,0 +1,61 @@
+/* Site theme: modern fintech, white space, purple lead with a green second accent.
+   Loaded after each page's own styles, so it overrides fonts and colours only. */
+:root{
+  --pf-purple:#5B2A86; --pf-purple-deep:#3A1654; --pf-purple-soft:#F3EEF8;
+  --pf-green:#0E7C66; --pf-green-soft:#E3F4EF; --pf-ink:#0F1115; --pf-mute:#5D6472; --pf-line:#E7E8EC;
+}
+
+/* Dashboard, forecast and governance pages share these variables */
+:root{
+  --mint:light-dark(#F3EEF8,#241530) !important; --mintink:light-dark(#3A1654,#EBDDF7) !important;
+  --s1:light-dark(#5B2A86,#B48BE0) !important; --s3:light-dark(#0E7C66,#2FB592) !important;
+  --s7:light-dark(#257de0,#338ced) !important; --good:light-dark(#0E7C66,#4FD1A9) !important;
+}
+body{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif !important}
+h1,h2,h3,.num{font-family:'Manrope',system-ui,Arial,sans-serif !important;letter-spacing:-.02em}
+h1{font-weight:800 !important}
+a{color:light-dark(#5B2A86,#C9A6EE)}
+button:hover{border-color:#5B2A86}
+select:focus-visible,button:focus-visible{outline:2px solid #5B2A86;outline-offset:2px}
+
+/* Site bar on every page */
+.pf-bar{background:#fff !important;color:#5D6472 !important;border-bottom:1px solid #E7E8EC;font-family:'Manrope',system-ui,Arial,sans-serif !important}
+.pf-bar a{color:#5B2A86 !important}
+.pf-bar .pf-tag{background:#E3F4EF !important;color:#0E7C66 !important;border-radius:999px !important}
+.pf-bar .pf-tag{background:#5B2A86 !important;color:#fff !important}
+
+/* Slide decks */
+#deck section{font-family:'Manrope',system-ui,Arial,sans-serif !important}
+#deck h1,#deck h2,#deck h3,#deck .big,#deck .sval{font-family:'Manrope',system-ui,Arial,sans-serif !important;letter-spacing:-.02em}
+#deck h1,#deck h2{font-weight:800 !important}
+#deck section.dark{background:#3A1654 !important}
+#deck section.accent{background:#5B2A86 !important}
+#deck .eyebrow{color:#5B2A86 !important}
+#deck .dark .eyebrow,#deck .accent .eyebrow{color:#8FE0C8 !important}
+#deck .dark .card{background:#4A2266 !important;border-color:#62367F !important}
+.pf-ctl{background:#fff !important;color:#5D6472 !important;border-top:1px solid #E7E8EC;font-family:'Manrope',system-ui,Arial,sans-serif !important}
+.pf-ctl button,.pf-ctl a.btn{background:#F3EEF8 !important;color:#5B2A86 !important;border-radius:999px !important;font-weight:700}
+.pf-ctl a.btn{background:#5B2A86 !important;color:#fff !important}
+html:has(#deck),html:has(#deck) body{background:#F6F7F9 !important}
+
+/* Portfolio landing pages */
+.pf-landing{background:#fff !important;color:#0F1115 !important}
+.pf-landing header.hero{background:#fff !important;color:#0F1115 !important;border-bottom:1px solid #E7E8EC;padding-bottom:72px !important}
+.pf-landing header.hero h1{font-weight:800}
+.pf-landing header.hero p.lede{color:#5D6472 !important}
+.pf-landing header.hero a{color:#5B2A86 !important}
+.pf-landing .eyebrow{color:#0E7C66 !important}
+.pf-landing .badge.real{background:#E3F4EF !important;color:#0B5E4E !important}
+.pf-landing .badge.syn{background:#5B2A86 !important;color:#fff !important}
+.pf-landing .badge.ind{background:#F1F2F5 !important;color:#3D4350 !important}
+.pf-landing .data-note{background:#F3EEF8 !important;border:1px solid #E2D5EE !important;border-left:6px solid #5B2A86 !important;border-radius:16px !important}
+.pf-landing .data-note p{color:#2C2236 !important}
+.pf-landing .stat,.pf-landing a.card,.pf-landing .dl a,.pf-landing .how{border-color:#E7E8EC !important;border-radius:16px !important;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.pf-landing .stat .v{font-weight:800}
+.pf-landing .t.syn{background:#F3EEF8 !important;color:#5B2A86 !important;border-radius:999px !important}
+.pf-landing .t.real{background:#E3F4EF !important;color:#0B5E4E !important;border-radius:999px !important}
+.pf-landing .kind{color:#5B2A86 !important}
+.pf-landing a.card:hover{border-color:#5B2A86 !important}
+.pf-landing .go{align-self:flex-start;background:#5B2A86;color:#fff !important;border-radius:999px;padding:6px 16px !important;margin-top:auto}
+.pf-landing section.group>h2{font-weight:800}
+.pf-landing footer a{color:#5B2A86}

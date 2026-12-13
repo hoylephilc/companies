@@ -27,6 +27,13 @@ ARTIFACT_MAP = {
     "https://claude.ai/artifact/Hx6ho9sxSjrM58nGsnt1XH": "decks/nava-technology-spend/",
 }
 
+THEME_FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">'
+
+
+def theme_links(root: str) -> str:
+    return THEME_FONT + f'\n<link rel="stylesheet" href="{root}../assets/theme.css">\n'
+
+
 BAR_CSS = """
 <style id="site-bar-css">
 .pf-bar{font:500 13px/1.4 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#14213D;color:#E8ECF3;
@@ -65,7 +72,7 @@ def page(src: Path, dest_dir: str, depth: int):
     root = "../" * depth
     html = src.read_text(encoding="utf-8")
     html = strip_claude_meta(rewrite_links(html, root))
-    html = html.replace("</head>", BAR_CSS + "</head>", 1)
+    html = html.replace("</head>", BAR_CSS + theme_links(root) + "</head>", 1)
     html = re.sub(r"<body([^>]*)>", lambda m: f"<body{m.group(1)}>\n" + bar(root), html, count=1)
     out = SITE / dest_dir / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -102,6 +109,7 @@ body{{display:flex;flex-direction:column}}
 }}
 </style>
 {bar_css}
+{theme}
 </head><body>
 {bar}
 <div id="stage"><div id="deck">
@@ -181,7 +189,7 @@ def write_deck(slug, title, css, fonts, slides, root):
     out = SITE / "decks" / slug / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(VIEWER.format(title=title, fonts=fonts, css=css, slides=slides, bar_css=BAR_CSS,
-                                 bar=bar(root), pdf=f"{slug}.pdf"), encoding="utf-8")
+                                 bar=bar(root), theme=theme_links(root), pdf=f"{slug}.pdf"), encoding="utf-8")
 
 
 def copy(src: Path, dest: str):
